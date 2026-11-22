@@ -1,0 +1,159 @@
+# Copyright (C) 2025 bPlugins
+# This file is distributed under the GPLv3.
+msgid ""
+msgstr ""
+"Project-Id-Version: B Chart 1.0.1\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/b-chart\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2025-12-18T10:42:59+01:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.11.0\n"
+"X-Domain: b-chart\n"
+
+#. Plugin Name of the plugin
+#: b-chart.php
+msgid "B Chart"
+msgstr ""
+
+#. Description of the plugin
+#: b-chart.php
+msgid "Easily display interactive Data Chart."
+msgstr ""
+
+#. Author of the plugin
+#: b-chart.php
+msgid "bPlugins"
+msgstr ""
+
+#. Author URI of the plugin
+#: b-chart.php
+msgid "https://bplugins.com"
+msgstr ""
+
+#: b-chart/bchart.php:89
+#: b-chart/bchart.php:90
+#: b-chart/bchart.php:91
+#: includes/class-bpbcb-CPT.php:15
+msgid "B-Chart"
+msgstr ""
+
+#: b-chart/bchart.php:92
+msgid "Add New"
+msgstr ""
+
+#: b-chart/bchart.php:93
+#: includes/class-bpbcb-CPT.php:17
+msgid "Add New "
+msgstr ""
+
+#: b-chart/bchart.php:94
+msgid "New Chart "
+msgstr ""
+
+#: b-chart/bchart.php:95
+msgid "Edit Chart "
+msgstr ""
+
+#: b-chart/bchart.php:96
+msgid "View Chart "
+msgstr ""
+
+#: b-chart/bchart.php:98
+msgid "B-Chart - Legacy"
+msgstr ""
+
+#: b-chart/bchart.php:103
+msgid "B-Chart Options."
+msgstr ""
+
+#: b-chart/bchart.php:204
+msgid "If you like <strong> B-Chart </strong> please leave us a <a href=\"%s\" target=\"_blank\">&#9733;&#9733;&#9733;&#9733;&#9733;</a> rating. Your Review is very important to us as it helps us to grow more. "
+msgstr ""
+
+#: b-chart/bchart.php:220
+msgid "Copy this shortcode and paste it into your post, page, text widget content  or custom-template.php"
+msgstr ""
+
+#: includes/class-bpbcb-CPT.php:16
+#: includes/class-bpbcb-CPT.php:24
+msgid "Chart"
+msgstr ""
+
+#: includes/class-bpbcb-CPT.php:18
+msgid "Add New Chart"
+msgstr ""
+
+#: includes/class-bpbcb-CPT.php:19
+msgid "Edit Chart"
+msgstr ""
+
+#: includes/class-bpbcb-CPT.php:20
+msgid "Sorry, we couldn't find the Charts you are looking for."
+msgstr ""
+
+#: includes/class-bpbcb-CPT.php:21
+msgid "Search Charts"
+msgstr ""
+
+#: includes/class-bpbcb-CPT.php:22
+msgid "View Chart"
+msgstr ""
+
+#: includes/class-bpbcb-CPT.php:23
+msgid "New Chart"
+msgstr ""
+
+#: includes/class-bpbcb-CPT.php:25
+msgid "All Charts"
+msgstr ""
+
+#: includes/class-bpbcb-CPT.php:26
+msgid "No Chart found in trash"
+msgstr ""
+
+#: includes/class-bpbcb-CPT.php:27
+msgid "Chart updated"
+msgstr ""
+
+#: includes/class-bpbcb-CPT.php:51
+#: build/admin-post.js:1
+msgid "Copy To Clipboard"
+msgstr ""
+
+#: build/admin-post.js:1
+msgid "Copied Successfully!"
+msgstr ""
+
+#: build/block.json
+msgctxt "block title"
+msgid "B Chart "
+msgstr ""
+
+#: build/block.json
+msgctxt "block description"
+msgid "Easily display interactive Data Chart Block"
+msgstr ""
+
+#: build/block.json
+msgctxt "block keyword"
+msgid "chart"
+msgstr ""
+
+#: build/block.json
+msgctxt "block keyword"
+msgid "data"
+msgstr ""
+
+#: build/block.json
+msgctxt "block keyword"
+msgid "chart-js"
+msgstr ""
+
+#: build/block.json
+msgctxt "block keyword"
+msgid "widget"
+msgstr ""
