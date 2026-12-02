@@ -35,7 +35,8 @@ if (!class_exists('BPBCB_Admin_Menu')) {
 		}
     //scss load admin
     public function bpbcb_admin_EnqueueScripts( $screen ){
-      if ('bpbcb_chart_page_block-dashboard' === $screen) {
+      // Prefix match: also loads on the Black Friday page (BPBCB\Admin\Deal::SLUG = block-dashboard-deal).
+      if (0 === strpos($screen, 'bpbcb_chart_page_block-dashboard')) {
         wp_enqueue_style('bpbcb-admin-dashboard-style', BPBCB_DIR_URL . 'build/admin/dashboard.css', [], BPBCB_VERSION);
         wp_enqueue_script('bpbcb-admin-dashboard-script', BPBCB_DIR_URL . 'build/admin/dashboard.js', ['react', 'react-dom', "wp-components", "wp-util", "wp-i18n"], BPBCB_VERSION, true);
       }

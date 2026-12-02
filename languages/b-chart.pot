@@ -1,27 +1,27 @@
-# Copyright (C) 2025 bPlugins
-# This file is distributed under the GPLv3.
+# Copyright (C) 2026 bPlugins
+# This file is distributed under the GPL2.
 msgid ""
 msgstr ""
-"Project-Id-Version: B Chart 1.0.1\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/b-chart\n"
+"Project-Id-Version: bChart 2.0.1\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/b-chart-block-free\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2025-12-18T10:42:59+01:00\n"
+"POT-Creation-Date: 2026-12-02T03:16:48+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.11.0\n"
+"X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: b-chart\n"
 
 #. Plugin Name of the plugin
 #: b-chart.php
-msgid "B Chart"
+msgid "bChart"
 msgstr ""
 
 #. Description of the plugin
 #: b-chart.php
-msgid "Easily display interactive Data Chart."
+msgid "Create beautiful, interactive, and responsive data charts with bChart. A powerful WordPress chart plugin and Gutenberg block for data visualization."
 msgstr ""
 
 #. Author of the plugin
@@ -34,108 +34,788 @@ msgstr ""
 msgid "https://bplugins.com"
 msgstr ""
 
-#: b-chart/bchart.php:89
-#: b-chart/bchart.php:90
-#: b-chart/bchart.php:91
-#: includes/class-bpbcb-CPT.php:15
-msgid "B-Chart"
+#: b-chart/bchart.php:58
+msgid "Chart not found or invalid post type."
 msgstr ""
 
-#: b-chart/bchart.php:92
-msgid "Add New"
-msgstr ""
-
-#: b-chart/bchart.php:93
-#: includes/class-bpbcb-CPT.php:17
-msgid "Add New "
-msgstr ""
-
-#: b-chart/bchart.php:94
-msgid "New Chart "
-msgstr ""
-
-#: b-chart/bchart.php:95
-msgid "Edit Chart "
-msgstr ""
-
-#: b-chart/bchart.php:96
-msgid "View Chart "
-msgstr ""
-
+#: b-chart/bchart.php:97
 #: b-chart/bchart.php:98
-msgid "B-Chart - Legacy"
-msgstr ""
-
-#: b-chart/bchart.php:103
-msgid "B-Chart Options."
-msgstr ""
-
-#: b-chart/bchart.php:204
-msgid "If you like <strong> B-Chart </strong> please leave us a <a href=\"%s\" target=\"_blank\">&#9733;&#9733;&#9733;&#9733;&#9733;</a> rating. Your Review is very important to us as it helps us to grow more. "
-msgstr ""
-
-#: b-chart/bchart.php:220
-msgid "Copy this shortcode and paste it into your post, page, text widget content  or custom-template.php"
-msgstr ""
-
-#: includes/class-bpbcb-CPT.php:16
-#: includes/class-bpbcb-CPT.php:24
+#: includes/class-bpbcb-CPT.php:17
+#: includes/class-bpbcb-CPT.php:18
+#: includes/class-bpbcb-CPT.php:25
 msgid "Chart"
 msgstr ""
 
-#: includes/class-bpbcb-CPT.php:18
-msgid "Add New Chart"
+#: b-chart/bchart.php:99
+msgid "B-Chart"
 msgstr ""
 
+#: b-chart/bchart.php:100
+msgid "Add New"
+msgstr ""
+
+#: b-chart/bchart.php:101
 #: includes/class-bpbcb-CPT.php:19
-msgid "Edit Chart"
+msgid "Add New "
+msgstr ""
+
+#: b-chart/bchart.php:102
+msgid "New Chart "
+msgstr ""
+
+#: b-chart/bchart.php:103
+msgid "Edit Chart "
+msgstr ""
+
+#: b-chart/bchart.php:104
+msgid "View Chart "
+msgstr ""
+
+#: b-chart/bchart.php:106
+msgid "Chart - Legacy"
+msgstr ""
+
+#: b-chart/bchart.php:111
+msgid "B-Chart Options."
+msgstr ""
+
+#: b-chart/bchart.php:213
+#, php-format
+msgid "If you like <strong> B-Chart </strong> please leave us a <a href=\"%s\" target=\"_blank\">&#9733;&#9733;&#9733;&#9733;&#9733;</a> rating. Your Review is very important to us as it helps us to grow more. "
+msgstr ""
+
+#: b-chart/bchart.php:229
+msgid "Copy this shortcode and paste it into your post, page, text widget content  or custom-template.php"
+msgstr ""
+
+#. translators: %d: Lifetime discount percentage.
+#: includes/admin/Deal.php:93
+#, php-format
+msgid "up to %d%%"
+msgstr ""
+
+#. translators: %d: Discount percentage.
+#: includes/admin/Deal.php:95
+#, php-format
+msgid "%d%%"
+msgstr ""
+
+#. translators: %d: Lifetime discount percentage.
+#: includes/admin/Deal.php:122
+#, php-format
+msgid "UP TO %d%%"
+msgstr ""
+
+#. translators: %d: Discount percentage.
+#: includes/admin/Deal.php:124
+#, php-format
+msgid "%d%% OFF"
+msgstr ""
+
+#: includes/admin/Deal.php:128
+msgid "Black Friday Deal"
+msgstr ""
+
+#: includes/admin/Deal.php:129
+msgid "Black Friday"
 msgstr ""
 
 #: includes/class-bpbcb-CPT.php:20
-msgid "Sorry, we couldn't find the Charts you are looking for."
+msgid "Add New Chart"
 msgstr ""
 
 #: includes/class-bpbcb-CPT.php:21
-msgid "Search Charts"
+msgid "Edit Chart"
 msgstr ""
 
 #: includes/class-bpbcb-CPT.php:22
-msgid "View Chart"
+msgid "Sorry, we couldn't find the Charts you are looking for."
 msgstr ""
 
 #: includes/class-bpbcb-CPT.php:23
+msgid "Search Charts"
+msgstr ""
+
+#: includes/class-bpbcb-CPT.php:24
 msgid "New Chart"
 msgstr ""
 
-#: includes/class-bpbcb-CPT.php:25
+#: includes/class-bpbcb-CPT.php:26
 msgid "All Charts"
 msgstr ""
 
-#: includes/class-bpbcb-CPT.php:26
+#: includes/class-bpbcb-CPT.php:27
 msgid "No Chart found in trash"
 msgstr ""
 
-#: includes/class-bpbcb-CPT.php:27
+#: includes/class-bpbcb-CPT.php:28
 msgid "Chart updated"
 msgstr ""
 
-#: includes/class-bpbcb-CPT.php:51
+#: includes/class-bpbcb-CPT.php:60
 #: build/admin-post.js:1
 msgid "Copy To Clipboard"
+msgstr ""
+
+#: includes/class-bpbcb-CPT.php:64
+msgid "Publish to make this shortcode work."
+msgstr ""
+
+#: includes/class-bpbcb-live-data.php:92
+#: includes/class-bpbcb-live-data.php:1275
+#: includes/Options.php:92
+#: includes/Options.php:116
+msgid "Permission denied."
+msgstr ""
+
+#: includes/class-bpbcb-live-data.php:197
+#: includes/class-bpbcb-live-data.php:297
+msgid "Saved."
+msgstr ""
+
+#: includes/class-bpbcb-live-data.php:213
+msgid "Unsupported sync interval."
+msgstr ""
+
+#: includes/class-bpbcb-live-data.php:284
+msgid "Credentials must be valid JSON."
+msgstr ""
+
+#: includes/class-bpbcb-live-data.php:292
+#: includes/class-bpbcb-live-data.php:368
+msgid "Unknown source type."
+msgstr ""
+
+#: includes/class-bpbcb-live-data.php:334
+msgid "WooCommerce is not active on this site."
+msgstr ""
+
+#: includes/class-bpbcb-live-data.php:357
+msgid "Connected to WooCommerce. No report is selected for Bar Chart, so there is nothing to read."
+msgstr ""
+
+#: includes/class-bpbcb-live-data.php:358
+msgid "Connected to WooCommerce, but there are no orders in this period."
+msgstr ""
+
+#: includes/class-bpbcb-live-data.php:399
+#: includes/class-bpbcb-live-data.php:531
+msgid "Add a Google Sheets link or ID first."
+msgstr ""
+
+#: includes/class-bpbcb-live-data.php:423
+msgid "Could not read that sheet. Set its sharing to \"Anyone with the link\", or use the Private tab."
+msgstr ""
+
+#: includes/class-bpbcb-live-data.php:535
+msgid "Add service account credentials first."
+msgstr ""
+
+#: includes/class-bpbcb-live-data.php:564
+msgid "The Google Sheets request failed. Check that the sheet is shared with the service account email."
+msgstr ""
+
+#: includes/class-bpbcb-live-data.php:653
+msgid "The OpenSSL PHP extension is required for private credentials."
+msgstr ""
+
+#: includes/class-bpbcb-live-data.php:661
+msgid "Paste the whole service account JSON — it needs client_email and private_key."
+msgstr ""
+
+#: includes/class-bpbcb-live-data.php:692
+msgid "Could not sign the request with that private key."
+msgstr ""
+
+#: includes/class-bpbcb-live-data.php:712
+msgid "Google rejected those credentials."
+msgstr ""
+
+#: includes/class-bpbcb-ShortCode.php:15
+msgid "No chart ID given. Use [bpbcb_chart id=123]."
+msgstr ""
+
+#. translators: %d: the ID used in the shortcode.
+#: includes/class-bpbcb-ShortCode.php:20
+#, php-format
+msgid "No chart found with ID %d."
+msgstr ""
+
+#: includes/class-bpbcb-ShortCode.php:26
+msgid "This chart is not published yet."
+msgstr ""
+
+#: includes/class-bpbcb-ShortCode.php:35
+msgid "This chart has no chart block to display."
+msgstr ""
+
+#: includes/class-bpbcb-woo-data.php:62
+msgid "Top 10 products by revenue"
+msgstr ""
+
+#: includes/class-bpbcb-woo-data.php:63
+msgid "Sales by category (top 10 + Others)"
+msgstr ""
+
+#: includes/class-bpbcb-woo-data.php:64
+msgid "Revenue over time"
+msgstr ""
+
+#: includes/class-bpbcb-woo-data.php:65
+msgid "Order count over time"
+msgstr ""
+
+#: includes/class-bpbcb-woo-data.php:66
+msgid "Orders by status"
+msgstr ""
+
+#: includes/class-bpbcb-woo-data.php:73
+msgid "Order funnel (placed → paid → completed)"
+msgstr ""
+
+#: includes/class-bpbcb-woo-data.php:74
+msgid "Sales by weekday and time of day"
+msgstr ""
+
+#: includes/class-bpbcb-woo-data.php:75
+msgid "Top 20 products: price vs units sold"
+msgstr ""
+
+#: includes/class-bpbcb-woo-data.php:76
+msgid "Top 5 categories over time"
+msgstr ""
+
+#: includes/class-bpbcb-woo-data.php:77
+msgid "Revenue vs target (set a target below)"
+msgstr ""
+
+#: includes/class-bpbcb-woo-data.php:81
+msgid "Weekly revenue (open/high/low/close)"
+msgstr ""
+
+#: includes/class-bpbcb-woo-data.php:82
+msgid "Daily order values (open/high/low/close)"
+msgstr ""
+
+#: includes/class-bpbcb-woo-data.php:308
+msgid "Others"
+msgstr ""
+
+#: includes/class-bpbcb-woo-data.php:445
+msgid "Orders placed"
+msgstr ""
+
+#: includes/class-bpbcb-woo-data.php:446
+msgid "Paid"
+msgstr ""
+
+#: includes/class-bpbcb-woo-data.php:447
+msgid "Completed"
+msgstr ""
+
+#: includes/class-bpbcb-woo-data.php:550
+msgid "Products"
+msgstr ""
+
+#: includes/class-bpbcb-woo-data.php:779
+msgid "Low"
+msgstr ""
+
+#: includes/class-bpbcb-woo-data.php:780
+msgid "Fair"
+msgstr ""
+
+#: includes/class-bpbcb-woo-data.php:781
+msgid "Good"
+msgstr ""
+
+#: includes/class-bpbcb-woo-data.php:782
+msgid "Target met"
+msgstr ""
+
+#: includes/Options.php:102
+msgid "All plugin data will be deleted when uninstalled."
+msgstr ""
+
+#: includes/Options.php:103
+msgid "Plugin data will be preserved when uninstalled."
+msgstr ""
+
+#: includes/Options.php:126
+msgid "Live Data Hub enabled."
+msgstr ""
+
+#: includes/Options.php:127
+msgid "Live Data Hub disabled."
 msgstr ""
 
 #: build/admin-post.js:1
 msgid "Copied Successfully!"
 msgstr ""
 
+#: build/admin/dashboard.js:2
+msgid "Black Friday · Cyber Monday"
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "You are on the free version. Upgrade at our lowest price of the year and unlock donut and semi-circle charts, chart animation controls and the advanced data editor."
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "Donut & Semi-circle Modes"
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "Turn pie charts into donut or gauge shapes"
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "Separate Segment Control"
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "Pull pie slices apart to highlight a value"
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "Toggle Legend, Grid & Axis"
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "Show or hide each part on every chart"
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "Point Styles, Fill & Curves"
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "Custom points, filled areas and smooth lines"
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "Chart Animation Control"
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "Set animation effects and their speed"
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "Advanced Data Editor"
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "Edit data and currency formats with ease"
+msgstr ""
+
+#: build/admin/dashboard.js:2
+#, js-format
+msgid "Sale ends %s. Prices are in USD."
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "Google Sheets"
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "WooCommerce"
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "Last 7 days"
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "Last 30 days"
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "Last 90 days"
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "Last 12 months"
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "Private"
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "Public"
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "Bar Chart"
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "Pie Chart"
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "Line Chart"
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "Funnel Chart"
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "Heatmap Chart"
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "Gauge Chart"
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "Scatter Chart"
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "Radar Chart"
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "Candlestick Chart"
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "A sheet tab whose title matches a chart type feeds every chart of that type on your site."
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "Open the demo sheet"
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "Lay your own sheet out exactly like this one: one tab per chart type, named after it, with that chart’s header in the first row. The quickest start is File → Make a copy, then replace the values with your own."
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "Setup — a shared sheet (simplest)"
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "In Google Sheets, open your sheet and press Share. Under General access choose “Anyone with the link”, with the Viewer role."
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "Open the tab you want to read, then copy the address bar. Copying it while that tab is open keeps its #gid, which is how the tab is identified."
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "On this page pick Google Sheets, open the Public tab, paste the link (or just the sheet ID) and press Save."
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "Setup — a private sheet"
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "In Google Cloud Console create or pick a project, then enable the Google Sheets API for it."
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "Create a service account. Open its Keys tab, add a new key of type JSON, and the key file downloads."
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "Open that file and copy the client_email value. Share your sheet with that address, as Viewer — without this the sheet stays invisible to the plugin."
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "On this page open the Private tab, paste the sheet link and the whole JSON file, then press Save."
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "How it works"
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "Name a tab exactly after a chart type — “Bar Chart”, “Pie Chart”, “Line Chart”, “Scatter Chart”, “Radar Chart”, “Gauge Chart”, “Funnel Chart”, “Heatmap Chart” or “Candlestick Chart”. Any other tab name is ignored."
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "The first row of that tab must be the header the chart expects, in that exact order. The list is below."
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "Every chart of that type then shows the tab’s values — in the editor and on the published page alike."
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "If there is no matching tab, or its header does not match, that chart simply keeps its own data. Nothing breaks."
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "Values are read on the server and cached, so a visitor’s page load never calls Google. Change how often with “Sync every” in the block sidebar, or press “Refresh now” to re-read at once."
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "While a chart is fed from a sheet, its data fields in the block sidebar are greyed out — editing them there would have no effect. Titles, colours and sizing stay editable."
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "Switching the Live Data Hub off restores each block’s own data immediately. The sheet never overwrites what the block has saved."
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "Reports read your store’s orders directly. There are no keys or connections to set up."
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "Setup"
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "Install and activate WooCommerce. Until you do, the WooCommerce card here explains what is missing instead of offering settings."
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "Pick a date range. Every report reads that same window."
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "For each chart type choose the report that should feed it, or “Do not use” to leave that chart on its own data."
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "The Gauge chart also needs a revenue target. Left at 0 the gauge keeps its own data, because a dial scaled to its own reading would never move."
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "Press Save. The badge at the top then reads Connected, or “No orders found” if the window holds none."
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "Charts of a type show their report everywhere they appear — in the editor and on the published page."
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "Revenue reports count only Processing and Completed orders. Cancelled, on-hold and failed orders are left out, since that money has not arrived. “Orders by status” and the order funnel read every status instead."
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "Bucket size follows your date range: up to 31 days is read a day at a time, up to 120 days a week at a time, and anything longer a month at a time."
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "A quiet day, week or month appears as zero rather than disappearing, so a line cannot jump over it and imply sales that never happened."
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "Reports that rank things are capped for readability: the top 10 products, the top 10 categories with the rest summed into “Others”, the top 20 products for Scatter, and the top 5 categories for Radar."
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "Orders are read in batches, so a store with a hundred orders and one with a hundred thousand cost the same memory."
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "Results are cached. Use “Sync every” in the block sidebar to change how often the store is re-read, or “Refresh now” to re-read at once."
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "While a chart is fed from the store, its data fields in the block sidebar are greyed out. Switching the Live Data Hub off restores each block’s own data immediately."
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "In Google Sheets: Share → General access → \"Anyone with the link\" (Viewer)."
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "Copy the link. Open the tab you want first — the link then carries its #gid and that tab is read."
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "Paste the link (or just the sheet ID) below and press Save."
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "In Google Cloud Console: create or pick a project, then enable the Google Sheets API."
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "Create a service account, open its Keys tab, and add a new JSON key — the file downloads."
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "Share the sheet with the client_email from that file, as Viewer."
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "Paste the sheet link and the whole JSON below, then press Save."
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "Pick how far back to look. Every report uses that same window."
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "Choose which report feeds each chart type, or “Do not use” to leave a chart on its own data."
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "Press Save. Charts of that type then show store data wherever they appear."
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "Connected"
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "No data found"
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "Disconnected"
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "Checking…"
+msgstr ""
+
+#: build/admin/dashboard.js:2
+#, js-format
+msgid "Fetched the first %d rows from %s tab(s)"
+msgstr ""
+
+#: build/admin/dashboard.js:2
+#, js-format
+msgid "Fetched %d rows from %s tab(s)"
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "Request failed."
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "Saving…"
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "Save"
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "Fetching…"
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "Live Data Hub"
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "Setup Guidelines"
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "No orders found"
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "Documentation"
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "Close"
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "First row of each tab"
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "Names and order must match exactly. Colours may be hex, rgb() or a CSS colour name."
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "Pull chart data directly from Google Sheets or WooCommerce orders instead of entering it manually."
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "Data source"
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "Google Sheets connection type"
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "Sheet link or ID"
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "Service account credentials (JSON)"
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "Credentials saved. Paste a new key here to replace them."
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "Credentials are stored. They are never sent back to this page — leave the box empty to keep them."
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "Share the sheet with the service account email, then paste its JSON key here."
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "The sheet must be shared as \"Anyone with the link\". A link to a specific tab reads that tab."
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "WooCommerce is not active"
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "This source reads your store’s orders, so WooCommerce has to be installed and activated first. Once it is, come back here and the report settings will appear."
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "Install WooCommerce"
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "Already installed? Activate it"
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "Date range"
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "Which report feeds each chart type"
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "Do not use — keep this chart’s own data"
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "Revenue target for the Gauge chart"
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "The gauge needs a target to measure against. Leave it at 0 and the Gauge chart keeps its own data — a dial scaled to its own reading would sit in the same place forever."
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "Charts read the store directly, so no keys are needed. Results are cached — use “Sync every” in the block sidebar to change how often the store is re-read."
+msgstr ""
+
 #: build/block.json
 msgctxt "block title"
-msgid "B Chart "
+msgid "bChart "
 msgstr ""
 
 #: build/block.json
 msgctxt "block description"
-msgid "Easily display interactive Data Chart Block"
+msgid "Easily create and display interactive, responsive data charts with bChart."
 msgstr ""
 
 #: build/block.json
@@ -145,15 +825,25 @@ msgstr ""
 
 #: build/block.json
 msgctxt "block keyword"
-msgid "data"
+msgid "data visualization"
+msgstr ""
+
+#: build/block.json
+msgctxt "block keyword"
+msgid "graph"
+msgstr ""
+
+#: build/block.json
+msgctxt "block keyword"
+msgid "bar chart"
+msgstr ""
+
+#: build/block.json
+msgctxt "block keyword"
+msgid "gutenberg block"
 msgstr ""
 
 #: build/block.json
 msgctxt "block keyword"
 msgid "chart-js"
-msgstr ""
-
-#: build/block.json
-msgctxt "block keyword"
-msgid "widget"
 msgstr ""

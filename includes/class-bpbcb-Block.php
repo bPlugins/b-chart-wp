@@ -10,6 +10,7 @@ if (!class_exists ('BPBCB_BChart') ) {
     public function bpbcb_load_dependencies(){
       require_once BPBCB_DIR_PATH . 'b-chart-block.php';
       require_once BPBCB_DIR_PATH . 'includes/AdminMenu.php';
+      require_once BPBCB_DIR_PATH . 'includes/admin/Deal.php';
       require_once BPBCB_DIR_PATH . 'includes/class-bpbcb-CPT.php';
       require_once BPBCB_DIR_PATH . 'includes/class-bpbcb-ShortCode.php';
       require_once BPBCB_DIR_PATH . 'includes/Options.php';
