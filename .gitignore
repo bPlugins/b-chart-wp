@@ -1,9 +1,5 @@
 node_modules
-.history
-*.zip
+
 *build.zip
 .claudeignore
 *node_modules
-*readme.txt
-*package.json
-*src

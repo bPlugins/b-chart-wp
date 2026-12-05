@@ -1,0 +1,66 @@
+// Chart-type switcher, rendered into the block toolbar via <BlockControls>.
+//
+// Class names are bpbcb-prefixed on purpose — bpl-tools has its own BplBlockPreview
+// component using .bPlBlockPreviewWrapper / .bPl-previewBtn / .bPl-activeBtn, and its
+// stylesheet is pulled into this bundle by the shared Components barrel. Sharing those
+// names meant its `background: #146EF5` was applied to our markup by accident.
+//
+// Everything below is scoped on .bpbcbTypeSwitcher alone, never on
+// .components-toolbar-group: ToolbarGroup only emits that class when a ToolbarContext
+// happens to be in scope and falls back to the legacy .components-toolbar otherwise,
+// so depending on it makes these rules silently stop matching.
+.bpbcbTypeSwitcher {
+	.bpbcbTypeSwitcher-btn.components-button {
+		gap: 0.4rem;
+		white-space: nowrap;
+
+		// Solid fill across the whole button, matching bpl-tools' primary blue.
+		&.bpbcbTypeSwitcher-btn--active,
+		&.bpbcbTypeSwitcher-btn--active:hover:not(:disabled) {
+			background: #146EF5;
+			color: #fff;
+		}
+
+		// The toolbar's focus style is `inset 0 0 0 1px #fff` plus an outer ring, and
+		// that white inset is what showed up as a border inside the filled button.
+		// Drop the shadow entirely here...
+		&:focus::before {
+			box-shadow: none;
+		}
+
+		// ...and restore a plain outer ring for keyboard users only, so tabbing through
+		// the switcher still shows where focus is. Declared after the rule above so it
+		// wins on source order. Never fires on a mouse click.
+		&:focus-visible::before {
+			box-shadow: 0 0 0 var(--wp-admin-border-width-focus) var(--wp-admin-theme-color);
+		}
+	}
+
+	.bpbcbTypeSwitcher-pro {
+		background-color: #146EF5;
+		color: #fff;
+		font-size: 10px;
+		font-weight: 700;
+		padding: 2px 4px;
+		border-radius: 4px;
+		text-transform: uppercase;
+	}
+
+	.bpbcbTypeSwitcher-proActive {
+		color: #146EF5;
+		background-color: #fff;
+		font-size: 10px;
+		font-weight: 700;
+		padding: 2px 4px;
+		border-radius: 4px;
+		text-transform: uppercase;
+	}
+}
+
+// Nine text labels would otherwise wrap onto a second row on a narrow editor and make
+// the group twice as tall as the rest of the toolbar. Both variants are listed so this
+// beats the wrap set by whichever container class ToolbarGroup ends up rendering.
+.bpbcbTypeSwitcher.components-toolbar-group,
+.bpbcbTypeSwitcher.components-toolbar {
+	flex-wrap: nowrap;
+}
