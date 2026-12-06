@@ -33,7 +33,7 @@ if ( ! class_exists( 'CSF_Field_background' ) ) {
         'background_auto_attributes'    => false,
         'compact'                       => false,
         'background_image_library'      => 'image',
-        'background_image_placeholder'  => esc_html__( 'Not selected', 'csf' ),
+        'background_image_placeholder'  => esc_html__( 'Not selected', 'b-chart' ),
       ) );
 
       if ( $args['compact'] ) {
@@ -69,7 +69,7 @@ if ( ! class_exists( 'CSF_Field_background' ) ) {
 
         echo '<div class="csf--color">';
 
-        echo ( ! empty( $args['background_gradient'] ) ) ? '<div class="csf--title">'. esc_html__( 'From', 'csf' ) .'</div>' : '';
+        echo ( ! empty( $args['background_gradient'] ) ) ? '<div class="csf--title">'. esc_html__( 'From', 'b-chart' ) .'</div>' : '';
 
         CSF::field( array(
           'id'      => 'background-color',
@@ -87,7 +87,7 @@ if ( ! class_exists( 'CSF_Field_background' ) ) {
 
         echo '<div class="csf--color">';
 
-        echo ( ! empty( $args['background_gradient'] ) ) ? '<div class="csf--title">'. esc_html__( 'To', 'csf' ) .'</div>' : '';
+        echo ( ! empty( $args['background_gradient'] ) ) ? '<div class="csf--title">'. esc_html__( 'To', 'b-chart' ) .'</div>' : '';
 
         CSF::field( array(
           'id'      => 'background-gradient-color',
@@ -105,17 +105,17 @@ if ( ! class_exists( 'CSF_Field_background' ) ) {
 
         echo '<div class="csf--color">';
 
-        echo ( ! empty( $args['background_gradient'] ) ) ? '<div class="csf---title">'. esc_html__( 'Direction', 'csf' ) .'</div>' : '';
+        echo ( ! empty( $args['background_gradient'] ) ) ? '<div class="csf---title">'. esc_html__( 'Direction', 'b-chart' ) .'</div>' : '';
 
         CSF::field( array(
           'id'          => 'background-gradient-direction',
           'type'        => 'select',
           'options'     => array(
-            ''          => esc_html__( 'Gradient Direction', 'csf' ),
-            'to bottom' => esc_html__( '&#8659; top to bottom', 'csf' ),
-            'to right'  => esc_html__( '&#8658; left to right', 'csf' ),
-            '135deg'    => esc_html__( '&#8664; corner top to right', 'csf' ),
-            '-135deg'   => esc_html__( '&#8665; corner top to left', 'csf' ),
+            ''          => esc_html__( 'Gradient Direction', 'b-chart' ),
+            'to bottom' => esc_html__( '&#8659; top to bottom', 'b-chart' ),
+            'to right'  => esc_html__( '&#8658; left to right', 'b-chart' ),
+            '135deg'    => esc_html__( '&#8664; corner top to right', 'b-chart' ),
+            '-135deg'   => esc_html__( '&#8665; corner top to left', 'b-chart' ),
           ),
         ), $this->value['background-gradient-direction'], $this->field_name(), 'field/background' );
 
@@ -158,16 +158,16 @@ if ( ! class_exists( 'CSF_Field_background' ) ) {
           'id'              => 'background-position',
           'type'            => 'select',
           'options'         => array(
-            ''              => esc_html__( 'Background Position', 'csf' ),
-            'left top'      => esc_html__( 'Left Top', 'csf' ),
-            'left center'   => esc_html__( 'Left Center', 'csf' ),
-            'left bottom'   => esc_html__( 'Left Bottom', 'csf' ),
-            'center top'    => esc_html__( 'Center Top', 'csf' ),
-            'center center' => esc_html__( 'Center Center', 'csf' ),
-            'center bottom' => esc_html__( 'Center Bottom', 'csf' ),
-            'right top'     => esc_html__( 'Right Top', 'csf' ),
-            'right center'  => esc_html__( 'Right Center', 'csf' ),
-            'right bottom'  => esc_html__( 'Right Bottom', 'csf' ),
+            ''              => esc_html__( 'Background Position', 'b-chart' ),
+            'left top'      => esc_html__( 'Left Top', 'b-chart' ),
+            'left center'   => esc_html__( 'Left Center', 'b-chart' ),
+            'left bottom'   => esc_html__( 'Left Bottom', 'b-chart' ),
+            'center top'    => esc_html__( 'Center Top', 'b-chart' ),
+            'center center' => esc_html__( 'Center Center', 'b-chart' ),
+            'center bottom' => esc_html__( 'Center Bottom', 'b-chart' ),
+            'right top'     => esc_html__( 'Right Top', 'b-chart' ),
+            'right center'  => esc_html__( 'Right Center', 'b-chart' ),
+            'right bottom'  => esc_html__( 'Right Bottom', 'b-chart' ),
           ),
         ), $this->value['background-position'], $this->field_name(), 'field/background' );
 
@@ -181,11 +181,11 @@ if ( ! class_exists( 'CSF_Field_background' ) ) {
           'id'          => 'background-repeat',
           'type'        => 'select',
           'options'     => array(
-            ''          => esc_html__( 'Background Repeat', 'csf' ),
-            'repeat'    => esc_html__( 'Repeat', 'csf' ),
-            'no-repeat' => esc_html__( 'No Repeat', 'csf' ),
-            'repeat-x'  => esc_html__( 'Repeat Horizontally', 'csf' ),
-            'repeat-y'  => esc_html__( 'Repeat Vertically', 'csf' ),
+            ''          => esc_html__( 'Background Repeat', 'b-chart' ),
+            'repeat'    => esc_html__( 'Repeat', 'b-chart' ),
+            'no-repeat' => esc_html__( 'No Repeat', 'b-chart' ),
+            'repeat-x'  => esc_html__( 'Repeat Horizontally', 'b-chart' ),
+            'repeat-y'  => esc_html__( 'Repeat Vertically', 'b-chart' ),
           ),
         ), $this->value['background-repeat'], $this->field_name(), 'field/background' );
 
@@ -199,9 +199,9 @@ if ( ! class_exists( 'CSF_Field_background' ) ) {
           'id'       => 'background-attachment',
           'type'     => 'select',
           'options'  => array(
-            ''       => esc_html__( 'Background Attachment', 'csf' ),
-            'scroll' => esc_html__( 'Scroll', 'csf' ),
-            'fixed'  => esc_html__( 'Fixed', 'csf' ),
+            ''       => esc_html__( 'Background Attachment', 'b-chart' ),
+            'scroll' => esc_html__( 'Scroll', 'b-chart' ),
+            'fixed'  => esc_html__( 'Fixed', 'b-chart' ),
           ),
         ), $this->value['background-attachment'], $this->field_name(), 'field/background' );
 
@@ -215,10 +215,10 @@ if ( ! class_exists( 'CSF_Field_background' ) ) {
           'id'        => 'background-size',
           'type'      => 'select',
           'options'   => array(
-            ''        => esc_html__( 'Background Size', 'csf' ),
-            'cover'   => esc_html__( 'Cover', 'csf' ),
-            'contain' => esc_html__( 'Contain', 'csf' ),
-            'auto'    => esc_html__( 'Auto', 'csf' ),
+            ''        => esc_html__( 'Background Size', 'b-chart' ),
+            'cover'   => esc_html__( 'Cover', 'b-chart' ),
+            'contain' => esc_html__( 'Contain', 'b-chart' ),
+            'auto'    => esc_html__( 'Auto', 'b-chart' ),
           ),
         ), $this->value['background-size'], $this->field_name(), 'field/background' );
 
@@ -232,10 +232,10 @@ if ( ! class_exists( 'CSF_Field_background' ) ) {
           'id'            => 'background-origin',
           'type'          => 'select',
           'options'       => array(
-            ''            => esc_html__( 'Background Origin', 'csf' ),
-            'padding-box' => esc_html__( 'Padding Box', 'csf' ),
-            'border-box'  => esc_html__( 'Border Box', 'csf' ),
-            'content-box' => esc_html__( 'Content Box', 'csf' ),
+            ''            => esc_html__( 'Background Origin', 'b-chart' ),
+            'padding-box' => esc_html__( 'Padding Box', 'b-chart' ),
+            'border-box'  => esc_html__( 'Border Box', 'b-chart' ),
+            'content-box' => esc_html__( 'Content Box', 'b-chart' ),
           ),
         ), $this->value['background-origin'], $this->field_name(), 'field/background' );
 
@@ -249,10 +249,10 @@ if ( ! class_exists( 'CSF_Field_background' ) ) {
           'id'            => 'background-clip',
           'type'          => 'select',
           'options'       => array(
-            ''            => esc_html__( 'Background Clip', 'csf' ),
-            'border-box'  => esc_html__( 'Border Box', 'csf' ),
-            'padding-box' => esc_html__( 'Padding Box', 'csf' ),
-            'content-box' => esc_html__( 'Content Box', 'csf' ),
+            ''            => esc_html__( 'Background Clip', 'b-chart' ),
+            'border-box'  => esc_html__( 'Border Box', 'b-chart' ),
+            'padding-box' => esc_html__( 'Padding Box', 'b-chart' ),
+            'content-box' => esc_html__( 'Content Box', 'b-chart' ),
           ),
         ), $this->value['background-clip'], $this->field_name(), 'field/background' );
 
@@ -266,17 +266,17 @@ if ( ! class_exists( 'CSF_Field_background' ) ) {
           'id'            => 'background-blend-mode',
           'type'          => 'select',
           'options'       => array(
-            ''            => esc_html__( 'Background Blend Mode', 'csf' ),
-            'normal'      => esc_html__( 'Normal', 'csf' ),
-            'multiply'    => esc_html__( 'Multiply', 'csf' ),
-            'screen'      => esc_html__( 'Screen', 'csf' ),
-            'overlay'     => esc_html__( 'Overlay', 'csf' ),
-            'darken'      => esc_html__( 'Darken', 'csf' ),
-            'lighten'     => esc_html__( 'Lighten', 'csf' ),
-            'color-dodge' => esc_html__( 'Color Dodge', 'csf' ),
-            'saturation'  => esc_html__( 'Saturation', 'csf' ),
-            'color'       => esc_html__( 'Color', 'csf' ),
-            'luminosity'  => esc_html__( 'Luminosity', 'csf' ),
+            ''            => esc_html__( 'Background Blend Mode', 'b-chart' ),
+            'normal'      => esc_html__( 'Normal', 'b-chart' ),
+            'multiply'    => esc_html__( 'Multiply', 'b-chart' ),
+            'screen'      => esc_html__( 'Screen', 'b-chart' ),
+            'overlay'     => esc_html__( 'Overlay', 'b-chart' ),
+            'darken'      => esc_html__( 'Darken', 'b-chart' ),
+            'lighten'     => esc_html__( 'Lighten', 'b-chart' ),
+            'color-dodge' => esc_html__( 'Color Dodge', 'b-chart' ),
+            'saturation'  => esc_html__( 'Saturation', 'b-chart' ),
+            'color'       => esc_html__( 'Color', 'b-chart' ),
+            'luminosity'  => esc_html__( 'Luminosity', 'b-chart' ),
           ),
         ), $this->value['background-blend-mode'], $this->field_name(), 'field/background' );
 

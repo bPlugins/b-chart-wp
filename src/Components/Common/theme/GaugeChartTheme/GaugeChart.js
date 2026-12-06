@@ -1,10 +1,17 @@
 import { useEffect, useState, useRef } from 'react';
 import { getFrontendDevice } from '../../../../utils/stackedFunction';
 import { downloadCSV, downloadJSON, downloadPNG } from '../../../../utils/barchatFunction';
+import { sanitizeMarkup } from '../../../../utils/sanitizeMarkup';
 
-export function GaugeChart({ attributes, device }) {
+// The missing-options check lives here, before any hook runs, so the chart's hooks
+// are always called in the same order (React's Rules of Hooks).
+export function GaugeChart(props) {
+  if (!props?.attributes?.gaugeChartOptions) return null;
+  return <GaugeChartView {...props} />;
+}
+
+function GaugeChartView({ attributes, device }) {
   const { gaugeChartOptions, gaugeChartData, themeStyle, options } = attributes;
-  if (!gaugeChartOptions) return null;
   const resolvedConfig = gaugeChartOptions;
   const resolvedValue = resolvedConfig?.actualValue;
   const svgRef = useRef(null);
@@ -183,7 +190,7 @@ export function GaugeChart({ attributes, device }) {
   // Render SVG icon from IconLibrary
   const CurrencyIcon = () => {
     if (!currencySymbol || !isIcon) return null;
-    return <span className="currency-icon" dangerouslySetInnerHTML={{ __html: currencySymbol }} />;
+    return <span className="currency-icon" dangerouslySetInnerHTML={{ __html: sanitizeMarkup(currencySymbol) }} />;
   };
 
   const formatValue = (val, showSymbol = true) => {

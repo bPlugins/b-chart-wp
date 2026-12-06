@@ -4,7 +4,6 @@
  * Description: Create beautiful, interactive, and responsive data charts with bChart. A powerful WordPress chart plugin and Gutenberg block for data visualization.
  * Version: 2.0.1
  * Requires at least: 6.5
- * Tested up to: 7.1
  * Requires PHP: 7.4
  * Author: bPlugins
  * Author URI: https://bplugins.com

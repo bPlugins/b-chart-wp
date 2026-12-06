@@ -18,8 +18,8 @@ if ( ! class_exists( 'CSF_Field_upload' ) ) {
 
       $args = wp_parse_args( $this->field, array(
         'library'      => array(),
-        'button_title' => esc_html__( 'Upload', 'csf' ),
-        'remove_title' => esc_html__( 'Remove', 'csf' ),
+        'button_title' => esc_html__( 'Upload', 'b-chart' ),
+        'remove_title' => esc_html__( 'Remove', 'b-chart' ),
       ) );
 
       echo $this->field_before();

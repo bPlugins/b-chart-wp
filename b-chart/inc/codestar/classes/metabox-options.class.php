@@ -16,6 +16,8 @@ if ( ! class_exists( 'CSF_Metabox' ) ) {
     public $pre_fields     = array();
     public $sections       = array();
     public $post_type      = array();
+    public $post_formats   = array();
+    public $page_templates = array();
     public $args           = array(
       'title'              => '',
       'post_type'          => 'post',
@@ -273,7 +275,7 @@ if ( ! class_exists( 'CSF_Metabox' ) ) {
 
               } else {
 
-                echo '<div class="csf-no-option">'. esc_html__( 'No data available.', 'csf' ) .'</div>';
+                echo '<div class="csf-no-option">'. esc_html__( 'No data available.', 'b-chart' ) .'</div>';
 
               }
 
@@ -290,8 +292,8 @@ if ( ! class_exists( 'CSF_Metabox' ) ) {
               echo '<div class="csf-sections-reset">';
               echo '<label>';
               echo '<input type="checkbox" name="'. esc_attr( $this->unique ) .'[_reset]" />';
-              echo '<span class="button csf-button-reset">'. esc_html__( 'Reset', 'csf' ) .'</span>';
-              echo '<span class="button csf-button-cancel">'. sprintf( '<small>( %s )</small> %s', esc_html__( 'update post', 'csf' ), esc_html__( 'Cancel', 'csf' ) ) .'</span>';
+              echo '<span class="button csf-button-reset">'. esc_html__( 'Reset', 'b-chart' ) .'</span>';
+              echo '<span class="button csf-button-cancel">'. sprintf( '<small>( %s )</small> %s', esc_html__( 'update post', 'b-chart' ), esc_html__( 'Cancel', 'b-chart' ) ) .'</span>';
               echo '</label>';
               echo '</div>';
 

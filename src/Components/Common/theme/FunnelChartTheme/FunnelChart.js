@@ -5,7 +5,7 @@ import HorizontalFunnel from './renderHorizontalFunnel';
 import { getFrontendDevice } from '../../../../utils/stackedFunction';
 import { downloadPNG } from '../../../../utils/groupchartFunction';
 
-const FunnelChart = ({ attributes = {}, device }) => {
+const FunnelChartView = ({ attributes = {}, device }) => {
   const { columnBarData, options, styles } = attributes;
   const { valueColor } = styles;
 
@@ -50,10 +50,6 @@ const FunnelChart = ({ attributes = {}, device }) => {
   const metrics = useMemo(() => getResponsiveMetrics(currentDevice, columnBarData, funnelGap), [currentDevice, funnelGap, columnBarData]);
 
   const chartWidth = useMemo(() => (funnelOrientation === 'horizontal' ? getHorizontalMinWidth(size.width || 500, columnBarData) : size.width || 500), [funnelOrientation, size.width, columnBarData]);
-
-  if (!columnBarData || columnBarData.length === 0) {
-    return null;
-  }
 
   const maxValue = Math.max(...columnBarData.map((d) => d.value));
 
@@ -218,6 +214,14 @@ const FunnelChart = ({ attributes = {}, device }) => {
       </svg>
     </div>
   );
+};
+
+// The empty-data check lives here, before any hook runs, so the chart's hooks are
+// always called in the same order (React's Rules of Hooks).
+const FunnelChart = (props) => {
+  const columnBarData = props?.attributes?.columnBarData;
+  if (!columnBarData || columnBarData.length === 0) return null;
+  return <FunnelChartView {...props} />;
 };
 
 export default FunnelChart;

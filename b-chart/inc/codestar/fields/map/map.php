@@ -11,7 +11,6 @@ if ( ! class_exists( 'CSF_Field_map' ) ) {
   class CSF_Field_map extends CSF_Fields {
 
     public $version = '1.7.1';
-    public $cdn_url = 'https://cdn.jsdelivr.net/npm/leaflet@';
 
     public function __construct( $field, $value = '', $unique = '', $where = '', $parent = '' ) {
       parent::__construct( $field, $value, $unique, $where, $parent );
@@ -20,9 +19,9 @@ if ( ! class_exists( 'CSF_Field_map' ) ) {
     public function render() {
 
       $args              = wp_parse_args( $this->field, array(
-        'placeholder'    => esc_html__( 'Search...', 'csf' ),
-        'latitude_text'  => esc_html__( 'Latitude', 'csf' ),
-        'longitude_text' => esc_html__( 'Longitude', 'csf' ),
+        'placeholder'    => esc_html__( 'Search...', 'b-chart' ),
+        'latitude_text'  => esc_html__( 'Latitude', 'b-chart' ),
+        'longitude_text' => esc_html__( 'Longitude', 'b-chart' ),
         'address_field'  => '',
         'height'         => '',
       ) );
@@ -81,11 +80,12 @@ if ( ! class_exists( 'CSF_Field_map' ) ) {
     public function enqueue() {
 
       if ( ! wp_script_is( 'csf-leaflet' ) ) {
-        wp_enqueue_script( 'csf-leaflet', esc_url( $this->cdn_url . $this->version .'/dist/leaflet.js' ), array( 'csf' ), $this->version, true );
+        // Leaflet 1.7.1 ships with the plugin (assets/vendor/leaflet).
+        wp_enqueue_script( 'csf-leaflet', CSF::include_plugin_url( 'assets/vendor/leaflet/leaflet.js' ), array( 'csf' ), $this->version, true );
       }
 
       if ( ! wp_style_is( 'csf-leaflet' ) ) {
-        wp_enqueue_style( 'csf-leaflet', esc_url( $this->cdn_url . $this->version .'/dist/leaflet.css' ), array(), $this->version );
+        wp_enqueue_style( 'csf-leaflet', CSF::include_plugin_url( 'assets/vendor/leaflet/leaflet.css' ), array(), $this->version );
       }
 
       if ( ! wp_script_is( 'jquery-ui-autocomplete' ) ) {

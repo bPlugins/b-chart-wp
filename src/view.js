@@ -3,21 +3,42 @@ import './style.scss';
 import Style from './Components/Common/Style';
 import Theme from './Components/Frontend/Theme';
 
-document.addEventListener( 'DOMContentLoaded', () => {
+const renderCharts = () => {
 	const blockNameEls = document.querySelectorAll( '.wp-block-bpbcb-b-chart' );
 	blockNameEls.forEach( ( blockNameEl ) => {
-		const attributes = JSON.parse( blockNameEl.dataset.attributes );
+		// Each block is rendered on its own: a block with broken data must not
+		// stop the other charts on the page. A block that has already been
+		// rendered no longer carries data-attributes, so it is skipped.
+		if ( ! blockNameEl.dataset.attributes ) {
+			return;
+		}
 
-		createRoot( blockNameEl ).render(
-			<>
-				<Style attributes={ attributes } id={ blockNameEl.id } />
+		try {
+			const attributes = JSON.parse( blockNameEl.dataset.attributes );
 
-				<div className="bp-bchart-block">
-					<Theme { ...{ attributes } } />
-				</div>
-			</>
-		);
+			createRoot( blockNameEl ).render(
+				<>
+					<Style attributes={ attributes } id={ blockNameEl.id } />
 
-		blockNameEl?.removeAttribute( 'data-attributes' );
+					<div className="bp-bchart-block">
+						<Theme { ...{ attributes } } />
+					</div>
+				</>
+			);
+
+			blockNameEl?.removeAttribute( 'data-attributes' );
+		} catch ( error ) {
+			// eslint-disable-next-line no-console
+			console.error( 'bChart: could not render a chart.', error );
+		}
 	} );
-} );
+};
+
+// The script is usually loaded before the page has finished parsing, but it can
+// also arrive later (deferred or delayed by an optimisation plugin), when
+// DOMContentLoaded has already fired.
+if ( document.readyState === 'loading' ) {
+	document.addEventListener( 'DOMContentLoaded', renderCharts );
+} else {
+	renderCharts();
+}

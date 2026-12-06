@@ -151,6 +151,11 @@ if ( ! class_exists( 'CSF_Nav_Menu_Options' ) ) {
         return $menu_item_db_id;
       }
 
+      // Menus are edited with the edit_theme_options capability.
+      if ( ! current_user_can( 'edit_theme_options' ) ) {
+        return $menu_item_db_id;
+      }
+
       // XSS ok.
       // No worries, This "POST" requests is sanitizing in the below foreach.
       $request = ( ! empty( $_POST[ $this->unique ][ $menu_item_db_id ] ) ) ? $_POST[ $this->unique ][ $menu_item_db_id ] : array();

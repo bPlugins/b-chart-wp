@@ -10,6 +10,13 @@
 if ( ! class_exists( 'CSF_Fields' ) ) {
   abstract class CSF_Fields extends CSF_Abstract {
 
+    // Declared so PHP 8.2+ does not raise "dynamic property" deprecations.
+    public $field  = array();
+    public $value  = '';
+    public $unique = '';
+    public $where  = '';
+    public $parent = '';
+
     public function __construct( $field = array(), $value = '', $unique = '', $where = '', $parent = '' ) {
       $this->field  = $field;
       $this->value  = $value;

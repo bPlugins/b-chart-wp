@@ -22,11 +22,11 @@ if ( ! class_exists( 'CSF_Field_border' ) ) {
         'bottom_icon'        => '<i class="fas fa-long-arrow-alt-down"></i>',
         'right_icon'         => '<i class="fas fa-long-arrow-alt-right"></i>',
         'all_icon'           => '<i class="fas fa-arrows-alt"></i>',
-        'top_placeholder'    => esc_html__( 'top', 'csf' ),
-        'right_placeholder'  => esc_html__( 'right', 'csf' ),
-        'bottom_placeholder' => esc_html__( 'bottom', 'csf' ),
-        'left_placeholder'   => esc_html__( 'left', 'csf' ),
-        'all_placeholder'    => esc_html__( 'all', 'csf' ),
+        'top_placeholder'    => esc_html__( 'top', 'b-chart' ),
+        'right_placeholder'  => esc_html__( 'right', 'b-chart' ),
+        'bottom_placeholder' => esc_html__( 'bottom', 'b-chart' ),
+        'left_placeholder'   => esc_html__( 'left', 'b-chart' ),
+        'all_placeholder'    => esc_html__( 'all', 'b-chart' ),
         'top'                => true,
         'left'               => true,
         'bottom'             => true,
@@ -48,15 +48,15 @@ if ( ! class_exists( 'CSF_Field_border' ) ) {
       );
 
       $border_props = array(
-        'solid'     => esc_html__( 'Solid', 'csf' ),
-        'dashed'    => esc_html__( 'Dashed', 'csf' ),
-        'dotted'    => esc_html__( 'Dotted', 'csf' ),
-        'double'    => esc_html__( 'Double', 'csf' ),
-        'inset'     => esc_html__( 'Inset', 'csf' ),
-        'outset'    => esc_html__( 'Outset', 'csf' ),
-        'groove'    => esc_html__( 'Groove', 'csf' ),
-        'ridge'     => esc_html__( 'ridge', 'csf' ),
-        'none'      => esc_html__( 'None', 'csf' )
+        'solid'     => esc_html__( 'Solid', 'b-chart' ),
+        'dashed'    => esc_html__( 'Dashed', 'b-chart' ),
+        'dotted'    => esc_html__( 'Dotted', 'b-chart' ),
+        'double'    => esc_html__( 'Double', 'b-chart' ),
+        'inset'     => esc_html__( 'Inset', 'b-chart' ),
+        'outset'    => esc_html__( 'Outset', 'b-chart' ),
+        'groove'    => esc_html__( 'Groove', 'b-chart' ),
+        'ridge'     => esc_html__( 'ridge', 'b-chart' ),
+        'none'      => esc_html__( 'None', 'b-chart' )
       );
 
       $default_value = ( ! empty( $this->field['default'] ) ) ? wp_parse_args( $this->field['default'], $default_value ) : $default_value;

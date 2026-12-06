@@ -11,7 +11,12 @@ if ( ! class_exists( 'CSF_Field_code_editor' ) ) {
   class CSF_Field_code_editor extends CSF_Fields {
 
     public $version = '5.58.2';
-    public $cdn_url = 'https://cdn.jsdelivr.net/npm/codemirror@';
+
+    // CodeMirror 5.58.2 ships with the plugin (assets/vendor/codemirror), so the
+    // editor, its modes and its themes load from this site instead of a CDN.
+    public function base_url() {
+      return CSF::include_plugin_url( 'assets/vendor/codemirror' );
+    }
 
     public function __construct( $field, $value = '', $unique = '', $where = '', $parent = '' ) {
       parent::__construct( $field, $value, $unique, $where, $parent );
@@ -24,7 +29,7 @@ if ( ! class_exists( 'CSF_Field_code_editor' ) ) {
         'lineNumbers'   => true,
         'theme'         => 'default',
         'mode'          => 'htmlmixed',
-        'cdnURL'        => $this->cdn_url . $this->version,
+        'cdnURL'        => $this->base_url(),
       );
 
       $settings = ( ! empty( $this->field['settings'] ) ) ? $this->field['settings'] : array();
@@ -44,12 +49,12 @@ if ( ! class_exists( 'CSF_Field_code_editor' ) ) {
       if ( in_array( $page, array( 'revslider' ) ) ) { return; }
 
       if ( ! wp_script_is( 'csf-codemirror' ) ) {
-        wp_enqueue_script( 'csf-codemirror', esc_url( $this->cdn_url . $this->version .'/lib/codemirror.min.js' ), array( 'csf' ), $this->version, true );
-        wp_enqueue_script( 'csf-codemirror-loadmode', esc_url( $this->cdn_url . $this->version .'/addon/mode/loadmode.min.js' ), array( 'csf-codemirror' ), $this->version, true );
+        wp_enqueue_script( 'csf-codemirror', $this->base_url() .'/lib/codemirror.js', array( 'csf' ), $this->version, true );
+        wp_enqueue_script( 'csf-codemirror-loadmode', $this->base_url() .'/addon/mode/loadmode.js', array( 'csf-codemirror' ), $this->version, true );
       }
 
       if ( ! wp_style_is( 'csf-codemirror' ) ) {
-        wp_enqueue_style( 'csf-codemirror', esc_url( $this->cdn_url . $this->version .'/lib/codemirror.min.css' ), array(), $this->version );
+        wp_enqueue_style( 'csf-codemirror', $this->base_url() .'/lib/codemirror.css', array(), $this->version );
       }
 
     }

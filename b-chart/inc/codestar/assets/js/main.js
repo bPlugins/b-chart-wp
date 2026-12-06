@@ -618,7 +618,7 @@
 								data_editor.cdnURL +
 								'/theme/' +
 								data_editor.theme +
-								'.min.css',
+								'.css',
 							type: 'text/css',
 							media: 'all',
 						} );
@@ -627,7 +627,7 @@
 					}
 
 					CodeMirror.modeURL =
-						data_editor.cdnURL + '/mode/%N/%N.min.js';
+						data_editor.cdnURL + '/mode/%N/%N.js';
 					CodeMirror.autoLoadMode( code_editor, data_editor.mode );
 
 					code_editor.on( 'change', function ( editor, event ) {

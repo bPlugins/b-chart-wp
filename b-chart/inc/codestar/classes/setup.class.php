@@ -286,19 +286,12 @@ if ( ! class_exists( 'CSF' ) ) {
     // Set directory constants
     public static function constants() {
 
-      // We need this path-finder code for set URL of framework
-      $dirname        = str_replace( '//', '/', wp_normalize_path( dirname( dirname( __FILE__ ) ) ) );
-      $theme_dir      = str_replace( '//', '/', wp_normalize_path( get_parent_theme_file_path() ) );
-      $plugin_dir     = str_replace( '//', '/', wp_normalize_path( WP_PLUGIN_DIR ) );
-      $located_plugin = ( preg_match( '#'. self::sanitize_dirname( $plugin_dir ) .'#', self::sanitize_dirname( $dirname ) ) ) ? true : false;
-      $directory      = ( $located_plugin ) ? $plugin_dir : $theme_dir;
-      $directory_uri  = ( $located_plugin ) ? WP_PLUGIN_URL : get_parent_theme_file_uri();
-      $foldername     = str_replace( $directory, '', $dirname );
-      $protocol_uri   = ( is_ssl() ) ? 'https' : 'http';
-      $directory_uri  = set_url_scheme( $directory_uri, $protocol_uri );
-
-      self::$dir = $dirname;
-      self::$url = $directory_uri . $foldername;
+      // This copy of the framework always ships inside the bChart plugin, so its
+      // path and URL come from the WordPress plugin helpers. plugins_url() follows
+      // custom plugin directories, symlinked plugins and the site's HTTPS setting,
+      // which the old WP_PLUGIN_DIR / WP_PLUGIN_URL string matching did not.
+      self::$dir = untrailingslashit( wp_normalize_path( plugin_dir_path( dirname( __FILE__ ) ) ) );
+      self::$url = untrailingslashit( plugins_url( '', dirname( __FILE__ ) ) );
 
     }
 
@@ -393,7 +386,9 @@ if ( ! class_exists( 'CSF' ) ) {
 
     // Setup textdomain
     public static function textdomain() {
-      load_textdomain( 'csf', self::$dir .'/languages/'. get_locale() .'.mo' );
+      // The framework's strings use the bChart text domain (b-chart), which
+      // WordPress loads on demand from translate.wordpress.org. Loading a .mo
+      // file into it here would stop those translations from loading.
     }
 
     // Set all of used fields
@@ -502,13 +497,11 @@ if ( ! class_exists( 'CSF' ) ) {
       wp_enqueue_style( 'wp-color-picker' );
       wp_enqueue_script( 'wp-color-picker' );
 
-      // Font awesome 4 and 5 loader
-      if ( apply_filters( 'csf_fa4', false ) ) {
-        wp_enqueue_style( 'csf-fa', 'https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome'. $min .'.css', array(), '4.7.0', 'all' );
-      } else {
-        wp_enqueue_style( 'csf-fa5', 'https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.15.1/css/all'. $min .'.css', array(), '5.14.0', 'all' );
-        wp_enqueue_style( 'csf-fa5-v4-shims', 'https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.15.1/css/v4-shims'. $min .'.css', array(), '5.14.0', 'all' );
-      }
+      // Font Awesome 5.15.1, bundled locally (assets/vendor/fontawesome).
+      // The v4 shims keep Font Awesome 4 class names working, so the csf_fa4
+      // filter needs no separate copy of Font Awesome 4.
+      wp_enqueue_style( 'csf-fa5', self::include_plugin_url( 'assets/vendor/fontawesome/css/all'. $min .'.css' ), array(), '5.15.1', 'all' );
+      wp_enqueue_style( 'csf-fa5-v4-shims', self::include_plugin_url( 'assets/vendor/fontawesome/css/v4-shims'. $min .'.css' ), array(), '5.15.1', 'all' );
 
       // Main style
       wp_enqueue_style( 'csf', self::include_plugin_url( 'assets/css/style'. $min .'.css' ), array(), self::$version, 'all' );
@@ -526,10 +519,11 @@ if ( ! class_exists( 'CSF' ) ) {
       wp_localize_script( 'csf', 'csf_vars', array(
         'color_palette'     => apply_filters( 'csf_color_palette', array() ),
         'i18n'              => array(
-          'confirm'         => esc_html__( 'Are you sure?', 'csf' ),
-          'typing_text'     => esc_html__( 'Please enter %s or more characters', 'csf' ),
-          'searching_text'  => esc_html__( 'Searching...', 'csf' ),
-          'no_results_text' => esc_html__( 'No results found.', 'csf' ),
+          'confirm'         => esc_html__( 'Are you sure?', 'b-chart' ),
+          /* translators: %s: minimum number of characters to type before searching. */
+          'typing_text'     => esc_html__( 'Please enter %s or more characters', 'b-chart' ),
+          'searching_text'  => esc_html__( 'Searching...', 'b-chart' ),
+          'no_results_text' => esc_html__( 'No results found.', 'b-chart' ),
         ),
       ) );
 
@@ -592,7 +586,8 @@ if ( ! class_exists( 'CSF' ) ) {
             $fonts[] = $family . ( ( ! empty( $styles ) ) ? ':'. implode( ',', $styles ) : '' );
           }
 
-          wp_enqueue_script( 'csf-google-web-fonts', esc_url( '//ajax.googleapis.com/ajax/libs/webfont/1.6.26/webfont.js' ), array(), null );
+          // Web Font Loader 1.6.28, bundled locally (assets/vendor/webfontloader).
+          wp_enqueue_script( 'csf-google-web-fonts', self::include_plugin_url( 'assets/vendor/webfontloader/webfontloader.js' ), array(), '1.6.28' );
 
           wp_localize_script( 'csf-google-web-fonts', 'WebFontConfig', array( 'google' => array( 'families' => $fonts ) ) );
 
@@ -631,7 +626,7 @@ if ( ! class_exists( 'CSF' ) ) {
         $field_type = $field['type'];
 
         $field            = array();
-        $field['content'] = esc_html__( 'Oops! Not allowed.', 'csf' ) .' <strong>('. $field_type .')</strong>';
+        $field['content'] = esc_html__( 'Oops! Not allowed.', 'b-chart' ) .' <strong>('. $field_type .')</strong>';
         $field['type']    = 'notice';
         $field['style']   = 'danger';
 
@@ -705,11 +700,11 @@ if ( ! class_exists( 'CSF' ) ) {
           $instance = new $classname( $field, $value, $unique, $where, $parent );
           $instance->render();
         } else {
-          echo '<p>'. esc_html__( 'Field not found!', 'csf' ) .'</p>';
+          echo '<p>'. esc_html__( 'Field not found!', 'b-chart' ) .'</p>';
         }
 
       } else {
-        echo '<p>'. esc_html__( 'Field not found!', 'csf' ) .'</p>';
+        echo '<p>'. esc_html__( 'Field not found!', 'b-chart' ) .'</p>';
       }
 
       echo ( ! empty( $field['title'] ) || ! empty( $field['fancy_title'] ) ) ? wp_kses('</div>', array('div' => array()) ) : '';

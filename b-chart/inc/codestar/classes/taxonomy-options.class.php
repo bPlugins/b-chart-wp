@@ -179,6 +179,11 @@ if ( ! class_exists( 'CSF_Taxonomy_Options' ) ) {
         return $term_id;
       }
 
+      // The nonce is not term-scoped, so also check the user may edit this term.
+      if ( ! current_user_can( 'edit_term', $term_id ) ) {
+        return $term_id;
+      }
+
       // XSS ok.
       // No worries, This "POST" requests is sanitizing in the below foreach.
       $request = ( ! empty( $_POST[ $this->unique ] ) ) ? $_POST[ $this->unique ] : array();

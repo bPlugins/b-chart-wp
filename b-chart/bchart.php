@@ -4,23 +4,22 @@ if (!defined('ABSPATH')) { exit; }
     define('BPBC_PLUGIN_DIR', plugin_dir_url(__FILE__));
     define('BPBC_VER', '1.0.1');
 
-    // LOAD PLUGIN TEXT-DOMAIN
-    function bpbc_load_textdomain()
-    {
-        load_plugin_textdomain('b-chart', false, dirname(__FILE__) . "/languages");
-    }
-    add_action("plugins_loaded", 'bpbc_load_textdomain');
+    // Translations for the b-chart text domain are loaded on demand by WordPress
+    // (translate.wordpress.org), so no load_plugin_textdomain() call is needed.
 
     // CHART ASSETS
     function bpbc_assets()
     {
-        wp_register_script('bpbc-chart', BPBC_PLUGIN_DIR . 'public/assets/js/chart.min.js', [], BPBC_VER, true);
-        wp_register_script('bpbc-chart-config', BPBC_PLUGIN_DIR . 'public/assets/js/chart-config.js', ['bpbc-chart'], BPBC_VER, true);
+        // Chart.js is versioned by its own release and the config by the plugin
+        // version, so browsers drop cached copies when either one changes.
+        $config_ver = defined('BPBCB_VERSION') ? BPBCB_VERSION : BPBC_VER;
+        wp_register_script('bpbc-chart', BPBC_PLUGIN_DIR . 'public/assets/js/chart.min.js', [], '4.6.2', true);
+        wp_register_script('bpbc-chart-config', BPBC_PLUGIN_DIR . 'public/assets/js/chart-config.js', ['bpbc-chart'], $config_ver, true);
         wp_enqueue_script('bpbc-chart');
         wp_enqueue_script('bpbc-chart-config');
 
         // Style
-        wp_register_style('bpbc-custom-style', plugin_dir_url(__FILE__) . 'public/assets/css/custom-style.css');
+        wp_register_style('bpbc-custom-style', plugin_dir_url(__FILE__) . 'public/assets/css/custom-style.css', array(), BPBCB_VERSION);
         wp_enqueue_style('bpbc-custom-style');
 
     }
@@ -29,8 +28,8 @@ if (!defined('ABSPATH')) { exit; }
     // Additional admin style
     function bpbc_admin_style()
     {
-        wp_register_style('bpbc-admin-style', plugin_dir_url(__FILE__) . 'public/assets/css/admin-style.css');
-        wp_register_style('bpbc-readonly-style', plugin_dir_url(__FILE__) . 'public/assets/css/readonly.css');
+        wp_register_style('bpbc-admin-style', plugin_dir_url(__FILE__) . 'public/assets/css/admin-style.css', array(), BPBCB_VERSION);
+        wp_register_style('bpbc-readonly-style', plugin_dir_url(__FILE__) . 'public/assets/css/readonly.css', array(), BPBCB_VERSION);
         wp_enqueue_style('bpbc-admin-style');
         wp_enqueue_style('bpbc-readonly-style');
     }
@@ -104,7 +103,7 @@ if (!defined('ABSPATH')) { exit; }
             'view_item'      => __('View Chart ', 'b-chart'),
             // 'all_items'             => __('All Charts - Legacy', 'b-chart'),
             'all_items'      => __('Chart - Legacy', 'b-chart'),
-            'not_found'      => __('Sorry, we couldn\'t find the Feed you are looking for.'),
+            'not_found'      => __('Sorry, we couldn\'t find the Chart you are looking for.', 'b-chart'),
         ];
         $args = [
             'labels'          => $labels,
@@ -142,10 +141,9 @@ if (!defined('ABSPATH')) { exit; }
 /*-------------------------------------------------------------------------------*/
 
     // Hide & Disabled View, Quick Edit and Preview Button
-    function bpbc_remove_row_actions($idtions)
+    function bpbc_remove_row_actions($idtions, $post = null)
     {
-        global $post;
-        if ($post->post_type == 'bchart') {
+        if ($post instanceof WP_Post && $post->post_type == 'bchart') {
             unset($idtions['view']);
             unset($idtions['inline hide-if-no-js']);
         }
@@ -161,7 +159,7 @@ if (!defined('ABSPATH')) { exit; }
     {
         $my_post_type = 'bchart';
         global $post;
-        if ($post->post_type == $my_post_type) {
+        if ($post instanceof WP_Post && $post->post_type == $my_post_type) {
             echo '
             <style type="text/css">
                 #misc-publishing-actions,
@@ -181,7 +179,7 @@ if (!defined('ABSPATH')) { exit; }
 
     function bpbc_updated_messages($messages)
     {
-        $messages['bchart'][1] = __('Chart Item updated ', 'bchart');
+        $messages['bchart'][1] = __('Chart Item updated ', 'b-chart');
         return $messages;
     }
     add_filter('post_updated_messages', 'bpbc_updated_messages');
@@ -209,7 +207,8 @@ if (!defined('ABSPATH')) { exit; }
     function bpbc_admin_footer($text)
     {
         if ('bchart' === get_post_type()) {
-            $url  = 'https://wordpress.org/plugins/b-chart/reviews/?filter=5#new-post';
+            $url  = 'https://wordpress.org/support/plugin/b-chart/reviews/';
+            /* translators: %s: URL of the plugin's reviews page on WordPress.org. */
             $text = sprintf(__('If you like <strong> B-Chart </strong> please leave us a <a href="%s" target="_blank">&#9733;&#9733;&#9733;&#9733;&#9733;</a> rating. Your Review is very important to us as it helps us to grow more. ', 'b-chart'), $url);
         }
         return $text;
@@ -223,7 +222,7 @@ if (!defined('ABSPATH')) { exit; }
     function bpbc_shortcode_area()
     {
         global $post;
-    if ($post->post_type == 'bchart'): ?>
+    if ($post instanceof WP_Post && $post->post_type == 'bchart'): ?>
 
         <div class="bpbc_shortcode_gen">
             <label for="bpbc_shortcode"><?php esc_html_e('Copy this shortcode and paste it into your post, page, text widget content  or custom-template.php', 'b-chart')?>:</label>

@@ -17,9 +17,9 @@ if ( ! class_exists( 'CSF_Field_gallery' ) ) {
     public function render() {
 
       $args = wp_parse_args( $this->field, array(
-        'add_title'   => esc_html__( 'Add Gallery', 'csf' ),
-        'edit_title'  => esc_html__( 'Edit Gallery', 'csf' ),
-        'clear_title' => esc_html__( 'Clear', 'csf' ),
+        'add_title'   => esc_html__( 'Add Gallery', 'b-chart' ),
+        'edit_title'  => esc_html__( 'Edit Gallery', 'b-chart' ),
+        'clear_title' => esc_html__( 'Clear', 'b-chart' ),
       ) );
 
       $hidden = ( empty( $this->value ) ) ? ' hidden' : '';

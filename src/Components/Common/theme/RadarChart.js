@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { getFrontendDevice } from '../../../utils/stackedFunction';
 import { downloadCSV, downloadJSON, downloadPNG } from '../../../utils/barchatFunction';
 
-const RadarChart = ({ max = 100, title = 'Radar Chart', attributes = [], device }) => {
+const RadarChartView = ({ max = 100, title = 'Radar Chart', attributes = [], device }) => {
   const { options = {}, themeStyle = '', styles } = attributes;
 
   const { polygonFill, radarChartSize, pointStyle, pointSize: radarPointSize, radarRotation = 0, concentricGridLines } = options;
@@ -198,8 +198,6 @@ const RadarChart = ({ max = 100, title = 'Radar Chart', attributes = [], device 
     },
     [getSVGCoords, findClosestThrottled]
   );
-
-  if (!radarChartData.length) return null;
 
   /* -------------------- Dot Point Style -------------------- */
   const renderPointShape = useCallback(
@@ -496,6 +494,15 @@ const RadarChart = ({ max = 100, title = 'Radar Chart', attributes = [], device 
       </div>
     </div>
   );
+};
+
+// The empty-data check lives here, before any hook runs, so the chart's hooks are
+// always called in the same order (React's Rules of Hooks). Going from no data to
+// some data, or back, mounts or unmounts the chart instead of crashing it.
+const RadarChart = (props) => {
+  const radarChartData = props?.attributes?.scatterData || [];
+  if (!radarChartData.length) return null;
+  return <RadarChartView {...props} />;
 };
 
 export default RadarChart;

@@ -1,7 +1,7 @@
 === bChart - Interactive Data Charts ===
-Contributors: bplugins, shehabulislam, abuhayat, tomorbplugins
+Contributors: bplugins, shihabshamim, abuhayat, 
 Tags: chart, graph, chart js, data visualization, block
-Requires at least: 6.5+
+Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
 Stable tag: 2.0.1
@@ -85,22 +85,62 @@ OR
 🔥 **[3D Viewer](https://3d-viewer.bplugins.com/)** – Display interactive 3D models on the webs.
 
 
-== External Services ==
+== External services ==
 
-This plugin connects to the following external services from the admin dashboard:
+This plugin connects to the external services listed below. Every request is described with when it happens, what is sent and what comes back.
 
-= bPlugins API =
+= Google Sheets (Live Data Hub) =
+
+The Live Data Hub can fill charts with values from a Google Sheet. It is **off by default**. Nothing is sent to Google until an administrator turns the hub on, picks Google Sheets as the source on the Resources page (Chart > Help And Demo > Resources) and saves a sheet link.
+
+All Google requests are made by your web server, not by your visitors' browsers. They happen:
+
+* when an administrator connects or tests a sheet on the Resources page;
+* when someone edits a post that contains a chart in the block editor (to preview the live values);
+* when a page with a chart is viewed and the cached values have expired. Values are cached for the sync interval chosen on the Resources page (1 minute to 24 hours, 5 minutes by default), and "Refresh now" clears the cache.
+
+**Public sheets** (shared with "anyone with the link"; no authentication):
+
+* `https://docs.google.com/spreadsheets/d/{sheet ID}/export?format=csv`: reads the sheet when you test the connection.
+* `https://docs.google.com/spreadsheets/d/{sheet ID}/export?format=xlsx`: reads the workbook to list its tab names.
+* `https://docs.google.com/spreadsheets/d/{sheet ID}/gviz/tq?tqx=out:csv&sheet={tab name}`: reads the values of the tab named after a chart type (for example "Bar Chart").
+* Data sent: the spreadsheet ID and tab name in the URL, plus the standard request data any web request carries (your server's IP address and user agent). No personal data and no WordPress data is sent.
+
+**Private sheets** (service account; authentication required):
+
+* `https://oauth2.googleapis.com/token`: requests a read-only access token (scope `spreadsheets.readonly`). The plugin sends a token request signed with the service account's private key; it contains the service account e-mail, the scope and a timestamp. The private key itself is never sent. The token is kept for up to an hour.
+* `https://sheets.googleapis.com/v4/spreadsheets/{sheet ID}`: reads the tab names (sheet titles and IDs only).
+* `https://sheets.googleapis.com/v4/spreadsheets/{sheet ID}/values/...`: reads the cell values (rows 1 to 500, columns A to Z) of the tab that feeds a chart.
+* Data sent: the spreadsheet ID, the tab name and the access token. The service account JSON you paste is stored in your WordPress database (`bpbcb_settings` option) and is only used to sign the token request.
+
+**Data received:** tab names and cell values. They are cached in your WordPress database (transients) and shown in your charts. A chart's own saved data is never changed, and it comes back as soon as the hub is turned off.
+
+* Google Terms of Service: [https://policies.google.com/terms](https://policies.google.com/terms)
+* Google APIs Terms of Service: [https://developers.google.com/terms](https://developers.google.com/terms)
+* Google Privacy Policy: [https://policies.google.com/privacy](https://policies.google.com/privacy)
+
+The WooCommerce source of the Live Data Hub reads orders from your own database and sends nothing to any outside service.
+
+= Google Fonts =
+
+Chart titles, labels and values can use Google Fonts (the default chart styles use the Manrope font). When a page shows such a chart, the visitor's browser loads the font stylesheet from `https://fonts.googleapis.com` and the font files from `https://fonts.gstatic.com`. The plugin's admin dashboard also loads its interface font from Google Fonts.
+
+* Data sent: the font family and the standard request data of the visitor's browser (IP address, user agent, referring page).
+* Google Fonts Terms: [https://developers.google.com/fonts/terms](https://developers.google.com/fonts/terms)
+* Google Privacy Policy: [https://policies.google.com/privacy](https://policies.google.com/privacy)
+
+= bPlugins API and images =
 
 * **Service URL:** [https://api.bplugins.com](https://api.bplugins.com)
-* **Purpose:** The plugin's admin dashboard fetches product comparison data and pricing information to display relevant upgrade options and feature details.
-* **Data Sent:** Only the plugin slug is transmitted; no personal or site data is collected.
+* **Purpose:** The plugin's admin dashboard fetches product comparison data and pricing information to display relevant upgrade options and feature details. The dashboard also shows product images from `https://bplugins.com`, and the chart type switcher in the block editor shows preview images from `https://templates.bplugins.com`.
+* **Data Sent:** Only the plugin slug is transmitted; no personal or site data is collected. Loading an image sends the standard request data of the browser (IP address, user agent).
 * **Terms of Service:** [https://bplugins.com/terms-of-service/](https://bplugins.com/terms-of-service/)
 * **Privacy Policy:** [https://bplugins.com/privacy-policy/](https://bplugins.com/privacy-policy/)
 
 = Freemius (wp.freemius.com) =
 * **Endpoint:** https://wp.freemius.com/
-* **Used for:** Processing plugin opt-in consent form submissions.
-* **Data sent:** Only after explicit user opt-in — user name, email, site URL, WP/PHP version, plugin version.
+* **Used for:** Processing plugin opt-in consent form submissions. When you choose to buy a plan from the Pricing or Black Friday page, the Freemius checkout (`https://checkout.freemius.com`) opens in a window on that page.
+* **Data sent:** Only after explicit user opt-in — user name, email, site URL, WP/PHP version, plugin version. The checkout receives what you type into it.
 * **Terms of Service:** [https://freemius.com/terms/](https://freemius.com/terms/)
 * **Privacy Policy:** [https://freemius.com/privacy/](https://freemius.com/privacy/)
 
@@ -118,6 +158,28 @@ This plugin connects to the following external services from the admin dashboard
 * **License:** GPL-2.0-or-later – https://www.gnu.org/licenses/gpl-2.0.html
 * **Purpose:** Shared utility library providing admin dashboard components and common Gutenberg editor controls.
 * **External Services:** The library may connect to bPlugins, WordPress.org, and Freemius services for product data and checkout functionality. See full details: https://github.com/bPlugins/bpl-tools#external-requests--why-they-are-made
+
+== Source Code ==
+
+The JavaScript and CSS in the `build/` folder are compiled. Their complete, human-readable source code is public:
+
+* **bChart source:** [https://github.com/bPlugins/b-chart-wp](https://github.com/bPlugins/b-chart-wp) (clone with `git clone https://github.com/bPlugins/b-chart-wp.git`). The `src/` folder holds the block (`src/index.js`, `src/view.js` for the front end, and `src/Components/`), the admin dashboard (`src/admin/dashboard.js`) and the shortcode copy script (`src/admin/shortcode/post.js`, built to `build/admin-post.js`).
+* **Shared bPlugins library:** [https://github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools). The block and dashboard import it from a `bpl-tools` folder placed next to the plugin folder.
+
+To build it yourself:
+
+1. Clone `b-chart-wp`, and clone `bpl-tools` into the same parent folder (so the two folders sit side by side).
+2. In the `b-chart-wp` folder, run `npm install`.
+3. Run `npm run build` (or `npm run start` while developing). The output is written to `build/`.
+
+= Bundled third-party libraries =
+
+* **Chart.js 4.6.2** (MIT): `b-chart/public/assets/js/chart.min.js`, used by legacy charts made with the `[bchart]` shortcode. Source: [https://github.com/chartjs/Chart.js](https://github.com/chartjs/Chart.js)
+* **Codestar Framework** (GPL-2.0-or-later): `b-chart/inc/codestar/`, the settings box of legacy charts. Source: [https://github.com/Codestar/codestar-framework](https://github.com/Codestar/codestar-framework)
+* **Font Awesome Free 5.15.1** (icons CC BY 4.0, fonts SIL OFL 1.1, code MIT): `b-chart/inc/codestar/assets/vendor/fontawesome/`. Source: [https://github.com/FortAwesome/Font-Awesome](https://github.com/FortAwesome/Font-Awesome)
+* **CodeMirror 5.58.2** (MIT): `b-chart/inc/codestar/assets/vendor/codemirror/`. Source: [https://github.com/codemirror/codemirror5](https://github.com/codemirror/codemirror5)
+* **Leaflet 1.7.1** (BSD-2-Clause): `b-chart/inc/codestar/assets/vendor/leaflet/`. Source: [https://github.com/Leaflet/Leaflet](https://github.com/Leaflet/Leaflet)
+* **Web Font Loader 1.6.28** (Apache-2.0): `b-chart/inc/codestar/assets/vendor/webfontloader/`. Source: [https://github.com/typekit/webfontloader](https://github.com/typekit/webfontloader)
 
 
 == Installation ==

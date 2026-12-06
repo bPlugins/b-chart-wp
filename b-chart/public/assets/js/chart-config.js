@@ -2,12 +2,16 @@ let bchartSeletor = document.querySelectorAll( '.bChart' );
 
 Object.values( bchartSeletor ).map( ( chartItem ) => {
 	let bchart = chartItem.getContext( '2d' );
-	let datasets = [];
 	let bchartData = chartItem.getAttribute( 'data-bchart' );
 	chartItem.removeAttribute( 'data-bchart' );
 
-	const bchartData_obj = JSON.parse( bchartData );
-	initializeChart( bchart, bchartData_obj );
+	// One chart with broken data must not stop the other charts on the page.
+	try {
+		const bchartData_obj = JSON.parse( bchartData );
+		initializeChart( bchart, bchartData_obj );
+	} catch ( error ) {
+		console.error( 'bChart: could not render a chart.', error );
+	}
 } );
 
 function initializeChart( bchart, bchartData_obj ) {
@@ -42,8 +46,10 @@ function initializeChart( bchart, bchartData_obj ) {
 
 	if ( ! [ 'bar', 'line', 'pie' ].includes( chart_type ) ) return false;
 
+	let datasets = [];
+
 	// Data
-	let labelName = bchartData_obj.chart_label_name;
+	let labelName = bchartData_obj.chart_label_name || '';
 	let labels = labelName.split( ',' );
 
 	if (
@@ -152,10 +158,10 @@ function getBarLineDataset( bchartData_obj ) {
 
 	if ( ! [ 'bar', 'line', 'radar' ].includes( chart_type ) ) return false;
 
-	Object.values( data_chart_opt ).map( ( data_item ) => {
-		data = [];
-		dataBackground = [];
-		dataBorder = [];
+	Object.values( data_chart_opt || {} ).map( ( data_item ) => {
+		const data = [];
+		const dataBackground = [];
+		const dataBorder = [];
 		if ( data_item.chart_datas ) {
 			Object.values( data_item.chart_datas ).map( ( item ) => {
 				data.push( item.data );
@@ -183,7 +189,7 @@ function getBarLineDataset( bchartData_obj ) {
 
 function getSpecialDatasets( bchartData_obj ) {
 	const dataSets = [];
-	labels = [];
+	const labels = [];
 	let dataBoxs = [];
 	let dataBackground = [];
 	let dataBorder = [];
@@ -192,7 +198,7 @@ function getSpecialDatasets( bchartData_obj ) {
 
 	if ( [ 'bar', 'line', 'radar' ].includes( chart_type ) ) return false;
 
-	Object.values( chart_opt_special ).map( ( item ) => {
+	Object.values( chart_opt_special || {} ).map( ( item ) => {
 		labels.push( item?.data_label );
 		dataBackground.push( item?.data_bg );
 		dataBorder.push( item?.data_bder_color );

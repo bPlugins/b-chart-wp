@@ -53,7 +53,8 @@ if (!class_exists('BPBCB_ShortCode')) {
       // global $pagenow;
       if( 'edit.php' === $hook || 'post.php' === $hook ){
         wp_enqueue_style( 'bpbcb-admin-post', BPBCB_DIR_URL . 'build/admin-post.css', [], BPBCB_VERSION );
-        wp_enqueue_script( 'bpbcb-admin-post', BPBCB_DIR_URL . 'build/admin-post.js', [], BPBCB_VERSION, true );
+        // admin-post.js calls wp.i18n.__() for its copy tooltip, so it needs wp-i18n.
+        wp_enqueue_script( 'bpbcb-admin-post', BPBCB_DIR_URL . 'build/admin-post.js', [ 'wp-i18n' ], BPBCB_VERSION, true );
         wp_set_script_translations( 'bpbcb-admin-post', 'b-chart', BPBCB_DIR_PATH . 'languages' );
       }
 	  }

@@ -2,6 +2,7 @@ import { useState, useEffect, useRef, useMemo } from 'react';
 import { generateDummyData, getHeikinAshiData, UP, DOWN, PAD } from './CandlestickUtils';
 import { drawChart } from './CandlestickRenderer';
 import { downloadCSV, downloadJSON } from '../../../../utils/barchatFunction';
+import { sanitizeMarkup } from '../../../../utils/sanitizeMarkup';
 
 const ChartExplorer = ({ attributes, device }) => {
   const canvasRef = useRef(null);
@@ -14,7 +15,8 @@ const ChartExplorer = ({ attributes, device }) => {
   const currencySymbol = options?.currencySymbol || '';
 
   // Render SVG icon from IconLibrary
-  const CurrencyIcon = () => currencySymbol ? <span className="currency-icon" dangerouslySetInnerHTML={{ __html: currencySymbol }} /> : null;
+  // Sanitised: the symbol can be an inline SVG icon, but it must never run scripts.
+  const CurrencyIcon = () => currencySymbol ? <span className="currency-icon" dangerouslySetInnerHTML={{ __html: sanitizeMarkup(currencySymbol) }} /> : null;
 
   const [hoveredIdx, setHoveredIdx] = useState(-1);
   const [data, setData] = useState([]);
