@@ -11,7 +11,7 @@ import { demoInfo, pricingInfo, welcomeInfo, uninstallCleanupItems } from '../ut
 import Resources from './Resources';
 
 const App = (props) => {
-	const { adminUrl } = props;
+	const { adminUrl, pluginUrl } = props;
 
 	return (
     <Router>
@@ -23,7 +23,7 @@ const App = (props) => {
 
           <Route path="demos" element={<Demos demoInfo={demoInfo} {...props} />} />
 
-          <Route path="pricing" element={<Pricing pricingInfo={pricingInfo} options={{}} {...props} />} />
+          <Route path="pricing" element={<Pricing pricingInfo={pricingInfo(pluginUrl)} options={{}} {...props} />} />
 
           <Route path="feature-comparison" element={<FeatureCompare plans={['free', 'pro']} {...props} />} />
 

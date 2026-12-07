@@ -190,7 +190,7 @@ const PieChartGeneral = ({ attributes, setAttributes, activeIndex, device, isLiv
       </PanelBody>
 
       <LiveDataLock isLiveData={isLiveData}>
-      <PanelBody className="bPlPanelBody" title={__('Pie Chart Data', 'image-viewer')} initialOpen={false}>
+      <PanelBody className="bPlPanelBody" title={__('Pie Chart Data', 'b-chart')} initialOpen={false}>
         <div className="bpbcb-uploadAndDownloadButton">
           {/* Upload */}
           <FileUploadUtility

@@ -63,7 +63,7 @@ Run on the folder `b-chart-free`, excluding `node_modules` and `src`. The tool w
   - the `render.php` escaping annotation
 - False positives:
   - 313 `TextDomainMismatch`: the folder name is not the slug.
-  - Live Data `NonceVerification`: the nonce is checked inside `bpbcb_guard()`.
+  - Live Data `NonceVerification`: the nonce was checked inside `bpbcb_guard()`; since 2026-12-06 each handler calls `check_ajax_referer` itself, so Plugin Check no longer reports it.
   - `(float)` cast flagged as unsanitized.
 - Remaining: about 380 findings inside the upstream Codestar framework (escaping, prefixing). Left on purpose, see CODE_AUDIT. **NEEDS ATTENTION**
 

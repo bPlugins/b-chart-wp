@@ -24,6 +24,7 @@ if (!class_exists('BPBCB_Admin_Menu')) {
             data-info='<?php echo esc_attr( wp_json_encode( [
             'version' => BPBCB_VERSION,
             'adminUrl' => admin_url(),
+            'pluginUrl' => BPBCB_DIR_URL,
             'deleteDataOnUninstall' => BPBCB_Options::getOptions()['delete_data_on_uninstall'],
             'uninstallNonce' => wp_create_nonce('bpbcb_uninstall_nonce'),
             'liveDataHub' => (bool) BPBCB_Options::getOptions()['live_data_hub'],
@@ -35,7 +36,6 @@ if (!class_exists('BPBCB_Admin_Menu')) {
 		}
     //scss load admin
     public function bpbcb_admin_EnqueueScripts( $screen ){
-      // Prefix match: also loads on the Black Friday page (BPBCB\Admin\Deal::SLUG = block-dashboard-deal).
       if (0 === strpos($screen, 'bpbcb_chart_page_block-dashboard')) {
         wp_enqueue_style('bpbcb-admin-dashboard-style', BPBCB_DIR_URL . 'build/admin/dashboard.css', [], BPBCB_VERSION);
         wp_enqueue_script('bpbcb-admin-dashboard-script', BPBCB_DIR_URL . 'build/admin/dashboard.js', ['react', 'react-dom', "wp-components", "wp-util", "wp-i18n"], BPBCB_VERSION, true);

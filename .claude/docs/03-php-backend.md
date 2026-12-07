@@ -6,7 +6,7 @@ Every PHP file of the plugin except the Live Data Hub classes (see [06-live-data
 
 | Constant | Value | Notes |
 |---|---|---|
-| `BPBCB_VERSION` | `'2.0.1'`, or `time()` on local hosts | Local = `HTTP_HOST` matches `localhost`, `127.0.0.1` or `[::1]` with an optional port. Used as asset `ver` and so busts the cache on every request locally. |
+| `BPBCB_VERSION` | `'2.1.0'` (2.0.1 until 2026-12-07), or `time()` on local hosts | Local = `HTTP_HOST` matches `localhost`, `127.0.0.1` or `[::1]` with an optional port. Used as asset `ver` and so busts the cache on every request locally. |
 | `BPBCB_DIR_URL` | `plugin_dir_url(__FILE__)` | |
 | `BPBCB_DIR_PATH` | `plugin_dir_path(__FILE__)` | Has a trailing slash. `class-bpbcb-Block.php` adds `'/b-chart/bchart.php'`, which gives a harmless double slash. |
 | `BPBCB_HAS_PRO` | `plugin_basename(__FILE__) === 'b-chart/b-chart.php'` | True only when the plugin folder is named `b-chart` (the wp.org slug). In the local folder `b-chart-free` it is false. **Defined but never read anywhere** (dead constant). |
@@ -15,15 +15,14 @@ Every PHP file of the plugin except the Live Data Hub classes (see [06-live-data
 
 ```
 b-chart.php
- ├─ if bc_fs() already exists (the other edition is active) → bc_fs()->set_basename(true, __FILE__) and stop
+ ├─ Pro guard (2026-12-06, replaces bc_fs()->set_basename): if 'b-chart-pro/b-chart.php' or 'b-chart/b-chart.php'
+ │  (never its own basename) is in active_plugins / network active_sitewide_plugins → load nothing
  └─ else
      ├─ define constants
-     ├─ bc_fs() → vendor/freemius-lite/start.php → fs_lite_dynamic_init([...])  (do_action 'bc_fs_loaded')
      └─ require includes/class-bpbcb-Block.php → new BPBCB_BChart()
              └─ plugins_loaded → bpbcb_load_dependencies():
                   b-chart-block.php            (BPBCB_B_Chart: block registration and editor data)
                   includes/AdminMenu.php       (BPBCB_Admin_Menu)
-                  includes/admin/Deal.php      (BPBCB\Admin\Deal)
                   includes/class-bpbcb-CPT.php (BPBCB_CPT)
                   includes/class-bpbcb-ShortCode.php (BPBCB_ShortCode)
                   includes/Options.php         (BPBCB_Options)
@@ -34,8 +33,8 @@ b-chart.php
 
 Every class file guards with `class_exists` and instantiates itself at the bottom.
 
-### Freemius (lite)
-`fs_lite_dynamic_init` in `b-chart.php`: id `28502`, slug `b-chart`, premium_slug `b-chart-pro`, `is_premium => false`, `has_premium_version => true`, `has_paid_plans => true`, `is_org_compliant => true`, menu slug `edit.php?post_type=bpbcb_chart`, first-path `…&page=block-dashboard#/welcome`, contact/support off. The header lines `@fs_premium_only /vendor/freemius` and `@fs_free_only /vendor/freemius-lite` are Freemius deployment directives: only `vendor/freemius-lite/` ships in the free build.
+### Freemius
+The Freemius-lite SDK (`vendor/freemius-lite`, `bc_fs()`, id 28502, `@fs_*` header tags) was removed on 2026-12-06. Since 2026-12-07 no checkout script is bundled either: the dashboard is built with bpl-tools v2.0.0 and buy buttons are `checkout.freemius.com` links in a new tab.
 
 ## Files
 
@@ -80,43 +79,41 @@ The other hub AJAX actions live in `class-bpbcb-live-data.php` (doc 06).
 
 ### `includes/AdminMenu.php` → `BPBCB_Admin_Menu`
 - Submenu **"Help And Demo"** under `edit.php?post_type=bpbcb_chart`: slug `block-dashboard`, capability `manage_options`, position 100.
-- It renders `<div id="bpbcbDashboard" data-info='{version, adminUrl, deleteDataOnUninstall, uninstallNonce, liveDataHub, liveDataHubNonce}'>`.
-- `admin_enqueue_scripts`: when the hook **starts with** `bpbcb_chart_page_block-dashboard` (this also matches the Deal page), it enqueues `build/admin/dashboard.css` and `build/admin/dashboard.js` (deps react, react-dom, wp-components, wp-util, wp-i18n). The React app is described in doc 07.
+- It renders `<div id="bpbcbDashboard" data-info='{version, adminUrl, pluginUrl (BPBCB_DIR_URL, since 2026-12-06), deleteDataOnUninstall, uninstallNonce, liveDataHub, liveDataHubNonce}'>`.
+- `admin_enqueue_scripts`: when the hook **starts with** `bpbcb_chart_page_block-dashboard`, it enqueues `build/admin/dashboard.css` and `build/admin/dashboard.js` (deps react, react-dom, wp-components, wp-util, wp-i18n).
 
-### `includes/admin/Deal.php` → `BPBCB\Admin\Deal`
-Black Friday page, shown until `END = '2026-12-07 23:59:59 UTC'` and only while `bc_fs()->can_use_premium_code()` is false.
-- `SLUG = 'block-dashboard-deal'`: the prefix keeps the dashboard assets loading.
-- `DISCOUNT = 45`, `UP_TO = 0` ("up to X%" mode when it is greater than DISCOUNT), `COUPON = 'BFCM2026'`.
-- `admin_menu` at priority 20 adds the submenu "Black Friday" with a purple badge.
-- It renders `<div id="bpbcbDeal" data-info='{version, endTime(ms), discount, upTo, coupon, dashboardUrl}'>`.
-- Static helpers: `endTime()`, `isActive()`, `isUpTo()`, `offText()`, `url()`.
-- **For the next sale, change only the constants.** After the END date the menu disappears on its own.
+### Deal page — removed 2026-12-06
+`includes/admin/Deal.php` (`BPBCB\Admin\Deal`, submenu `block-dashboard-deal`) was deleted with its require in `class-bpbcb-Block.php`, the `#bpbcbDeal` mount and `dealPageInfo`. bChart never had a promo banner.
 
 ### `includes/class-bpbcb-CPT.php` → `BPBCB_CPT`
-- CPT **`bpbcb_chart`**: `public => true` but `publicly_queryable => false`, no archive, `show_in_rest`, `template => [["bpbcb/b-chart"]]`, `template_lock => "all"` (one chart block per post), menu icon `dashicons-chart-line`, menu label "Chart".
+- CPT **`bpbcb_chart`**: `public => true` but `publicly_queryable => false`, no archive, `show_in_rest`, `template => [["bpbcb/b-chart"]]` (a new chart post starts with one chart block; `template_lock` removed 2026-12-06, WP.org review #48, so other blocks can be added; the shortcode still renders only the first chart block), menu icon `dashicons-chart-line`, menu label "Chart".
 - List columns: inserts **ShortCode** before Date. The cell is a readonly input `[bpbcb_chart id=N]` with `onclick="copyBPbcAdminShortcode('N')"` (the function comes from `build/admin-post.js`) and a tooltip. Unpublished posts get the class `bPbcAdminShortcode--unpublished` and the hint "Publish to make this shortcode work."
 - `admin_head`: on `bpbcb_chart` screens, inline CSS hides every "View" or "Preview" link (row actions, editor header, snackbar links, the submenu item after the CPT link).
 
 ### `includes/class-bpbcb-ShortCode.php` → `BPBCB_ShortCode`
 - Shortcode **`[bpbcb_chart id="N"]`**: `absint` the id, `get_post`, check the post type, then render the first `bpbcb/b-chart` block in `post_content` with `render_block()`. That runs `render.php`, so live data applies too.
 - Drafts render for users with `edit_post`. Visitors see published charts only.
+- Password-protected chart posts (2026-12-06, WP.org review #36): if `post_password_required($post)` and the user cannot `edit_post`, the shortcode returns the notice "This chart is password protected." (shown only to `edit_posts` users like the other notices; visitors get an empty string).
 - Errors (no id, wrong id, unpublished, no block) are shown as `<p class="bpbcbShortcodeNotice">` **only to users who can `edit_posts`**. Visitors get an empty string.
-- `admin_enqueue_scripts` on `edit.php` or `post.php` (every post type): `build/admin-post.css` and `build/admin-post.js` plus script translations.
+- `admin_enqueue_scripts` on `edit.php` or `post.php` **only when the screen's post type is `bpbcb_chart`** (scoped 2026-12-06, WP.org review #35): `build/admin-post.css` and `build/admin-post.js` plus script translations.
 
 ### `src/render.php` (copied to `build/render.php` by `--webpack-copy-php`)
 1. `$id = wp_unique_id('BpbcbBChart-')`.
 2. If `BPBCB_Live_Data` exists: `$live = BPBCB_Live_Data::bpbcb_live_attributes($attributes['themeStyle'] ?? 'themeOne')`. If it is an array, `gaugeChartOptions` is **merged** (live sets value and scale, the block keeps size, type and title) and every other key **replaces** the attribute. Saved attributes in the DB are never changed.
-3. Prints `<div {get_block_wrapper_attributes()} id='…' data-attributes='{json}'></div>`. `view.js` hydrates it.
+3. `b-chart-block.php` adds an inline script before the editor and view scripts: `window.bpbcbBuildUrl = "<plugin>/build/"` (2026-12-06). `src/utils/localFonts.js` uses it to build the URLs of the bundled Manrope files.
+4. Prints `<div {get_block_wrapper_attributes()} id='…' data-attributes='{json}'></div>`. `view.js` hydrates it.
 
 ### `uninstall.php`
 Runs only when `bpbcb_settings['delete_data_on_uninstall']` is truthy. It then:
 - force-deletes every post of type `bpbcb_chart` **and the legacy `bchart`**
-- deletes the postmeta `bpbcb_chart_views_count`
+- deletes the postmeta `bpbcb_chart_views_count` (`delete_metadata('post', 0, key, '', true)` since 2026-12-06; was a direct `$wpdb->delete`)
 - `delete_option('bpbcb_settings')`
+
+The post-ID lookup stays a direct `$wpdb` query (every status, also unregistered ones) with a justified `phpcs:ignore`. Globals are prefixed (`$bpbcb_is_delete_data`).
 
 It does **not** delete Live Data transients (doc 06 lists their keys) or legacy Codestar options.
 
 ## Naming conventions
-- PHP classes: `BPBCB_*` (global) and the `BPBCB\Admin` namespace for Deal. Methods are mixed `bpbcb_snake` and camelCase.
+- PHP classes: `BPBCB_*` (global). (The `BPBCB\Admin` namespace was used only by the removed Deal class.) Methods are mixed `bpbcb_snake` and camelCase.
 - Option `bpbcb_settings`. Nonces `bpbcb_*_nonce`. AJAX actions mix `bpbcbCamel` and `bpbcb_snake`.
 - Text domain `b-chart`, `languages/` folder. JS translations use `wp_set_script_translations` only for `bpbcb-admin-post`.

@@ -70,17 +70,16 @@ Quick lookup. Paths are relative to the plugin root. `bpl-tools/` = the sibling 
 | Routes / nav | `src/admin/Components/{App,Layout}.js`, `bpl-tools/Admin/*` |
 | Dashboard content / changelog | `src/admin/utils/data.js` |
 | Delete data on uninstall | `bpl-tools/Admin/Settings`, `includes/Options.php` (saveUninstallOption), `uninstall.php` |
-| Black Friday | `includes/admin/Deal.php`, `src/admin/utils/data.js` (dealPageInfo), `bpl-tools/Admin/DealPage` |
 | CPT + list ShortCode column | `includes/class-bpbcb-CPT.php`, `src/admin/shortcode/post.{js,scss}` |
 | Shortcode render | `includes/class-bpbcb-ShortCode.php` |
-| Editor ClipBoard | `src/admin/ClipBoard/shortCodeUI/ClipBoard.{js,scss}` |
-| Freemius | `b-chart.php`, `vendor/freemius-lite/` |
+| Editor ClipBoard | `src/admin/ClipBoard/shortCodeUI/ClipBoardCopy.js` + `ClipBoard.scss` |
+| Pro guard (free stays idle while Pro is active) | `b-chart.php` |
 
 ## Legacy
 | Feature | Files |
 |---|---|
 | Loader | `includes/class-bpbcb-Block.php` |
 | CPT `bchart`, `[bchart]`, admin tweaks | `b-chart/bchart.php` |
-| Metabox fields | `b-chart/inc/bchart-options.php`, `b-chart/inc/codestar/` |
+| Metabox fields | `b-chart/inc/bchart-options.php`, `vendor/codestar-framework/` (shared bpl-codestar build, never edit here) |
 | Rendering | `b-chart/public/assets/js/{chart.min.js (Chart.js 4.6.2),chart-config.js}`, `b-chart/public/assets/css/*` |
-| Codestar vendor assets (local) | `b-chart/inc/codestar/assets/vendor/{fontawesome,codemirror,leaflet,webfontloader}` |
+| Codestar assets (local) | `vendor/codestar-framework/assets/` (Font Awesome 7.3.1 in `assets/fontawesome/`) |

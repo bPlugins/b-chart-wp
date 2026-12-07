@@ -1,5 +1,12 @@
 import { mobileBreakpoint, tabBreakpoint } from '../../../../bpl-tools/utils/data';
 import { getTypoCSS, isValidCSS } from '../../../../bpl-tools/utils/getCSS';
+import { sanitizeCSSValue } from '../../../../bpl-tools/utils/common';
+import { googleFontImport, localFontFaces } from '../../utils/localFonts';
+
+// Every saved style or option value printed into the <style> below goes through css(), so a
+// value can't close its rule or the <style> element ({ } < > and control characters are dropped).
+// Valid colours, gradients and sizes contain none of these, so their output is unchanged.
+const css = (value) => sanitizeCSSValue(value);
 
 const Style = ({ attributes, id }) => {
   const { styles, options } = attributes;
@@ -178,8 +185,9 @@ const Style = ({ attributes, id }) => {
       dangerouslySetInnerHTML={{
         __html: `
 
-		${getTypoCSS('', styles?.titleTypo)?.googleFontLink}
-		${getTypoCSS('', styles?.groupSubTitleTypo)?.googleFontLink}
+		${googleFontImport(getTypoCSS('', styles?.titleTypo)?.googleFontLink)}
+		${googleFontImport(getTypoCSS('', styles?.groupSubTitleTypo)?.googleFontLink)}
+		${localFontFaces(getTypoCSS('', styles?.titleTypo)?.googleFontLink, getTypoCSS('', styles?.groupSubTitleTypo)?.googleFontLink)}
     ${getTypoCSS('', styles?.valueTypo)?.styles}
     ${getTypoCSS('', styles?.valueTypo)?.styles}
     ${getTypoCSS('', styles?.textTypo)?.styles}
@@ -192,8 +200,8 @@ const Style = ({ attributes, id }) => {
 	  ${getTypoCSS('', styles?.gridLabelTypo)?.styles}
 	  ${getTypoCSS('', styles?.gridLabelTypo)?.styles}
 
-		${getTypoCSS('', styles?.titleTypo)?.googleFontLink}
-		${getTypoCSS('', styles?.groupSubTitleTypo)?.googleFontLink}
+		${googleFontImport(getTypoCSS('', styles?.titleTypo)?.googleFontLink)}
+		${googleFontImport(getTypoCSS('', styles?.groupSubTitleTypo)?.googleFontLink)}
 		${getTypoCSS('', styles?.gridLabelTypo)?.styles}
 		${getTypoCSS('', styles?.gridLabelTypo)?.styles}
 
@@ -205,8 +213,8 @@ const Style = ({ attributes, id }) => {
 	  ${getTypoCSS('', styles?.gridLabelTypo)?.styles}
 
 
-		${getTypoCSS('', styles?.titleTypo)?.googleFontLink}
-		${getTypoCSS('', styles?.groupSubTitleTypo)?.googleFontLink}
+		${googleFontImport(getTypoCSS('', styles?.titleTypo)?.googleFontLink)}
+		${googleFontImport(getTypoCSS('', styles?.groupSubTitleTypo)?.googleFontLink)}
 		${getTypoCSS('', styles?.legendLabelTypo)?.styles}
     ${getTypoCSS('', styles?.gridLabelTypo)?.styles}
 
@@ -321,277 +329,277 @@ const Style = ({ attributes, id }) => {
 
 
     ${bplVerticalWapper}{
-		  background: ${styles?.backgroundColor?.includes('gradient') ? styles?.backgroundColor : `${styles?.backgroundColor}`};
+		  background: ${css(styles?.backgroundColor?.includes('gradient') ? styles?.backgroundColor : `${styles?.backgroundColor}`)};
 		}
 		${bplChartWidth}{
-		  width: ${options?.barChartWidth?.desktop};
+		  width: ${css(options?.barChartWidth?.desktop)};
 		}
 		${barchatTitle}{
-			color:${styles?.titleColor};
+			color:${css(styles?.titleColor)};
 		}
 		${barChartSubtitleH3}{
-			color:${styles?.groupSubTitleColor};
+			color:${css(styles?.groupSubTitleColor)};
 		}
 		${columnLegendText}{
-			color:${styles?.valueColor};
+			color:${css(styles?.valueColor)};
 		}
 
 
     ${groupTwoWrapper}{
-		  background: ${styles?.backgroundColor?.includes('gradient') ? styles?.backgroundColor : `${styles?.backgroundColor}`};
+		  background: ${css(styles?.backgroundColor?.includes('gradient') ? styles?.backgroundColor : `${styles?.backgroundColor}`)};
 		}
     ${groupSvgWrapper}{
-		  width: ${options?.groupChartWidth?.desktop}%;
+		  width: ${css(options?.groupChartWidth?.desktop)}%;
 		}
     ${chartH2}{
-      color:${styles?.titleColor};
+      color:${css(styles?.titleColor)};
 		}
     ${chartSubtitleH3}{
-		  color:${styles?.groupSubTitleColor};
+		  color:${css(styles?.groupSubTitleColor)};
 		}
     ${legendSeriesName}{
-      color:${styles?.gridLabelColor};
+      color:${css(styles?.gridLabelColor)};
 		}
     ${yLabel}{
-      fill:${styles?.gridLabelColor};
+      fill:${css(styles?.gridLabelColor)};
 		}
     ${categoryLabel}{
-      fill:${styles?.gridLabelColor};
+      fill:${css(styles?.gridLabelColor)};
 		}
     ${groupValue}{
-			fill:${styles?.gridLabelColor};
+			fill:${css(styles?.gridLabelColor)};
 		}
 		${axisLine}{
-      stroke:${styles?.groupAxisLineColor};
+      stroke:${css(styles?.groupAxisLineColor)};
 		}
     ${gridLine}{
-		  stroke:${styles?.groupGridLineColor};
+		  stroke:${css(styles?.groupGridLineColor)};
 		}
 
 
 
 		${bchartStackedMainWapper}{
-		  background: ${styles?.backgroundColor?.includes('gradient') ? styles?.backgroundColor : `${styles?.backgroundColor}`};
+		  background: ${css(styles?.backgroundColor?.includes('gradient') ? styles?.backgroundColor : `${styles?.backgroundColor}`)};
 		}
     ${stackedChartTitle}{
-		  color:${styles?.titleColor};
+		  color:${css(styles?.titleColor)};
 	  }
 		${stackedSubtitleH3}{
-		  color:${styles?.groupSubTitleColor};
+		  color:${css(styles?.groupSubTitleColor)};
 		}
 		${stackedChartLegendLabel}{
-		  color:${styles?.gridLabelColor};
+		  color:${css(styles?.gridLabelColor)};
 		}
 		${stackAxios}{
-		  fill:${styles?.gridLabelColor};
+		  fill:${css(styles?.gridLabelColor)};
 		}
 		${stackLabel}{
-		  fill:${styles?.gridLabelColor};
+		  fill:${css(styles?.gridLabelColor)};
 		}
 		${stackValue}{
-		  fill:${styles?.gridLabelColor};
+		  fill:${css(styles?.gridLabelColor)};
 		}
 	  ${stackAxiosLine}{
-		  stroke:${styles?.groupAxisLineColor};
+		  stroke:${css(styles?.groupAxisLineColor)};
 		}
 		${stackGridLine}{
-		  stroke:${styles?.groupGridLineColor};
+		  stroke:${css(styles?.groupGridLineColor)};
 		}
 
 
 
     ${bcPieChartswrapper}{
-		  max-width:${options?.pieWidth?.desktop};
+		  max-width:${css(options?.pieWidth?.desktop)};
 		}
 		${bcPieChartsLegendH2}{
-		  color:${styles?.titleColor};
+		  color:${css(styles?.titleColor)};
 		}
 		${bcPieChartsLegendSub}{
-		  color:${styles?.groupSubTitleColor};
+		  color:${css(styles?.groupSubTitleColor)};
 		}
     ${bcPieChartsLegendlist}{
-		  background: ${styles?.backgroundColor?.includes('gradient') ? styles?.backgroundColor : `${styles?.backgroundColor}`};
+		  background: ${css(styles?.backgroundColor?.includes('gradient') ? styles?.backgroundColor : `${styles?.backgroundColor}`)};
 		}
 		${bcLegendSectionLabel}{
-		  color:${styles?.gridLabelColor};
+		  color:${css(styles?.gridLabelColor)};
 		}
 		${bcLegendSectionValue}{
-		  color:${styles?.gridLabelColor};
+		  color:${css(styles?.gridLabelColor)};
 		}
 
 
 
 		${bclineChartMinWapper}{
-				background: ${styles?.backgroundColor?.includes('gradient') ? styles?.backgroundColor : `${styles?.backgroundColor}`};
+				background: ${css(styles?.backgroundColor?.includes('gradient') ? styles?.backgroundColor : `${styles?.backgroundColor}`)};
 		}
 		${lineChartH2}{
-			color:${styles?.titleColor};
+			color:${css(styles?.titleColor)};
 		}
 		${lineChartSubtitleH3}{
-			color:${styles?.groupSubTitleColor};
+			color:${css(styles?.groupSubTitleColor)};
 		}
 		${lineColumnLegendText}{
-			color:${styles?.legendLabelColor};
+			color:${css(styles?.legendLabelColor)};
 		}
 		${lineChartSvgWapper}{
-		  width:${options?.multiChartWidth?.desktop}%;
+		  width:${css(options?.multiChartWidth?.desktop)}%;
 		}
     ${lineChartAxios}{
-		 stroke:${styles?.groupAxisLineColor};
+		 stroke:${css(styles?.groupAxisLineColor)};
 		}
     ${lineChartAxisText}{
-		 fill:${styles?.gridLabelColor};
+		 fill:${css(styles?.gridLabelColor)};
 		}
 
 
 
     ${bcSingleLineChartwapper}{
-		  width:${options?.multiChartWidth?.desktop}%;
-			background: ${styles?.backgroundColor?.includes('gradient') ? styles?.backgroundColor : `${styles?.backgroundColor}`};
+		  width:${css(options?.multiChartWidth?.desktop)}%;
+			background: ${css(styles?.backgroundColor?.includes('gradient') ? styles?.backgroundColor : `${styles?.backgroundColor}`)};
 		}
 		${singleLineChartH2}{
-			color:${styles?.titleColor};
+			color:${css(styles?.titleColor)};
 		}
 		${singleLineChartSubtitleH3}{
-			color:${styles?.groupSubTitleColor};
+			color:${css(styles?.groupSubTitleColor)};
 		}
 		${singleLineColumnLegendText}{
-			color:${styles?.legendLabelColor};
+			color:${css(styles?.legendLabelColor)};
 		}
     ${bcSingleValue}{
-		  fill:${styles?.valueColor};
+		  fill:${css(styles?.valueColor)};
 		}
 
     ${bcScatterChartMainWapper}{
-			background: ${styles?.backgroundColor?.includes('gradient') ? styles?.backgroundColor : `${styles?.backgroundColor}`};
+			background: ${css(styles?.backgroundColor?.includes('gradient') ? styles?.backgroundColor : `${styles?.backgroundColor}`)};
 		}
 
     ${bcSvgScatterMainWapper}{
-		  width:${options?.multiChartWidth?.desktop}%;
+		  width:${css(options?.multiChartWidth?.desktop)}%;
 		}
 		${scatterLineChartH2}{
-     color:${styles?.titleColor};
+     color:${css(styles?.titleColor)};
 		}
     ${scatterLineChartSubtitleH3}{
-		 color:${styles?.groupSubTitleColor};
+		 color:${css(styles?.groupSubTitleColor)};
 		}
 		${scatterColumnLegendText}{
-		  color:${styles?.legendLabelColor};
+		  color:${css(styles?.legendLabelColor)};
 		}
     ${bcScatterGridLine}{
-		 stroke: ${styles?.axisLineColor};
+		 stroke: ${css(styles?.axisLineColor)};
 		}
 		${bcScatterLabelText}{
-		 fill:${styles?.valueColor};
+		 fill:${css(styles?.valueColor)};
 		}
 
 
 
 		${bcSVGMainWapper}{
-			background: ${styles?.backgroundColor?.includes('gradient') ? styles?.backgroundColor : `${styles?.backgroundColor}`};
+			background: ${css(styles?.backgroundColor?.includes('gradient') ? styles?.backgroundColor : `${styles?.backgroundColor}`)};
 		}
     ${radarLineChartH2}{
-		 color:${styles?.titleColor};
+		 color:${css(styles?.titleColor)};
 		}
 		${radarLineChartSubtitleh3}{
-		  color:${styles?.groupSubTitleColor};
+		  color:${css(styles?.groupSubTitleColor)};
 		}
 
     ${bcLegendText}{
-		  color:${styles?.legendLabelColor};
+		  color:${css(styles?.legendLabelColor)};
 		}
     ${bcAxiosLabelName}{
-		 fill: ${styles?.valueColor};
+		 fill: ${css(styles?.valueColor)};
 		}
 
 		${bcGaugeChartWapper}{
-			background: ${styles?.backgroundColor?.includes('gradient') ? styles?.backgroundColor : `${styles?.backgroundColor}`};
+			background: ${css(styles?.backgroundColor?.includes('gradient') ? styles?.backgroundColor : `${styles?.backgroundColor}`)};
 		}
     ${bpbcGaugeChatTitle}{
-		 color:${styles?.titleColor};
+		 color:${css(styles?.titleColor)};
 		}
     ${bpbcGaugeChatSubtitleH3}{
-		 color:${styles?.groupSubTitleColor};
+		 color:${css(styles?.groupSubTitleColor)};
 		}
     ${bcGaugeChartlegendLabel}{
-		  color:${styles?.legendLabelColor};
+		  color:${css(styles?.legendLabelColor)};
 		}
     ${bcGaugeChartlegendAnimated}{
-		 color: ${styles?.valueColor};
+		 color: ${css(styles?.valueColor)};
 		}
     ${bcActualValue}{
-		 fill: ${styles?.valueColor};
+		 fill: ${css(styles?.valueColor)};
 		}
 
     ${bcGaugeChartlegendText}{
-		 fill:${styles?.legendValueColor};
+		 fill:${css(styles?.legendValueColor)};
 		}
 
 
 
 		${bcFunnelChartWapper}{
-			background: ${styles?.backgroundColor?.includes('gradient') ? styles?.backgroundColor : `${styles?.backgroundColor}`};
+			background: ${css(styles?.backgroundColor?.includes('gradient') ? styles?.backgroundColor : `${styles?.backgroundColor}`)};
 		}
 	
 		${funnelChartH2}{
-			color:${styles?.titleColor};
+			color:${css(styles?.titleColor)};
 		}
 		${funnelChartSubtitleH3}{
-			color:${styles?.groupSubTitleColor};
+			color:${css(styles?.groupSubTitleColor)};
 		}
     ${funnelChartLabel}{
-      fill:${styles?.legendLabelColor};
+      fill:${css(styles?.legendLabelColor)};
     }
     ${funnelChartValue}{
-      fill:${styles?.legendValueColor};
+      fill:${css(styles?.legendValueColor)};
     }
     ${funnelDropRate}{
-      fill:${styles?.valueColor};
+      fill:${css(styles?.valueColor)};
     }
 
 
 		${bcHeatmapChartWapper}{
-			background: ${styles?.backgroundColor?.includes('gradient') ? styles?.backgroundColor : `${styles?.backgroundColor}`};
+			background: ${css(styles?.backgroundColor?.includes('gradient') ? styles?.backgroundColor : `${styles?.backgroundColor}`)};
 		}
 		${heatmapChartH2}{
-			color:${styles?.titleColor};
+			color:${css(styles?.titleColor)};
 		}
 		${heatmapChartSubtitleH3}{
-			color:${styles?.groupSubTitleColor};
+			color:${css(styles?.groupSubTitleColor)};
 		}
 		${heatmapXLabel}{
-			fill:${styles?.gridLabelColor};
+			fill:${css(styles?.gridLabelColor)};
 		}
 		${heatmapYLabel}{
-			fill:${styles?.gridLabelColor};
+			fill:${css(styles?.gridLabelColor)};
 		}
 		${heatmapCellValue}{
-			font-size:${styles?.valueTypo?.fontSize?.desktop}px;
+			font-size:${css(styles?.valueTypo?.fontSize?.desktop)}px;
 		}
 
 
     ${bcCandlestickWapper}{
-			background: ${styles?.backgroundColor?.includes('gradient') ? styles?.backgroundColor : `${styles?.backgroundColor}`};
+			background: ${css(styles?.backgroundColor?.includes('gradient') ? styles?.backgroundColor : `${styles?.backgroundColor}`)};
 		}
 
 		${bcCandlestickChartH2}{
-			color:${styles?.titleColor};
+			color:${css(styles?.titleColor)};
 		}
 		${bcCandlestickChartSubtitleH3}{
-			color:${styles?.groupSubTitleColor};
+			color:${css(styles?.groupSubTitleColor)};
 		}
 
 		${bcChartStat}{
-			background: ${styles?.statBgColor?.includes('gradient') ? styles?.statBgColor : `${styles?.statBgColor}`};
+			background: ${css(styles?.statBgColor?.includes('gradient') ? styles?.statBgColor : `${styles?.statBgColor}`)};
 		}
 		
 
 
 		${bcChartStatLabel}{
-			color: ${styles?.statTextColor};
+			color: ${css(styles?.statTextColor)};
 		}
 		${bcChartStatVal}{
-			color: ${styles?.statTextColor};
+			color: ${css(styles?.statTextColor)};
 		}
 
 
@@ -599,46 +607,46 @@ const Style = ({ attributes, id }) => {
 		${tabBreakpoint}{
 
 			${groupSvgWrapper}{
-				width: ${options?.groupChartWidth?.tablet}%;
+				width: ${css(options?.groupChartWidth?.tablet)}%;
 			}
 
 			${bplChartWidth}{
-				width: ${options?.barChartWidth?.tablet};
+				width: ${css(options?.barChartWidth?.tablet)};
 			}
 
 			${bcPieChartswrapper}{
 		    ${isValidCSS('max-width', options?.pieWidth?.tablet)};
 		  }
 			${lineChartSvgWapper}{
-			  width:${options?.multiChartWidth?.tablet}%;
+			  width:${css(options?.multiChartWidth?.tablet)}%;
 			}
 			${bcSingleLineChartwapper}{
-				width:${options?.multiChartWidth?.tablet}%;
+				width:${css(options?.multiChartWidth?.tablet)}%;
 			}
 
 		  ${bcSvgScatterMainWapper}{
-		    width:${options?.multiChartWidth?.tablet}%;
+		    width:${css(options?.multiChartWidth?.tablet)}%;
 		  }
 		}
 
 		${mobileBreakpoint}{
 			${groupSvgWrapper}{
-				width: ${options?.groupChartWidth?.mobile}%;
+				width: ${css(options?.groupChartWidth?.mobile)}%;
 			}
 			${bplChartWidth}{
- 			  width: ${options?.barChartWidth?.mobile};
+ 			  width: ${css(options?.barChartWidth?.mobile)};
 			}
 			${bcPieChartswrapper}{
 				${isValidCSS('max-width', options?.pieWidth?.mobile)};
 		  }
 			${lineChartSvgWapper}{
-			  width:${options?.multiChartWidth?.mobile}%;
+			  width:${css(options?.multiChartWidth?.mobile)}%;
 			}
 			${bcSingleLineChartwapper}{
-				width:${options?.multiChartWidth?.mobile}%;
+				width:${css(options?.multiChartWidth?.mobile)}%;
 			}
 		  ${bcSvgScatterMainWapper}{
-		    width:${options?.multiChartWidth?.mobile}%;
+		    width:${css(options?.multiChartWidth?.mobile)}%;
 		  }
 		}
 	`,

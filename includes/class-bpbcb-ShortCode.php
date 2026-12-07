@@ -26,6 +26,12 @@ if (!class_exists('BPBCB_ShortCode')) {
         return $this->bpbcb_shortcodeNotice(__('This chart is not published yet.', 'b-chart'));
       }
 
+      // A password-protected chart is only shown once WordPress's own password check
+      // passes (or to users who can edit it), like the content of any protected post.
+      if (post_password_required($post) && ! current_user_can('edit_post', $post->ID)) {
+        return $this->bpbcb_shortcodeNotice(__('This chart is password protected.', 'b-chart'));
+      }
+
       foreach (parse_blocks($post->post_content) as $block) {
         if ($block['blockName'] === 'bpbcb/b-chart') {
           return render_block($block);
@@ -52,6 +58,12 @@ if (!class_exists('BPBCB_ShortCode')) {
     public function bpbcb_adminEnqueueScripts( $hook ){
       // global $pagenow;
       if( 'edit.php' === $hook || 'post.php' === $hook ){
+        // Only the chart list and chart edit screens use the shortcode copy script.
+        $screen = function_exists('get_current_screen') ? get_current_screen() : null;
+        if ( ! $screen || 'bpbcb_chart' !== $screen->post_type ) {
+          return;
+        }
+
         wp_enqueue_style( 'bpbcb-admin-post', BPBCB_DIR_URL . 'build/admin-post.css', [], BPBCB_VERSION );
         // admin-post.js calls wp.i18n.__() for its copy tooltip, so it needs wp-i18n.
         wp_enqueue_script( 'bpbcb-admin-post', BPBCB_DIR_URL . 'build/admin-post.js', [ 'wp-i18n' ], BPBCB_VERSION, true );

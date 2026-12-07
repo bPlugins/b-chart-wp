@@ -61,6 +61,14 @@ if (!class_exists('BPBCB_B_Chart')) {
         }
       function onInit(){
         register_block_type( __DIR__ . '/build' );
+
+        // The chart scripts load the bundled Manrope font from build/fonts/ (it used to come
+        // from Google Fonts). Give them the build folder URL, so the files are found even when
+        // an optimisation plugin combines or moves the scripts.
+        $build_url = 'window.bpbcbBuildUrl = ' . wp_json_encode( BPBCB_DIR_URL . 'build/' ) . ';';
+        foreach ( [ 'bpbcb-b-chart-editor-script', 'bpbcb-b-chart-view-script' ] as $handle ) {
+          wp_add_inline_script( $handle, $build_url, 'before' );
+        }
       }
 
     }

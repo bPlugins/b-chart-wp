@@ -5,7 +5,7 @@ import { updateData } from '../../../../../utils/functions';
 import Panelitems from '../../../../Panelitems/Panelitems';
 import { radarPointStyle } from '../../../../../utils/options';
 import { useState } from 'react';
-import { validateThemeFiveCSV } from '../../../../../utils/validation/validateThemeFiveCSV ';
+import { validateThemeFiveCSV } from '../../../../../utils/validation/validateThemeFiveCSV';
 import { themeFiveJSON } from '../../../../../utils/validation/themeFiveJSON';
 import DownloadButton from '../../../../../utils/download/DownloadButton';
 import LiveDataLock from '../../../../Common/LiveDataLock';
@@ -108,14 +108,14 @@ const RadarChartGeneral = ({ attributes, setAttributes, device, activeIndex, isL
         } else {
           setValidationMessage({
             type: 'error',
-            message: __(`❌ Upload CSV or JSON files only`),
+            message: __(`❌ Upload CSV or JSON files only`, 'b-chart'),
           });
           setTimeout(() => setValidationMessage(null), 4000);
         }
       } catch (err) {
         setValidationMessage({
           type: 'error',
-          message: __(`❌ Missing data in file:\nExample column: name, color, axiosData, value \nNew Team A, #3b82f6,Battery,80 `),
+          message: __(`❌ Missing data in file:\nExample column: name, color, axiosData, value \nNew Team A, #3b82f6,Battery,80 `, 'b-chart'),
         });
         setTimeout(() => {
           setValidationMessage(null);

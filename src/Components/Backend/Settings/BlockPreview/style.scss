@@ -35,26 +35,6 @@
 			box-shadow: 0 0 0 var(--wp-admin-border-width-focus) var(--wp-admin-theme-color);
 		}
 	}
-
-	.bpbcbTypeSwitcher-pro {
-		background-color: #146EF5;
-		color: #fff;
-		font-size: 10px;
-		font-weight: 700;
-		padding: 2px 4px;
-		border-radius: 4px;
-		text-transform: uppercase;
-	}
-
-	.bpbcbTypeSwitcher-proActive {
-		color: #146EF5;
-		background-color: #fff;
-		font-size: 10px;
-		font-weight: 700;
-		padding: 2px 4px;
-		border-radius: 4px;
-		text-transform: uppercase;
-	}
 }
 
 // Nine text labels would otherwise wrap onto a second row on a narrow editor and make

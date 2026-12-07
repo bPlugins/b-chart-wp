@@ -1,9 +1,7 @@
-import { __, sprintf } from '@wordpress/i18n';
-
 const slug = 'b-chart';
 
 export const dashboardInfo = (info) => {
-  const { version, adminUrl = '', deleteDataOnUninstall = false, uninstallNonce = '', liveDataHub = false, liveDataHubNonce = '' } = info;
+  const { version, adminUrl = '', deleteDataOnUninstall = false, uninstallNonce = '', liveDataHub = false, liveDataHubNonce = '', pluginUrl = '' } = info;
   return {
     slug,
     version,
@@ -13,15 +11,18 @@ export const dashboardInfo = (info) => {
     uninstallNonce,
     liveDataHub,
     liveDataHubNonce,
+    pluginUrl,
     name: 'bChart',
     displayName: 'bChart - Interactive Data Visualization',
     description:
       'bChart is a powerful and flexible chart plugin for WordPress that transforms your data into beautiful, interactive visualizations. bChart offers over 9 chart types, responsive design, and deep customization—all within the native Gutenberg block editor.',
     media: {
-      logo: `https://ps.w.org/${slug}/assets/icon-128x128.png`,
-      banner: `https://ps.w.org/${slug}/assets/banner-772x250.png`,
-      thumbnail: `https://bplugins.com/wp-content/themes/b-technologies/assets/images/products/${slug}.png`,
-      proThumbnail: `https://bplugins.com/wp-content/themes/b-technologies/assets/images/products/${slug}-pro.png`,
+      // Bundled with the plugin, so the dashboard loads no remote media: logo.png and b-chart.png are the same files browsers
+      // got from ps.w.org/b-chart/assets/icon-128x128.png and the bplugins.com product images (b-chart.png, b-chart-pro.png).
+      // (The remote `banner` entry was dropped: no dashboard component displays it.)
+      logo: `${pluginUrl}assets/images/logo.png`,
+      thumbnail: `${pluginUrl}assets/images/${slug}.png`,
+      proThumbnail: `${pluginUrl}assets/images/${slug}-pro.png`,
       // video: 'https://www.youtube.com/watch?v=milYZrqLJsE',
       isYoutube: false,
     },
@@ -37,6 +38,15 @@ export const dashboardInfo = (info) => {
       public_key: 'pk_971a02ed883c8692c41cf1e4cb112',
     },
     changelogs: [
+      {
+        type: 'update',
+        version: '2.1.0 - 07 December, 2026',
+        list: [
+          'Removed: The Black Friday deal page, the promotional banner and the bundled Freemius SDK.',
+          'Improved: Demos open on the demo site in a new tab, and buy buttons open the Freemius hosted checkout in a new tab.',
+          'Improved: WordPress.org guideline fixes.',
+        ],
+      },
       {
         type: 'new',
         version: '2.0.1 - 02 December, 2026',
@@ -387,8 +397,8 @@ export const demoInfo = {
   ],
 };
 
-export const pricingInfo = {
-  logo: `https://ps.w.org/${slug}/assets/icon-128x128.png`, // Optional
+export const pricingInfo = (pluginUrl = '') => ({
+  logo: `${pluginUrl}assets/images/logo.png`, // Optional
   pluginId: 28502,
   planId: 46960,
   licenses: [1, 3, null],
@@ -398,53 +408,4 @@ export const pricingInfo = {
   featured: {
     selected: 3, // choose from licenses item
   },
-};
-
-// Sale page (the "Black Friday" submenu). Dates, discount and coupon come from PHP (BPBCB\Admin\Deal).
-export const dealPageInfo = (info) => {
-  const { version, endTime = 0, discount = 0, upTo = 0, coupon = '', dashboardUrl = '' } = info;
-  const { media, freemius } = dashboardInfo({ version });
-  const utm = 'utm_source=admin&utm_medium=deal-page&utm_campaign=bfcm2026';
-
-  const endDate = new Date(endTime).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
-
-  return {
-    name: 'bChart',
-    version,
-    media,
-    freemius,
-    deal: {
-      endTime,
-      discount,
-      upTo,
-      coupon,
-      label: __('Black Friday · Cyber Monday', 'b-chart'),
-      licenses: [1, 3, null],
-      featured: 'unlimited',
-      cycles: ['lifetime'],
-      hero: {
-        description: __('You are on the free version. Upgrade at our lowest price of the year and unlock donut and semi-circle charts, chart animation controls and the advanced data editor.', 'b-chart')
-      },
-      spotlight: {
-        licenses: 1,
-        cycle: 'lifetime',
-        items: [
-          { title: __('Donut & Semi-circle Modes', 'b-chart'), description: __('Turn pie charts into donut or gauge shapes', 'b-chart') },
-          { title: __('Separate Segment Control', 'b-chart'), description: __('Pull pie slices apart to highlight a value', 'b-chart') },
-          { title: __('Toggle Legend, Grid & Axis', 'b-chart'), description: __('Show or hide each part on every chart', 'b-chart') },
-          { title: __('Point Styles, Fill & Curves', 'b-chart'), description: __('Custom points, filled areas and smooth lines', 'b-chart') },
-          { title: __('Chart Animation Control', 'b-chart'), description: __('Set animation effects and their speed', 'b-chart') },
-          { title: __('Advanced Data Editor', 'b-chart'), description: __('Edit data and currency formats with ease', 'b-chart') }
-        ]
-      },
-      pricingUrl: `https://bplugins.com/products/b-chart/pricing/?${utm}`,
-      supportUrl: 'https://bplugins.com/support/',
-      dashboardUrl,
-      terms: sprintf(
-        /* translators: %s: Last day of the sale. */
-        __('Sale ends %s. Prices are in USD.', 'b-chart'),
-        endDate
-      )
-    }
-  };
-};
+});

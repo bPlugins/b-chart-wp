@@ -63,6 +63,9 @@ class BPBCB_Options {
 		// than the copy cached when the request started — otherwise one save would
 		// quietly undo the other. Without lock support it simply runs unlocked.
 		$lock   = $wpdb->prefix . 'bpbcb_settings';
+		// MySQL named locks (GET_LOCK/RELEASE_LOCK) have no WordPress API, and a lock
+		// must never be cached, so these two queries go to the database directly.
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 		$locked = '1' === (string) $wpdb->get_var( $wpdb->prepare( 'SELECT GET_LOCK(%s, 5)', $lock ) );
 
 		wp_cache_delete( 'alloptions', 'options' );
@@ -74,7 +77,7 @@ class BPBCB_Options {
 		$result = update_option( 'bpbcb_settings', $updated_options );
 
 		if ( $locked ) {
-			$wpdb->query( $wpdb->prepare( 'SELECT RELEASE_LOCK(%s)', $lock ) );
+			$wpdb->query( $wpdb->prepare( 'SELECT RELEASE_LOCK(%s)', $lock ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- releases the named lock taken above.
 		}
 
 		return $result;

@@ -15,23 +15,40 @@ if (!defined('ABSPATH')) { exit; }
         $config_ver = defined('BPBCB_VERSION') ? BPBCB_VERSION : BPBC_VER;
         wp_register_script('bpbc-chart', BPBC_PLUGIN_DIR . 'public/assets/js/chart.min.js', [], '4.6.2', true);
         wp_register_script('bpbc-chart-config', BPBC_PLUGIN_DIR . 'public/assets/js/chart-config.js', ['bpbc-chart'], $config_ver, true);
-        wp_enqueue_script('bpbc-chart');
-        wp_enqueue_script('bpbc-chart-config');
 
         // Style
         wp_register_style('bpbc-custom-style', plugin_dir_url(__FILE__) . 'public/assets/css/custom-style.css', array(), BPBCB_VERSION);
-        wp_enqueue_style('bpbc-custom-style');
+
+        // Load the legacy chart assets only where a [bchart] shortcode is used (they used to load on
+        // every front-end page). Pages whose content has the shortcode get them here, exactly as before
+        // (stylesheet in the head); bpbc_shortcode() also enqueues them for shortcodes elsewhere.
+        $post = get_post();
+        if (is_singular() && $post && has_shortcode($post->post_content, 'bchart')) {
+            bpbc_enqueue_assets();
+        }
 
     }
     add_action('wp_enqueue_scripts', 'bpbc_assets');
 
+    function bpbc_enqueue_assets()
+    {
+        wp_enqueue_script('bpbc-chart');
+        wp_enqueue_script('bpbc-chart-config');
+        wp_enqueue_style('bpbc-custom-style');
+    }
+
     // Additional admin style
     function bpbc_admin_style()
     {
+        // The styles only target the legacy chart screens (list and edit), so they are
+        // not loaded anywhere else in the admin.
+        $screen = function_exists('get_current_screen') ? get_current_screen() : null;
+        if (!$screen || 'bchart' !== $screen->post_type) {
+            return;
+        }
+
         wp_register_style('bpbc-admin-style', plugin_dir_url(__FILE__) . 'public/assets/css/admin-style.css', array(), BPBCB_VERSION);
-        wp_register_style('bpbc-readonly-style', plugin_dir_url(__FILE__) . 'public/assets/css/readonly.css', array(), BPBCB_VERSION);
         wp_enqueue_style('bpbc-admin-style');
-        wp_enqueue_style('bpbc-readonly-style');
     }
     add_action('admin_enqueue_scripts', 'bpbc_admin_style');
 
@@ -57,6 +74,11 @@ if (!defined('ABSPATH')) { exit; }
             return esc_html__('Chart not found or invalid post type.', 'b-chart');
         }
 
+        // A password-protected chart is shown only after the visitor has entered the post's password.
+        if (post_password_required($post)) {
+            return '';
+        }
+
         $chartDatas = get_post_meta($id, '_bpbcbchart_', true);
 
         // CSS is not an HTML attribute context, so esc_attr() would not neutralise a
@@ -64,6 +86,8 @@ if (!defined('ABSPATH')) { exit; }
         $width = isset($chartDatas['bchart_width']['width']) && is_numeric($chartDatas['bchart_width']['width'])
             ? (float) $chartDatas['bchart_width']['width']
             : 100;
+
+        bpbc_enqueue_assets();
 
     ob_start(); ?>
 
@@ -118,7 +142,8 @@ if (!defined('ABSPATH')) { exit; }
             'capability_type' => 'post',
             'has_archive'     => false,
             'hierarchical'    => false,
-            'menu_position'   => 20,
+            // 20 is the core Pages position; WordPress moved this menu to the next free slot (21) anyway.
+            'menu_position'   => 21,
             'supports'        => ['title'],
         ];
         register_post_type('bchart', $args);
@@ -130,7 +155,7 @@ if (!defined('ABSPATH')) { exit; }
 /*-------------------------------------------------------------------------------*/
 
     // Option panel
-    require_once 'inc/codestar/csf-config.php';
+    require_once dirname( __DIR__ ) . '/vendor/codestar-framework/codestar-framework.php';
     if (class_exists('CSF')) {
         require_once 'inc/bchart-options.php';
     }

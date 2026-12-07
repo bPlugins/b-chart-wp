@@ -4,7 +4,7 @@ import Settings from './Settings/Settings';
 import Style from '../Common/Style';
 import Theme from '../Common/theme/Theme';
 import { useState, useEffect } from 'react';
-import ClipBoard from '../../admin/ClipBoard/shortCodeUI/ClipBoard';
+import ClipBoard from '../../admin/ClipBoard/shortCodeUI/ClipBoardCopy';
 import useWPAjax from '../../../../bpl-tools/hooks/useWPAjax';
 
 /**

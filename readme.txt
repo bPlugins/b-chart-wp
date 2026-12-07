@@ -1,13 +1,13 @@
-=== bChart - Interactive Data Charts ===
-Contributors: bplugins, shihabshamim, abuhayat, 
+=== bChart ===
+Contributors: bplugins, shihabshamim, abuhayat
 Tags: chart, graph, chart js, data visualization, block
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.0.1
+Stable tag: 2.1.0
 Donate link: https://www.buymeacoffee.com/abuhayat
 License: GPLv2 or later
-License URI: http://www.gnu.org/licenses/gpl-2.0.html
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Create and display a Data Chart on your site within a few clicks. Easily visualize your data!
 
@@ -123,24 +123,37 @@ The WooCommerce source of the Live Data Hub reads orders from your own database 
 
 = Google Fonts =
 
-Chart titles, labels and values can use Google Fonts (the default chart styles use the Manrope font). When a page shows such a chart, the visitor's browser loads the font stylesheet from `https://fonts.googleapis.com` and the font files from `https://fonts.gstatic.com`. The plugin's admin dashboard also loads its interface font from Google Fonts.
+The default chart font (Manrope) and the admin dashboard fonts (Lato and Roboto) are bundled with the plugin, so by default nothing is loaded from Google. Only when you choose a different Google font for a chart title or subtitle in the block's Typography settings (with "Load Google Font" on) does the visitor's browser load that font's stylesheet from `https://fonts.googleapis.com` and its font files from `https://fonts.gstatic.com`, on pages that show that chart.
 
 * Data sent: the font family and the standard request data of the visitor's browser (IP address, user agent, referring page).
 * Google Fonts Terms: [https://developers.google.com/fonts/terms](https://developers.google.com/fonts/terms)
 * Google Privacy Policy: [https://policies.google.com/privacy](https://policies.google.com/privacy)
 
-= bPlugins API and images =
+= bPlugins API =
 
 * **Service URL:** [https://api.bplugins.com](https://api.bplugins.com)
-* **Purpose:** The plugin's admin dashboard fetches product comparison data and pricing information to display relevant upgrade options and feature details. The dashboard also shows product images from `https://bplugins.com`, and the chart type switcher in the block editor shows preview images from `https://templates.bplugins.com`.
-* **Data Sent:** Only the plugin slug is transmitted; no personal or site data is collected. Loading an image sends the standard request data of the browser (IP address, user agent).
+* **Purpose:** The Pricing and Feature Comparison pages of the plugin's admin dashboard fetch product comparison data and pricing information to display upgrade options and feature details.
+* **Data Sent:** Only the product ID (28502) is sent, in the request URL; no personal or site data is collected.
 * **Terms of Service:** [https://bplugins.com/terms-of-service/](https://bplugins.com/terms-of-service/)
 * **Privacy Policy:** [https://bplugins.com/privacy-policy/](https://bplugins.com/privacy-policy/)
 
-= Freemius (wp.freemius.com) =
-* **Endpoint:** https://wp.freemius.com/
-* **Used for:** Processing plugin opt-in consent form submissions. When you choose to buy a plan from the Pricing or Black Friday page, the Freemius checkout (`https://checkout.freemius.com`) opens in a window on that page.
-* **Data sent:** Only after explicit user opt-in — user name, email, site URL, WP/PHP version, plugin version. The checkout receives what you type into it.
+= bPlugins demo site (bblockswp.com) =
+* **Service URL:** [https://bblockswp.com](https://bblockswp.com)
+* **Purpose:** On Chart > Help And Demo > Demos, each demo card is a link that opens the live demo page on `https://bblockswp.com/demo/...` in a new browser tab. The dashboard itself never loads the demo site (no frame), so nothing is loaded unless you click a demo card. The dashboard is visible to administrators only.
+* **Data Sent:** The standard request data of the administrator's browser (IP address, user agent). The link uses rel="noopener noreferrer", so the site address is not sent as the referrer. No site data is sent.
+* **Terms of Service:** [https://bplugins.com/terms-of-service/](https://bplugins.com/terms-of-service/)
+* **Privacy Policy:** [https://bplugins.com/privacy-policy/](https://bplugins.com/privacy-policy/)
+
+= WordPress.org plugin icons (ps.w.org) =
+* **Service URL:** [https://ps.w.org](https://ps.w.org)
+* **Purpose:** The "Our Plugins" page of the admin dashboard shows the icons of other bPlugins plugins, hosted on WordPress.org. bChart's own logo and product image on the dashboard are bundled with the plugin.
+* **Data Sent:** The standard request data of the administrator's browser (IP address, user agent, referring page).
+* **Privacy Policy:** [https://wordpress.org/about/privacy/](https://wordpress.org/about/privacy/)
+
+= Freemius Checkout (checkout.freemius.com) =
+* **Endpoint:** https://checkout.freemius.com/
+* **Used for:** When you choose to buy a plan from the Pricing or Feature Comparison page, the buy button is a link that opens the Freemius hosted checkout page in a new browser tab. No Freemius script is included in the plugin, and nothing is sent before you click a buy button.
+* **Data sent:** The checkout receives what you type into it.
 * **Terms of Service:** [https://freemius.com/terms/](https://freemius.com/terms/)
 * **Privacy Policy:** [https://freemius.com/privacy/](https://freemius.com/privacy/)
 
@@ -164,22 +177,28 @@ Chart titles, labels and values can use Google Fonts (the default chart styles u
 The JavaScript and CSS in the `build/` folder are compiled. Their complete, human-readable source code is public:
 
 * **bChart source:** [https://github.com/bPlugins/b-chart-wp](https://github.com/bPlugins/b-chart-wp) (clone with `git clone https://github.com/bPlugins/b-chart-wp.git`). The `src/` folder holds the block (`src/index.js`, `src/view.js` for the front end, and `src/Components/`), the admin dashboard (`src/admin/dashboard.js`) and the shortcode copy script (`src/admin/shortcode/post.js`, built to `build/admin-post.js`).
-* **Shared bPlugins library:** [https://github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools). The block and dashboard import it from a `bpl-tools` folder placed next to the plugin folder.
+* **Shared bPlugins library:** [https://github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools). The block and dashboard import it from a `bpl-tools` folder placed next to the plugin folder. The admin dashboard (`build/admin/dashboard.*`) is built with bpl-tools 2.0.0 ([https://github.com/bPlugins/bpl-tools/tree/v2.0.0](https://github.com/bPlugins/bpl-tools/tree/v2.0.0)); the block files (`build/index.*`, `build/view.*`) are built with bpl-tools commit 4f63ee3.
 
 To build it yourself:
 
 1. Clone `b-chart-wp`, and clone `bpl-tools` into the same parent folder (so the two folders sit side by side).
 2. In the `b-chart-wp` folder, run `npm install`.
-3. Run `npm run build` (or `npm run start` while developing). The output is written to `build/`.
+3. Run `npm run build` (or `npm run start` while developing). The output is written to `build/`. `webpack.config.js` and the small helpers in `tools/` leave out two parts of `bpl-tools` that bChart does not use (its Google Fonts import and its code editor component).
 
 = Bundled third-party libraries =
 
 * **Chart.js 4.6.2** (MIT): `b-chart/public/assets/js/chart.min.js`, used by legacy charts made with the `[bchart]` shortcode. Source: [https://github.com/chartjs/Chart.js](https://github.com/chartjs/Chart.js)
-* **Codestar Framework** (GPL-2.0-or-later): `b-chart/inc/codestar/`, the settings box of legacy charts. Source: [https://github.com/Codestar/codestar-framework](https://github.com/Codestar/codestar-framework)
-* **Font Awesome Free 5.15.1** (icons CC BY 4.0, fonts SIL OFL 1.1, code MIT): `b-chart/inc/codestar/assets/vendor/fontawesome/`. Source: [https://github.com/FortAwesome/Font-Awesome](https://github.com/FortAwesome/Font-Awesome)
-* **CodeMirror 5.58.2** (MIT): `b-chart/inc/codestar/assets/vendor/codemirror/`. Source: [https://github.com/codemirror/codemirror5](https://github.com/codemirror/codemirror5)
-* **Leaflet 1.7.1** (BSD-2-Clause): `b-chart/inc/codestar/assets/vendor/leaflet/`. Source: [https://github.com/Leaflet/Leaflet](https://github.com/Leaflet/Leaflet)
-* **Web Font Loader 1.6.28** (Apache-2.0): `b-chart/inc/codestar/assets/vendor/webfontloader/`. Source: [https://github.com/typekit/webfontloader](https://github.com/typekit/webfontloader)
+* **Manrope** (SIL OFL 1.1): `src/fonts/manrope/`, built to `build/fonts/`, the default chart font. Source: [https://github.com/googlefonts/manrope](https://github.com/googlefonts/manrope)
+* **Lato** and **Roboto** (SIL OFL 1.1): `src/admin/fonts/`, built to `build/fonts/`, the admin dashboard fonts. Sources: [https://github.com/latofonts/lato-source](https://github.com/latofonts/lato-source), [https://github.com/googlefonts/roboto-classic](https://github.com/googlefonts/roboto-classic)
+
+= Codestar Framework 2.3.1 =
+
+* **Folder:** `vendor/codestar-framework/`
+* **Purpose:** The settings box of legacy charts made with the `[bchart]` shortcode (the "B Chart Options" box on the legacy chart edit screen). It loads only on that screen.
+* **Source:** Premium edition from [https://codestarframework.com/](https://codestarframework.com/) (free edition: [https://github.com/Codestar/codestar-framework](https://github.com/Codestar/codestar-framework)), modified by bPlugins (build v2.3.1-bpl.2). The unminified source ships in the folder, and `vendor/codestar-framework/CHANGES.md` lists every change from upstream.
+* **License:** GPLv2 – [https://github.com/Codestar/codestar-framework/blob/master/LICENSE.md](https://github.com/Codestar/codestar-framework/blob/master/LICENSE.md)
+* **Changes in this copy:** Font Awesome 7.3.1 ships locally instead of loading from a CDN; remote web fonts are not loaded; handlers check capability and nonce; output is escaped where it is printed; assets load only on screens with its fields. Map, typography, code editor, icon and link fields, the welcome page and the Customizer, widget, menu, profile, taxonomy, comment and shortcode option classes are left out. Also left out in this plugin, because bChart does not use them: the `accordion`, `background`, `backup`, `border`, `callback`, `checkbox`, `color_group`, `content`, `date`, `datetime`, `fieldset`, `gallery`, `heading`, `image_select`, `link_color`, `media`, `palette`, `radio`, `repeater`, `slider`, `sortable`, `sorter`, `spacing`, `subheading`, `submessage`, `tabbed`, `textarea`, `upload` and `wp_editor` fields.
+* **Bundled in it:** flatpickr 4.6.13, Chosen 1.8.7, Chosen Order 1.2.1, ajax-chosen, jQuery Interdependencies (all MIT), jQuery serializeObject 2.5.0 (BSD), Font Awesome Free 7.3.1 (icons CC BY 4.0, fonts SIL OFL 1.1, code MIT).
 
 
 == Installation ==
@@ -247,6 +266,13 @@ You can simply search for the "bChart" block in the Gutenberg editor or use the 
 
 == Changelog ==
 
+= 2.1.0 = December 07 2026
+* Removed: The Black Friday deal page, the promotional banner and the bundled Freemius SDK.
+* Improved: Demos in the admin dashboard open on the demo site in a new tab instead of inside the dashboard.
+* Improved: Buy buttons open the Freemius hosted checkout in a new tab (no checkout script is bundled anymore).
+* Improved: WordPress.org guideline fixes.
+* Improved: The settings box of legacy charts uses an updated, trimmed Codestar Framework 2.3.1 (in `vendor/codestar-framework/`). Saved chart settings are unchanged.
+
 = 2.0.1 = December 02 2026
 * New: Added a Black Friday deal page with live sale prices.
 
@@ -258,7 +284,7 @@ You can simply search for the "bChart" block in the Gutenberg editor or use the 
 * Improved: A chart showing live data locks its data panel with a notice; its own data is kept and comes back when the hub is off.
 * Improved: Live values are cached and refreshed on the interval you choose, so pages stay fast.
 
-= 1.0.3 = August 9 2026
+= 1.0.4 = August 9 2026
 * Fixed: Block styles could load from cache after an update — stylesheets now version with the build.
 * Fixed: Chart type switcher alignment and style conflict inside the block toolbar.
 * Improved: Shortcodes now preview unpublished charts for editors, and the list table flags a shortcode that is not live yet.

@@ -1,0 +1,16 @@
+# Files and folders excluded from the release package.
+# src/, tools/, package.json, package-lock.json and webpack.config.js stay in the
+# package so the compiled build/ can be reproduced.
+/.git
+/.github
+/.claude
+/node_modules
+/todo.txt
+/readme.md
+.distignore
+.gitignore
+.eslintrc.js
+.prettierrc
+*.zip
+*.map
+*.stackdump

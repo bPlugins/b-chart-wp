@@ -33,7 +33,6 @@ if (! class_exists('BPBCB_CPT')) {
                 'publicly_queryable' => false,
                 'has_archive'        => false, 
                 "show_in_rest"       => true,
-                "template_lock"      => "all",
                 'menu_icon'          => 'dashicons-chart-line',
                 "template"           => [["bpbcb/b-chart"]],
                 'show_in_menu'       => true,

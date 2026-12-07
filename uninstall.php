@@ -14,15 +14,19 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 }
 
 $bpbcbSettings	= get_option( 'bpbcb_settings', [] );
-$isDeleteData	= isset( $bpbcbSettings['delete_data_on_uninstall'] ) ? $bpbcbSettings['delete_data_on_uninstall'] : false;
+$bpbcb_is_delete_data	= isset( $bpbcbSettings['delete_data_on_uninstall'] ) ? $bpbcbSettings['delete_data_on_uninstall'] : false;
 
-if ( ! $isDeleteData ) {
+if ( ! $bpbcb_is_delete_data ) {
 	return;
 }
 
 global $wpdb;
 
 // 1. Delete all 'bpbcb_chart' custom post type posts and their meta/revisions efficiently.
+// A direct query on purpose: it must find posts in every status, including trash,
+// auto-drafts and statuses no longer registered, which WP_Query would skip. It runs
+// once, on uninstall, so there is nothing to cache.
+// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 $bpbcb_post_ids = $wpdb->get_col( $wpdb->prepare( "SELECT ID FROM $wpdb->posts WHERE post_type IN (%s, %s)", 'bpbcb_chart','bchart' ) );
 
 if ( ! empty( $bpbcb_post_ids ) ) {
@@ -32,7 +36,8 @@ if ( ! empty( $bpbcb_post_ids ) ) {
 }
 
 // 2. Delete post view tracking meta from all posts.
-$wpdb->delete( $wpdb->postmeta, [ 'meta_key' => 'bpbcb_chart_views_count' ] ); // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
+// The meta API with $delete_all = true removes the key from every post and clears the meta cache.
+delete_metadata( 'post', 0, 'bpbcb_chart_views_count', '', true );
 
 // 3. Delete plugin options.
 delete_option( 'bpbcb_settings' );

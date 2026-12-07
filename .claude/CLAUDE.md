@@ -1,7 +1,7 @@
 # bChart — Claude working rules
 
 This folder is the **long-term development memory** for the bChart plugin
-(local folder `b-chart-free`, wp.org/Freemius slug `b-chart`, Freemius ID 28502, version 2.0.1 at time of writing).
+(local folder `b-chart` since 2026-12-06, was `b-chart-free`, wp.org slug `b-chart`, Freemius product ID 28502 (used only by the Pricing/Feature Comparison checkout), version 2.1.0 since 2026-12-07).
 
 ## Before any task
 1. Read [README.md](README.md) (index) and the `docs/*.md` file(s) relevant to the task.
@@ -22,6 +22,7 @@ This folder is the **long-term development memory** for the bChart plugin
 - Never remove block.json attributes or option or style keys that renderers read: old posts and Pro-saved values depend on them.
 - Live Data Hub values are merged at render time only (render.php and the Edit.js view). Never write them into saved attributes. Sheet tab names must equal the chart labels in `BPBCB_Live_Data::bpbcb_theme_labels()`.
 - Option `bpbcb_settings` (always through `BPBCB_Options::getOptions()`/`updateOptions()`, which locks). CPT `bpbcb_chart`, shortcode `[bpbcb_chart id]`. Legacy CPT `bchart`, shortcode `[bchart id]`.
-- Text domain `b-chart`. Prefix `BPBCB_`/`bpbcb`. Constants `BPBCB_VERSION` (time() on localhost), `BPBCB_DIR_URL`, `BPBCB_DIR_PATH`. Freemius lite only.
+- Text domain `b-chart`. Prefix `BPBCB_`/`bpbcb`. Constants `BPBCB_VERSION` (time() on localhost), `BPBCB_DIR_URL`, `BPBCB_DIR_PATH`. No Freemius SDK (Freemius-lite removed 2026-12-06); the Pricing/Feature Comparison buy buttons are hosted-checkout links (new tab) from bpl-tools v2.0.0; the dashboard (`build/admin/dashboard.*`) is built with bpl-tools v2.0.0, the block with 4f63ee3 (2026-12-07). No Deal page (removed 2026-12-06). Never edit bpl-tools for plugin-only tasks.
+- Codestar (legacy `bchart` settings box) is the shared bPlugins build in `vendor/codestar-framework/` (tag `v2.3.1-bpl.2` of the private `bPlugins/bpl-codestar`, sibling folder `../bpl-codestar`), since 2026-12-07; the old `b-chart/inc/codestar/` copy is gone. **Never edit it in the plugin or in bpl-codestar**: report needed fixes (file, line, why) for the bpl-codestar maintainer, then re-sync with its `bin/sync.sh` (needs rsync) and the same `--exclude` list (readme entry lists it). Plugin Check skips `vendor/`. A legacy-box change must still save the same `_bpbcbchart_` bytes (see docs/08).
 - Release: bump the version in the `b-chart.php` header, the `BPBCB_VERSION` define and the readme Stable tag.
 - When the request is exploration or documentation only, do not edit source code.

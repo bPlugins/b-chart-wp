@@ -25,7 +25,7 @@ Key files:
 
 ## 1. AJAX actions
 
-All are `wp_ajax_*` only (no `nopriv`). "Hub guard" = `BPBCB_Live_Data::bpbcb_guard()` = `check_ajax_referer('bpbcb_live_data_hub_nonce','nonce')` + `current_user_can('manage_options')`.
+All are `wp_ajax_*` only (no `nopriv`). "Hub guard" = `check_ajax_referer('bpbcb_live_data_hub_nonce','nonce')` called at the top of each handler, then `BPBCB_Live_Data::bpbcb_guard()` = `current_user_can('manage_options')` (since 2026-12-06 the nonce check sits in each handler so Plugin Check can see it; order and behaviour unchanged).
 
 | Action | Handler | Nonce / cap | Inputs (POST) | Output (`wp_send_json_success`) | Callers |
 |---|---|---|---|---|---|
@@ -180,7 +180,7 @@ Generic flow: `FileUploadUtility({onDataUpdate, validateJSON, validateCSV, error
 | Bar single (themeOne), Pie (themeTwo), Line simple (themeThree), Funnel (themeSeven) | FileUploadUtility | `validateThemeSevenCSV` | `themeSevenJSON` | `columnBarData` |
 | Heatmap (themeEight) | FileUploadUtility | `validateThemeEightCSV` | `themeEightJSON` | `columnBarData` |
 | Candlestick (themeNine) | FileUploadUtility | `validateThemeNineCSV` | `themeNineJSON` | `candlestickData` |
-| Radar (themeFive) | inline handler in `RadarChartGeneral.js` | `validateThemeFiveCSV` (file name has a trailing space: `validateThemeFiveCSV .js`) | `themeFiveJSON` | `scatterData` |
+| Radar (themeFive) | inline handler in `RadarChartGeneral.js` | `validateThemeFiveCSV` (`validateThemeFiveCSV.js`; the file name had a trailing space until 2026-12-06) | `themeFiveJSON` | `scatterData` |
 | Scatter (themeFour) | inline handler in `ScatterGeneral.js` | `validateCSVFile` | `validateJSONFile` | `scatterData` |
 | Gauge (themeSix) | inline handler in `GaugeGeneral.js` | local `parseGaugeCSV` | local `validateGaugeJSON` | `gaugeChartData` |
 | Grouped/Stacked Bar, Multi Line | FileUploadUtility in `CommonData.js` | local `validateCommonCSV` | local `validateCommonJSON` | `categories, series, dataPoints` |
@@ -263,9 +263,9 @@ The Live Data sheet headers are the same column sets as these CSV formats, so a 
 8. Saved credentials are only checked for being JSON (`:281-287`), not for `client_email`/`private_key`. They are stored plain text in an autoloaded option, and they stay after uninstall unless the user opted into data deletion.
 9. The cache key ignores credentials, and changing "Sync every" does not bump the version, so old entries live out their old TTL.
 10. `categories_by_month` keys by `M` only (`class-bpbcb-woo-data.php:576`). With the 365-day window the first and last months (the same month, a year apart) merge. `top_products` keys by item name (`:328`).
-11. Validators are inconsistent. `validateThemeSevenCSV.js:67` and `themeSevenJSON.js:16` reject labels without letters (e.g. years "2024" on Line/Bar), while the live path accepts them. `validateThemeFiveCSV .js:40-46` has a case-sensitive header and no quote stripping, and its `successCount` (`:132`) subtracts skipped *groups* from row counts. Row numbering is mixed (idx+1 vs idx+2).
+11. Validators are inconsistent. `validateThemeSevenCSV.js:67` and `themeSevenJSON.js:16` reject labels without letters (e.g. years "2024" on Line/Bar), while the live path accepts them. `validateThemeFiveCSV.js:40-46` has a case-sensitive header and no quote stripping, and its `successCount` (`:132`) subtracts skipped *groups* from row counts. Row numbering is mixed (idx+1 vs idx+2).
 12. The Gauge CSV uses a naive `split(',')`, so `rgb(…)` colors fail. Its error example (`GaugeGeneral.js:213`) lists the columns as `min,max,color,label`, which is not the required `label,min,max,color`.
-13. The file name `src/utils/validation/validateThemeFiveCSV .js` contains a space, and the import path in `RadarChartGeneral.js:8` relies on it. This is fragile with tooling and case/space-sensitive systems.
+13. *(Fixed 2026-12-06)* The file was `validateThemeFiveCSV .js` (space in the name); renamed to `src/utils/validation/validateThemeFiveCSV.js` and the import in `RadarChartGeneral.js:8` updated.
 14. `CommonData.js:370-380` uses template literals inside `__()`, so those strings are untranslatable. Radar and Scatter inline handlers also have `__()` without a text domain.
 15. `Resources.js:251-258` destructures `useWPAjax(...)` without `|| {}`. If `wp.ajax` is unavailable, the hook returns `undefined` and the page crashes (Edit.js and General.js guard this).
 16. Grouped/stacked Bar and multi-Line are not wrapped by `LiveDataLock` and are never fed live data. render.php still merges `columnBarData` into them, which is harmless but keeps unused data in the attributes.

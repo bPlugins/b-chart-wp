@@ -106,14 +106,14 @@ const ScatterGeneral = ({ attributes, setAttributes, activeIndex, device, isLive
         } else {
           setValidationMessage({
             type: 'error',
-            message: __(`❌ Upload CSV or JSON files only`),
+            message: __(`❌ Upload CSV or JSON files only`, 'b-chart'),
           });
           setTimeout(() => setValidationMessage(null), 4000);
         }
       } catch (err) {
         setValidationMessage({
           type: 'error',
-          message: __(`❌ Missing data in file:\nExample column: name, color, x, y, size, label, singleColor \nProduct A, #3b82f6,23, 45, 1.5, iPhone, red `),
+          message: __(`❌ Missing data in file:\nExample column: name, color, x, y, size, label, singleColor \nProduct A, #3b82f6,23, 45, 1.5, iPhone, red `, 'b-chart'),
         });
         setTimeout(() => {
           setValidationMessage(null);
@@ -323,7 +323,7 @@ const ScatterGeneral = ({ attributes, setAttributes, activeIndex, device, isLive
         {/* ata Impilimeted kora ace chyle on korbo ami off kore rekeci  */}
         {/* <SelectControl
           className="help"
-          label={__("X-Axis Type :", "chart")}
+          label={__("X-Axis Type :", "b-chart")}
           value={options?.xAxisType}
           options={scatterValueFormat}
           onChange={(val) =>
@@ -338,7 +338,7 @@ const ScatterGeneral = ({ attributes, setAttributes, activeIndex, device, isLive
 
       <SelectControl
           className="help"
-          label={__("y-Axis Type :", "chart")}
+          label={__("y-Axis Type :", "b-chart")}
           value={options?.yAxisType}
           options={scatterValueFormat}
           onChange={(val) =>

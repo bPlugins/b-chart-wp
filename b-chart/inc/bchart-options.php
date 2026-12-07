@@ -4,9 +4,9 @@
 // Metabox of the PAGE
 // Set a unique slug-like ID
 //
-$prefix = '_bpbcbchart_';
+$bpbcb_prefix = '_bpbcbchart_';
 
-CSF::createMetabox( $prefix, array(
+CSF::createMetabox( $bpbcb_prefix, array(
   'title'        => 'B Chart Options',
   'post_type'    => 'bchart',
   'show_restore' => true,
@@ -15,9 +15,11 @@ CSF::createMetabox( $prefix, array(
 //
 // Create a section
 //
-CSF::createSection( $prefix, array(
+CSF::createSection( $bpbcb_prefix, array(
   'title'  => 'b-Chart Settings',
-  'icon'   => 'fas fa-cofig',
+  // The old value 'fas fa-cofig' was a typo that drew nothing. A non-Font Awesome class keeps the
+  // same empty icon (Codestar's 5px margin only), so the title stays where it always was.
+  'icon'   => 'bpbcb-no-icon',
   'fields' => array(
     array(
       'id'    => 'bchart_width',
@@ -36,7 +38,6 @@ CSF::createSection( $prefix, array(
       'type'  => 'button_set',
       'title' => 'Chart Type',
       'desc' => 'Select Chart Type From The List. <cite style="color: #0085ba; font-weight: bold"></cite>',
-      'class' => 'chart-readonly',
       'options'     => array(
         'pie' => 'Pie',
         'line' => 'Line',

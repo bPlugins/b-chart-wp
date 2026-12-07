@@ -3,13 +3,12 @@
 ## Folder tree (only what matters)
 ```
 b-chart-free/
-├─ b-chart.php                 main file: constants, Freemius lite, loads includes/class-bpbcb-Block.php
+├─ b-chart.php                 main file: Pro guard, constants, loads includes/class-bpbcb-Block.php
 ├─ b-chart-block.php           BPBCB_B_Chart: register_block_type(build), editor globals (pricing URL, bpbcbLiveData)
 ├─ uninstall.php               opt-in data deletion
 ├─ includes/
 │  ├─ class-bpbcb-Block.php    loader (plugins_loaded)
 │  ├─ AdminMenu.php            "Help And Demo" page (#bpbcbDashboard) + dashboard assets
-│  ├─ admin/Deal.php           Black Friday page (#bpbcbDeal)
 │  ├─ class-bpbcb-CPT.php      CPT bpbcb_chart + ShortCode column
 │  ├─ class-bpbcb-ShortCode.php [bpbcb_chart id] + admin-post assets
 │  ├─ Options.php              bpbcb_settings option + 2 AJAX actions
@@ -26,7 +25,6 @@ b-chart-free/
 │  ├─ utils/                   options, style (allStyles presets), functions (updateStyle), validation/*, download/*, device helpers
 │  └─ admin/                   dashboard app (App, Layout, Resources), utils/data.js, shortcode/post.js, ClipBoard/
 ├─ build/                      COMMITTED compiled output, which WordPress loads
-├─ vendor/freemius-lite/       Freemius lite SDK
 ├─ languages/                  b-chart.pot, en_US po/mo/json
 └─ .claude/                    this knowledge base
 ```
@@ -50,7 +48,7 @@ External: **`../bpl-tools/`** (sibling plugin folder) is imported by relative pa
 `[bpbcb_chart id]` → `parse_blocks` on the CPT post → `render_block` of the first `bpbcb/b-chart`. This is the same path as above, live data included.
 
 ### Admin
-`build/admin/dashboard.js` mounts `#bpbcbDashboard` (HashRouter app) and `#bpbcbDeal`. AJAX goes through `wp.ajax` (bpl-tools `useWPAjax`) to `BPBCB_Options` / `BPBCB_Live_Data`.
+`build/admin/dashboard.js` mounts `#bpbcbDashboard` (HashRouter app). AJAX goes through `wp.ajax` (bpl-tools `useWPAjax`) to `BPBCB_Options` / `BPBCB_Live_Data`.
 
 ## Sources of truth / keep in sync
 | Thing | Must match in |
@@ -60,7 +58,7 @@ External: **`../bpl-tools/`** (sibling plugin folder) is imported by relative pa
 | Live data shape per type | `bpbcb_attributes_from_rows()` / woo reports ↔ what the renderers read |
 | CSV/JSON formats | `utils/validation/*`, panel-specific validators, sample download in `DownloadButton.js` |
 | Version | `b-chart.php` header + `BPBCB_VERSION` + `readme.txt` Stable tag |
-| Dashboard asset screen check | `AdminMenu.php` prefix `bpbcb_chart_page_block-dashboard` ↔ Deal slug `block-dashboard-deal` |
+| Dashboard asset screen check | `AdminMenu.php` prefix `bpbcb_chart_page_block-dashboard` (kept as a prefix match; the Deal slug that relied on it is gone) |
 
 ## Design rules seen in the code
 - Saved attributes are never touched by live data. Merging happens only at render time (PHP) and in the editor view.

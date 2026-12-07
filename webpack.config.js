@@ -1,5 +1,11 @@
+const path = require( 'path' );
+const webpack = require( 'webpack' );
 const defaultConfig = require( '@wordpress/scripts/config/webpack.config' );
 const ESLintPlugin = require( 'eslint-webpack-plugin' );
+const StripNoticeHidingRulePlugin = require( './tools/strip-notice-hiding-rule-plugin' );
+const AssetPhpGuardPlugin = require( './tools/asset-php-guard-plugin' );
+
+const MANROPE = /src[\\/]fonts[\\/]manrope[\\/].*\.woff2$/;
 
 const plugins = defaultConfig.plugins.filter( ( p ) => {
 	if (
@@ -19,6 +25,47 @@ module.exports = {
 		'admin/dashboard': './src/admin/dashboard.js',
 		'admin-post': './src/admin/shortcode/post.js',
 	},
-	plugins: [ ...plugins, new ESLintPlugin() ],
+	module: {
+		...defaultConfig.module,
+		// bpl-tools/Admin/style.scss (pulled into src/admin/dashboard.scss by Sass) @imports the
+		// dashboard's Lato and Roboto from Google Fonts. The same fonts are bundled locally
+		// (src/admin/fonts.scss), so a loader placed right after sass-loader (loaders run right
+		// to left) drops that @import from the compiled CSS. No other stylesheet has one.
+		rules: [
+			...defaultConfig.module.rules.map( ( rule ) => {
+				if ( String( rule.test ) === String( /\.(woff|woff2|eot|ttf|otf)$/i ) ) {
+					return { ...rule, exclude: MANROPE };
+				}
+				if ( String( rule.test ) !== String( /\.(sc|sa)ss$/ ) || ! Array.isArray( rule.use ) ) {
+					return rule;
+				}
+				const use = [ ...rule.use ];
+				use.splice( use.length - 1, 0, path.resolve( __dirname, 'tools/strip-google-fonts-loader.js' ) );
+				return { ...rule, use };
+			} ),
+			// The bundled Manrope files are imported by src/utils/localFonts.js, which builds their
+			// URLs from the build folder URL printed by PHP. An empty publicPath makes each import
+			// the plain "fonts/<file>" path, so view.js needs no webpack publicPath runtime.
+			{
+				test: MANROPE,
+				type: 'asset/resource',
+				generator: { filename: 'fonts/[name].[hash:8][ext]', publicPath: '' },
+			},
+		],
+	},
+	plugins: [
+		...plugins,
+		new ESLintPlugin(),
+		// bChart never renders bpl-tools' CustomCodeEditor; replacing it keeps the Ace
+		// editor (and its remote CDN snippet strings) out of build/index.js.
+		new webpack.NormalModuleReplacementPlugin(
+			/bpl-tools[\\/]Components[\\/]CustomCodeEditor[\\/]CustomCodeEditor(\.js)?$/,
+			path.resolve( __dirname, 'tools/empty-component.js' )
+		),
+		// Other plugins' admin notices stay visible on the dashboard page (bpl-tools hides them).
+		new StripNoticeHidingRulePlugin(),
+		// ABSPATH guard in every generated *.asset.php.
+		new AssetPhpGuardPlugin(),
+	],
 	optimization: {},
 };

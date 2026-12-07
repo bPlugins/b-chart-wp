@@ -12,7 +12,7 @@ Tools: manual review, Plugin Check (wp-cli `plugin check`), `php -l` on PHP 8.2,
 | Codestar admin options save | Only a nonce was checked, no capability. | FIXED: plus `current_user_can()` with the page's `menu_capability`, defaulting to `manage_options`. |
 | Codestar taxonomy, nav-menu and shortcode AJAX, icon AJAX | No capability checks. | FIXED: `edit_term`, `edit_theme_options`, `edit_posts`. |
 | Codestar import, reset, export, chosen | Nonce + `csf_backup_can_manage` / capability already present. | VERIFIED |
-| Live Data Hub AJAX (8 actions) | Each calls `bpbcb_guard()` = `check_ajax_referer` + `manage_options`. Theme data needs a nonce + `edit_posts`. No `nopriv` hooks. | VERIFIED (Plugin Check's NonceVerification warnings there are false positives: it cannot see the helper) |
+| Live Data Hub AJAX (8 actions) | Each calls `check_ajax_referer` (in the handler since 2026-12-06) then `bpbcb_guard()` = `manage_options`. Theme data needs a nonce + `edit_posts`. No `nopriv` hooks. | VERIFIED (Plugin Check's NonceVerification warnings there are false positives: it cannot see the helper) |
 | Options / uninstall AJAX | Nonce + `manage_options`. | VERIFIED |
 | Anonymous AJAX probe | All 9 plugin actions return HTTP 400 `0` to anonymous requests. | VERIFIED |
 | Legacy shortcode `[bchart id]` | `id` goes through `absint`, then a check for post type `bchart` and status `publish` (already in 2.0.1). A script-like id renders nothing; a missing chart renders a short notice. | VERIFIED |

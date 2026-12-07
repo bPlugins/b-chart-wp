@@ -81,13 +81,12 @@ if ( ! class_exists( 'BPBCB_Live_Data' ) ) {
 		}
 
 		/**
-		 * Shared nonce + capability check for every endpoint below.
+		 * Shared capability check for every endpoint below. Each endpoint verifies
+		 * the bpbcb_live_data_hub_nonce nonce itself, right before calling this.
 		 *
 		 * @return void
 		 */
 		private function bpbcb_guard() {
-			check_ajax_referer( 'bpbcb_live_data_hub_nonce', 'nonce' );
-
 			if ( ! current_user_can( 'manage_options' ) ) {
 				wp_send_json_error( __( 'Permission denied.', 'b-chart' ) );
 			}
@@ -149,6 +148,7 @@ if ( ! class_exists( 'BPBCB_Live_Data' ) ) {
 		 * @return void
 		 */
 		public function bpbcb_get_live_data_source() {
+			check_ajax_referer( 'bpbcb_live_data_hub_nonce', 'nonce' );
 			$this->bpbcb_guard();
 
 			wp_send_json_success( $this->bpbcb_source_state() );
@@ -160,6 +160,7 @@ if ( ! class_exists( 'BPBCB_Live_Data' ) ) {
 		 * @return void
 		 */
 		public function bpbcb_save_live_data_woo() {
+			check_ajax_referer( 'bpbcb_live_data_hub_nonce', 'nonce' );
 			$this->bpbcb_guard();
 
 			$days    = isset( $_POST['days'] ) ? absint( wp_unslash( $_POST['days'] ) ) : 30;
@@ -184,7 +185,7 @@ if ( ! class_exists( 'BPBCB_Live_Data' ) ) {
 				}
 			}
 
-			$target = isset( $_POST['target'] ) ? (float) wp_unslash( $_POST['target'] ) : 0;
+			$target = isset( $_POST['target'] ) ? floatval( wp_unslash( $_POST['target'] ) ) : 0;
 
 			BPBCB_Options::updateOptions( [
 				'live_data_woo_reports' => $saved,
@@ -204,6 +205,7 @@ if ( ! class_exists( 'BPBCB_Live_Data' ) ) {
 		 * @return void
 		 */
 		public function bpbcb_save_live_data_interval() {
+			check_ajax_referer( 'bpbcb_live_data_hub_nonce', 'nonce' );
 			$this->bpbcb_guard();
 
 			$seconds = isset( $_POST['seconds'] ) ? absint( wp_unslash( $_POST['seconds'] ) ) : 0;
@@ -224,6 +226,7 @@ if ( ! class_exists( 'BPBCB_Live_Data' ) ) {
 		 * @return void
 		 */
 		public function bpbcb_clear_live_data_cache() {
+			check_ajax_referer( 'bpbcb_live_data_hub_nonce', 'nonce' );
 			$this->bpbcb_guard();
 
 			$options = BPBCB_Options::getOptions();
@@ -243,6 +246,7 @@ if ( ! class_exists( 'BPBCB_Live_Data' ) ) {
 		 * @return void
 		 */
 		public function bpbcb_save_live_data_selection() {
+			check_ajax_referer( 'bpbcb_live_data_hub_nonce', 'nonce' );
 			$this->bpbcb_guard();
 
 			$source = isset( $_POST['source'] ) ? sanitize_key( wp_unslash( $_POST['source'] ) ) : '';
@@ -262,6 +266,7 @@ if ( ! class_exists( 'BPBCB_Live_Data' ) ) {
 		 * @return void
 		 */
 		public function bpbcb_save_live_data_source() {
+			check_ajax_referer( 'bpbcb_live_data_hub_nonce', 'nonce' );
 			$this->bpbcb_guard();
 
 			$mode  = isset( $_POST['mode'] ) ? sanitize_key( wp_unslash( $_POST['mode'] ) ) : '';
@@ -304,6 +309,7 @@ if ( ! class_exists( 'BPBCB_Live_Data' ) ) {
 		 * @return void
 		 */
 		public function bpbcb_fetch_live_data() {
+			check_ajax_referer( 'bpbcb_live_data_hub_nonce', 'nonce' );
 			$this->bpbcb_guard();
 
 			$mode    = isset( $_POST['mode'] ) ? sanitize_key( wp_unslash( $_POST['mode'] ) ) : '';
