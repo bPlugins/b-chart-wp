@@ -1,0 +1,201 @@
+{
+	"id": "28502",
+	"slug": "b-chart",
+	"title": "bChart",
+	"plans": [
+		{
+			"id": "46959",
+			"name": "free",
+			"title": "Free",
+			"description": null,
+			"features": [
+				{
+					"title": "9+ Advanced Chart Types Included",
+					"description": null
+				},
+				{
+					"title": "Fully Customizable Chart Dimensions",
+					"description": null
+				},
+				{
+					"title": "10+ Interactive Pointer Styles",
+					"description": null
+				},
+				{
+					"title": "Adjustable Pointer Hover Radius",
+					"description": null
+				},
+				{
+					"title": "Custom Grid &amp; Label Color Controls",
+					"description": null
+				},
+				{
+					"title": "Import Data from CSV &amp; JSON Files",
+					"description": null
+				},
+				{
+					"title": "Export Charts as PNG or CSV",
+					"description": null
+				},
+				{
+					"title": "Manual Data Editing Inside Editor",
+					"description": null
+				},
+				{
+					"title": "Advanced Google Font Typography",
+					"description": null
+				},
+				{
+					"title": "Responsive Font Size Controls",
+					"description": null
+				},
+				{
+					"title": "Custom Currency Symbol Support",
+					"description": null
+				},
+				{
+					"title": "Heatmap Color Scale Customization",
+					"description": null
+				},
+				{
+					"title": "Flexible Legend Position Settings",
+					"description": null
+				},
+				{
+					"title": "Easy Shortcode Generator Support",
+					"description": null
+				},
+				{
+					"title": "Fully Responsive on All Devices",
+					"description": null
+				}
+			]
+		},
+		{
+			"id": "46960",
+			"name": "pro",
+			"title": "Pro",
+			"description": null,
+			"pricing": [
+				{
+					"licenses": 1,
+					"lifetime": 29.99
+				},
+				{
+					"licenses": 3,
+					"lifetime": 79.99
+				},
+				{
+					"licenses": null,
+					"lifetime": 199.99
+				}
+			],
+			"features": [
+				{
+					"title": "9+ Advanced Chart Types Included",
+					"description": null
+				},
+				{
+					"title": "Fully Customizable Chart Dimensions",
+					"description": null
+				},
+				{
+					"title": "10+ Interactive Pointer Styles",
+					"description": null
+				},
+				{
+					"title": "Adjustable Pointer Hover Radius",
+					"description": null
+				},
+				{
+					"title": "Custom Grid &amp; Label Color Controls",
+					"description": null
+				},
+				{
+					"title": "Import Data from CSV &amp; JSON Files",
+					"description": null
+				},
+				{
+					"title": "Export Charts as PNG or CSV",
+					"description": null
+				},
+				{
+					"title": "Manual Data Editing Inside Editor",
+					"description": null
+				},
+				{
+					"title": "Advanced Google Font Typography",
+					"description": null
+				},
+				{
+					"title": "Responsive Font Size Controls",
+					"description": null
+				},
+				{
+					"title": "Custom Currency Symbol Support",
+					"description": null
+				},
+				{
+					"title": "Heatmap Color Scale Customization",
+					"description": null
+				},
+				{
+					"title": "Flexible Legend Position Settings",
+					"description": null
+				},
+				{
+					"title": "Easy Shortcode Generator Support",
+					"description": null
+				},
+				{
+					"title": "Fully Responsive on All Devices",
+					"description": null
+				},
+				{
+					"title": "Separate Segment Control Options",
+					"description": null
+				},
+				{
+					"title": "Toggle Legend, Grid &amp; Axis",
+					"description": null
+				},
+				{
+					"title": "Advanced Point Style Customization",
+					"description": null
+				},
+				{
+					"title": "Fill Area &amp; Curve Type Controls",
+					"description": null
+				},
+				{
+					"title": "Frontend Download Button Toggle",
+					"description": null
+				},
+				{
+					"title": "Custom Chart Animation Settings",
+					"description": null
+				},
+				{
+					"title": "Animation Speed Control Options",
+					"description": null
+				},
+				{
+					"title": "Advanced Google Font Support",
+					"description": null
+				},
+				{
+					"title": "Multi-device Typography Controls",
+					"description": null
+				},
+				{
+					"title": "Advanced Currency Formatting",
+					"description": null
+				},
+				{
+					"title": "Powerful Advanced Data Editor",
+					"description": null
+				}
+			]
+		}
+	]
+}

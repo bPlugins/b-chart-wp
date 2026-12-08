@@ -176,10 +176,6 @@ const RadarChartGeneral = ({ attributes, setAttributes, device, activeIndex, isL
           }
           __nextHasNoMarginBottom
         />
-        <Spacer marginTop={4} marginBottom={4} />
-        <Notice status="premium" isIcon={true}>
-          {__('Show Download Button are available in Premium Version.', 'b-chart')}
-        </Notice>
       </PanelBody>
 
       <PanelBody className="bPlPanelBody" title={__('Radar Chart Settings', 'b-chart')} initialOpen={false}>
@@ -247,10 +243,6 @@ const RadarChartGeneral = ({ attributes, setAttributes, device, activeIndex, isL
           }
           __nextHasNoMarginBottom
         />
-        <Spacer marginTop={4} marginBottom={4} />
-        <Notice status="premium" isIcon={true}>
-          {__('Angular Grid Lines, Radial Grid Lines, Grid Lines are available in Premium Version.', 'b-chart')}
-        </Notice>
       </PanelBody>
 
       <LiveDataLock isLiveData={isLiveData}>

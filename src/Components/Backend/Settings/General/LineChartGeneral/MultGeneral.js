@@ -1,6 +1,6 @@
 import { PanelBody, PanelRow, RangeControl, SelectControl, __experimentalSpacer as Spacer ,TextControl, ToggleControl} from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
-import { Device, Label, Notice } from '../../../../../../../bpl-tools/Components';
+import { Device, Label } from '../../../../../../../bpl-tools/Components';
 import { updateData } from '../../../../../utils/functions';
 import { curveType,lineChartStyle, lineChartType} from '../../../../../utils/options';
 import CommonData from '../CommonData/CommonData';
@@ -91,9 +91,6 @@ const MultGeneral = ({ attributes, setAttributes, activeIndex, device }) => {
         />
         <Spacer marginTop={4} marginBottom={4} />
 
-        <Notice status="premium" isIcon={true}>
-          {__('Legend Show/Hide, Show Download Button are available in Premium Version.', 'b-chart')}
-        </Notice>
       </PanelBody>
 
       <PanelBody className="bPlPanelBody" title={__('Mult Chart Settings', 'b-chart')} initialOpen={false}>
@@ -187,10 +184,6 @@ const MultGeneral = ({ attributes, setAttributes, activeIndex, device }) => {
             <Spacer marginTop={4} marginBottom={4} />
           </>
         )}
-        <Spacer marginTop={4} marginBottom={4} />
-        <Notice status="premium" isIcon={true}>
-          {__('Point Style, Point Size, Fill Area are available in Premium Version.', 'b-chart')}
-        </Notice>
       </PanelBody>
 
       <CommonData {...{ attributes, setAttributes, activeIndex, device }} />

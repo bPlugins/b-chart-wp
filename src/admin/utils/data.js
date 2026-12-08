@@ -45,6 +45,9 @@ export const dashboardInfo = (info) => {
           'Removed: The Black Friday deal page, the promotional banner and the bundled Freemius SDK.',
           'Improved: Demos open on the demo site in a new tab, and buy buttons open the Freemius hosted checkout in a new tab.',
           'Improved: WordPress.org guideline fixes.',
+          'Improved: Pricing and Feature Comparison use bundled plan data and no longer contact bPlugins servers.',
+          'Improved: Fewer upgrade notices in the block settings sidebar.',
+          'Improved: Private Google Sheets credentials are sanitized before they are saved.',
         ],
       },
       {
@@ -113,9 +116,9 @@ export const dashboardInfo = (info) => {
 // Shown on the Settings page as "what will be permanently deleted".
 // Keep in sync with uninstall.php — it is the thing that actually runs.
 export const uninstallCleanupItems = [
-  'All charts (bpbcb_chart posts) with their meta and revisions',
-  'Chart view tracking data (bpbcb_chart_views_count post meta)',
+  'All charts (bpbcb_chart posts and legacy bchart posts) with their meta and revisions',
   'Plugin settings and options (bpbcb_settings)',
+  'Live Data Hub cached sheet data and access tokens (bpbcb_live_* transients)',
 ];
 
 // Props consumed by the shared bpl-tools Welcome page. Spread alongside

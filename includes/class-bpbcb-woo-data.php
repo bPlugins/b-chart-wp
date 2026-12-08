@@ -97,7 +97,7 @@ if ( ! class_exists( 'BPBCB_Woo_Data' ) ) {
 				return '';
 			}
 
-			// Not array_key_first(): that is PHP 7.3+, and the plugin supports 7.1.
+			// First key of the array (works on every PHP version the plugin supports, 7.4+).
 			$keys = array_keys( $reports[ $theme_style ] );
 
 			return isset( $keys[0] ) ? (string) $keys[0] : '';

@@ -49,6 +49,16 @@ if (!defined('ABSPATH')) { exit; }
 
         wp_register_style('bpbc-admin-style', plugin_dir_url(__FILE__) . 'public/assets/css/admin-style.css', array(), BPBCB_VERSION);
         wp_enqueue_style('bpbc-admin-style');
+
+        // Edit and new screens: show only Move to Trash and the Save button in the publish box.
+        if ('post' === $screen->base) {
+            wp_add_inline_style('bpbc-admin-style', '#misc-publishing-actions, #minor-publishing-actions { display: none; }');
+        }
+
+        // Shortcode fields (edit screen and list column) select their text on focus.
+        wp_register_script('bpbc-admin-script', false, array(), BPBCB_VERSION, true);
+        wp_enqueue_script('bpbc-admin-script');
+        wp_add_inline_script('bpbc-admin-script', "document.addEventListener('focusin', function (e) { if (e.target.matches && e.target.matches('.bpbc_shortcode_gen input, .bpbc_front_shortcode input')) { e.target.select(); } });");
     }
     add_action('admin_enqueue_scripts', 'bpbc_admin_style');
 
@@ -93,19 +103,14 @@ if (!defined('ABSPATH')) { exit; }
 
     <div class="bChart_parent_contener">
         <!-- Chart Container -->
-        <div class="bChart_container" id="bchart_id_<?php echo esc_attr($id); ?>" >
+        <div class="bChart_container" id="bchart_id_<?php echo esc_attr($id); ?>" style="width: <?php echo esc_attr($width); ?>% !important;">
             <canvas class="bChart" width="400" height="400" data-bchart='<?php echo esc_attr(wp_json_encode($chartDatas)); ?>'></canvas>
         </div>
     </div>
-    <!-- Style  -->
-
-    <style>
-        #bchart_id_<?php echo absint($id); ?>{
-            width: <?php echo esc_html($width); ?>% !important;
-        }
-
-    </style>
-
+    <?php // Hidden end marker. The output used to end with a <style> element, so the chart wrapper was
+          // never the last child and block themes' ":last-child { margin-block-end: 0 }" did not remove
+          // its 15px bottom margin. This keeps that spacing exactly as it was on existing pages. ?>
+    <span class="bChart_end" hidden></span>
 <?php
 
         return ob_get_clean();
@@ -179,24 +184,8 @@ if (!defined('ABSPATH')) { exit; }
         add_filter('post_row_actions', 'bpbc_remove_row_actions', 10, 2);
     }
 
-    // HIDE everything in PUBLISH metabox except Move to Trash & PUBLISH button
-    function bpbc_hide_publishing_actions()
-    {
-        $my_post_type = 'bchart';
-        global $post;
-        if ($post instanceof WP_Post && $post->post_type == $my_post_type) {
-            echo '
-            <style type="text/css">
-                #misc-publishing-actions,
-                #minor-publishing-actions{
-                    display:none;
-                }
-            </style>
-        ';
-        }
-    }
-    add_action('admin_head-post.php', 'bpbc_hide_publishing_actions');
-    add_action('admin_head-post-new.php', 'bpbc_hide_publishing_actions');
+    // The publish box rules (hide everything except Move to Trash and the Save button) are added
+    // in bpbc_admin_style() with wp_add_inline_style().
 
     /*-------------------------------------------------------------------------------*/
     // Remove post update massage and link
@@ -215,10 +204,8 @@ if (!defined('ABSPATH')) { exit; }
     add_filter('gettext', 'bpbc_change_publish_button', 10, 2);
     function bpbc_change_publish_button($translation, $text)
     {
-        if ('bchart' == get_post_type()) {
-            if ($text == 'Publish') {
-                return 'Save';
-            }
+        if ('Publish' === $text && 'bchart' === get_post_type()) {
+            return 'Save';
         }
 
         return $translation;
@@ -233,8 +220,11 @@ if (!defined('ABSPATH')) { exit; }
     {
         if ('bchart' === get_post_type()) {
             $url  = 'https://wordpress.org/support/plugin/b-chart/reviews/';
-            /* translators: %s: URL of the plugin's reviews page on WordPress.org. */
-            $text = sprintf(__('If you like <strong> B-Chart </strong> please leave us a <a href="%s" target="_blank">&#9733;&#9733;&#9733;&#9733;&#9733;</a> rating. Your Review is very important to us as it helps us to grow more. ', 'b-chart'), $url);
+            $text = wp_kses(
+                /* translators: %s: URL of the plugin's reviews page on WordPress.org. */
+                sprintf(__('If you like <strong> B-Chart </strong> please leave us a <a href="%s" target="_blank">&#9733;&#9733;&#9733;&#9733;&#9733;</a> rating. Your Review is very important to us as it helps us to grow more. ', 'b-chart'), esc_url($url)),
+                array('strong' => array(), 'a' => array('href' => array(), 'target' => array()))
+            );
         }
         return $text;
     }
@@ -254,8 +244,8 @@ if (!defined('ABSPATH')) { exit; }
 
             <?php
 
-                    echo '<span><input type="text" onfocus="this.select();" readonly="readonly" value="[bchart id=&quot;' . esc_attr($post->ID) . '&quot;]"></span><span>
-            <input type="text" onfocus="this.select();" readonly="readonly" value="&#60;&#63;php echo do_shortcode( &#39;[bchart id=&quot;' . esc_attr($post->ID) . '&quot;]&#39; ); &#63;&#62;" class="large-text code tlp-code-sc">
+                    echo '<span><input type="text" readonly="readonly" value="[bchart id=&quot;' . esc_attr($post->ID) . '&quot;]"></span><span>
+            <input type="text" readonly="readonly" value="&#60;&#63;php echo do_shortcode( &#39;[bchart id=&quot;' . esc_attr($post->ID) . '&quot;]&#39; ); &#63;&#62;" class="large-text code tlp-code-sc">
             </span>';
 
                 ?>
@@ -280,6 +270,6 @@ if (!defined('ABSPATH')) { exit; }
     function bpbc_columns_content_only($column_name, $post_ID)
     {
         if ($column_name == 'directors_name') {
-            echo '<div class="bpbc_front_shortcode"><input onfocus="this.select();" style="text-align: center; border: none; outline: none; background-color: #1e8cbe; color: #fff; padding: 4px 10px; border-radius: 3px;" value="[bchart  id=' . "'" . esc_attr($post_ID) . "'" . ']" ></div>';
+            echo '<div class="bpbc_front_shortcode"><input style="text-align: center; border: none; outline: none; background-color: #1e8cbe; color: #fff; padding: 4px 10px; border-radius: 3px;" value="[bchart  id=' . "'" . esc_attr($post_ID) . "'" . ']" ></div>';
     }
 }

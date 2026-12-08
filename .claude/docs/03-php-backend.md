@@ -6,10 +6,9 @@ Every PHP file of the plugin except the Live Data Hub classes (see [06-live-data
 
 | Constant | Value | Notes |
 |---|---|---|
-| `BPBCB_VERSION` | `'2.1.0'` (2.0.1 until 2026-12-07), or `time()` on local hosts | Local = `HTTP_HOST` matches `localhost`, `127.0.0.1` or `[::1]` with an optional port. Used as asset `ver` and so busts the cache on every request locally. |
+| `BPBCB_VERSION` | `'2.1.0'` (fixed since 2026-12-08; it used to be `time()` on localhost, WP.org review ADM-2) | Bump with every release (header + readme Stable tag) |
 | `BPBCB_DIR_URL` | `plugin_dir_url(__FILE__)` | |
 | `BPBCB_DIR_PATH` | `plugin_dir_path(__FILE__)` | Has a trailing slash. `class-bpbcb-Block.php` adds `'/b-chart/bchart.php'`, which gives a harmless double slash. |
-| `BPBCB_HAS_PRO` | `plugin_basename(__FILE__) === 'b-chart/b-chart.php'` | True only when the plugin folder is named `b-chart` (the wp.org slug). In the local folder `b-chart-free` it is false. **Defined but never read anywhere** (dead constant). |
 
 ## Boot sequence
 
@@ -87,7 +86,7 @@ The other hub AJAX actions live in `class-bpbcb-live-data.php` (doc 06).
 
 ### `includes/class-bpbcb-CPT.php` → `BPBCB_CPT`
 - CPT **`bpbcb_chart`**: `public => true` but `publicly_queryable => false`, no archive, `show_in_rest`, `template => [["bpbcb/b-chart"]]` (a new chart post starts with one chart block; `template_lock` removed 2026-12-06, WP.org review #48, so other blocks can be added; the shortcode still renders only the first chart block), menu icon `dashicons-chart-line`, menu label "Chart".
-- List columns: inserts **ShortCode** before Date. The cell is a readonly input `[bpbcb_chart id=N]` with `onclick="copyBPbcAdminShortcode('N')"` (the function comes from `build/admin-post.js`) and a tooltip. Unpublished posts get the class `bPbcAdminShortcode--unpublished` and the hint "Publish to make this shortcode work."
+- List columns: inserts **ShortCode** before Date. The cell is a readonly input `[bpbcb_chart id=N]` with `data-bpbcb-copy="N"` (no inline `onclick` since 2026-12-08); a delegated click listener in `src/admin/shortcode/post.js` calls `window.copyBPbcAdminShortcode(id)`. The "hide View links" CSS is added with `wp_add_inline_style()` on an empty style handle `bpbcb-hide-view-links`, on `admin_enqueue_scripts` for every `bpbcb_chart` screen (was an echoed `<style>` in `admin_head`).
 - `admin_head`: on `bpbcb_chart` screens, inline CSS hides every "View" or "Preview" link (row actions, editor header, snackbar links, the submenu item after the CPT link).
 
 ### `includes/class-bpbcb-ShortCode.php` → `BPBCB_ShortCode`
@@ -106,7 +105,7 @@ The other hub AJAX actions live in `class-bpbcb-live-data.php` (doc 06).
 ### `uninstall.php`
 Runs only when `bpbcb_settings['delete_data_on_uninstall']` is truthy. It then:
 - force-deletes every post of type `bpbcb_chart` **and the legacy `bchart`**
-- deletes the postmeta `bpbcb_chart_views_count` (`delete_metadata('post', 0, key, '', true)` since 2026-12-06; was a direct `$wpdb->delete`)
+- deletes the Live Data Hub transients `_transient_bpbcb_live_*` and their timeouts (cached sheet data and OAuth tokens, one prepared `DELETE … LIKE` query, since 2026-12-08). The never-written `bpbcb_chart_views_count` meta is no longer deleted (removed 2026-12-08).
 - `delete_option('bpbcb_settings')`
 
 The post-ID lookup stays a direct `$wpdb` query (every status, also unregistered ones) with a justified `phpcs:ignore`. Globals are prefixed (`$bpbcb_is_delete_data`).
@@ -116,4 +115,5 @@ It does **not** delete Live Data transients (doc 06 lists their keys) or legacy 
 ## Naming conventions
 - PHP classes: `BPBCB_*` (global). (The `BPBCB\Admin` namespace was used only by the removed Deal class.) Methods are mixed `bpbcb_snake` and camelCase.
 - Option `bpbcb_settings`. Nonces `bpbcb_*_nonce`. AJAX actions mix `bpbcbCamel` and `bpbcb_snake`.
-- Text domain `b-chart`, `languages/` folder. JS translations use `wp_set_script_translations` only for `bpbcb-admin-post`.
+- Text domain `b-chart`, `languages/` holds only `b-chart.pot` (regenerated 2026-12-08). JS translations: `wp_set_script_translations` for `bpbcb-admin-post` and, since 2026-12-08, `bpbcb-admin-dashboard-script`. Every bpl-tools string in `build/` carries `'b-chart'` (added at build time by `tools/add-text-domain-loader.js`).
+- **Live Data credentials (since 2026-12-08, review SEC-2):** pasted service-account JSON goes through `BPBCB_Live_Data::bpbcb_clean_credentials()` (decode, `sanitize_key` keys, `sanitize_email` client_email, `sanitize_textarea_field` private_key keeping its final newline, `esc_url_raw` URLs, `sanitize_text_field` the rest, nested values dropped, requires client_email + private_key). Only the rebuilt JSON is stored. Already stored credentials are not touched. Tested: a real RSA service-account JSON round-trips with every value unchanged (including the `%40` in `client_x509_cert_url`) and still signs.

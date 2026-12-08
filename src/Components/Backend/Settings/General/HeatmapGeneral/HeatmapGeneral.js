@@ -176,10 +176,6 @@ const HeatmapGeneral = ({ attributes, setAttributes, activeIndex, device, isLive
           min={300}
           max={1200}
         />
-        <Spacer marginTop={4} marginBottom={4} />
-        <Notice status="premium" isIcon={true}>
-          {__('Show Values, Value Format, Show Legend, Color Scale, Show Download Button are available in Premium Version.', 'b-chart')}
-        </Notice>
       </PanelBody>
 
       <LiveDataLock isLiveData={isLiveData}>

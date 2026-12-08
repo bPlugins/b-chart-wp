@@ -1,3 +1,5 @@
+/* bChart legacy charts. Wrapped in a function so nothing leaks into the global scope. */
+( function () {
 let bchartSeletor = document.querySelectorAll( '.bChart' );
 
 Object.values( bchartSeletor ).map( ( chartItem ) => {
@@ -227,3 +229,4 @@ function getSpecialDatasets( bchartData_obj ) {
 
 	return { labels, dataSets };
 }
+} )();

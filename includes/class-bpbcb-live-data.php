@@ -279,14 +279,20 @@ if ( ! class_exists( 'BPBCB_Live_Data' ) ) {
 
 				// Credentials are replaced only when a new value is sent, so saving
 				// the sheet on its own never wipes a key that is already stored.
-				// Not run through sanitize_text_field: that would mangle the JSON.
-				$credentials = isset( $_POST['credentials'] ) ? trim( wp_unslash( $_POST['credentials'] ) ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+				// The JSON is decoded and every value sanitized by bpbcb_clean_credentials(), which
+				// stores only the rebuilt, sanitized JSON. A text sanitizer cannot run on the raw
+				// string first: it strips the "%40" in the certificate URL and mangles the JSON.
+				$raw_credentials = isset( $_POST['credentials'] ) ? trim( wp_unslash( $_POST['credentials'] ) ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized per value in bpbcb_clean_credentials().
 
-				if ( '' !== $credentials ) {
-					$decoded = json_decode( $credentials, true );
-
-					if ( ! is_array( $decoded ) ) {
+				if ( '' !== $raw_credentials ) {
+					if ( ! is_array( json_decode( $raw_credentials, true ) ) ) {
 						wp_send_json_error( __( 'Credentials must be valid JSON.', 'b-chart' ) );
+					}
+
+					$credentials = $this->bpbcb_clean_credentials( $raw_credentials );
+
+					if ( '' === $credentials ) {
+						wp_send_json_error( __( 'Paste the whole service account JSON — it needs client_email and private_key.', 'b-chart' ) );
 					}
 
 					$update['live_data_private_credentials'] = $credentials;
@@ -326,9 +332,15 @@ if ( ! class_exists( 'BPBCB_Live_Data' ) ) {
 				$stored = (string) ( isset( $options['live_data_private_sheet'] ) ? $options['live_data_private_sheet'] : '' );
 
 				// Same rule as the sheet: credentials pasted in the box win, and an
-				// empty box falls back to the stored key. Not run through
-				// sanitize_text_field, which would mangle the JSON.
-				$typed_credentials = isset( $_POST['credentials'] ) ? trim( wp_unslash( $_POST['credentials'] ) ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+				// empty box falls back to the stored key. Pasted JSON is decoded and
+				// sanitized per value by bpbcb_clean_credentials(), like a save.
+				$raw_credentials   = isset( $_POST['credentials'] ) ? trim( wp_unslash( $_POST['credentials'] ) ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized per value in bpbcb_clean_credentials().
+				$typed_credentials = '' !== $raw_credentials ? $this->bpbcb_clean_credentials( $raw_credentials ) : '';
+
+				if ( '' !== $raw_credentials && '' === $typed_credentials ) {
+					wp_send_json_error( __( 'Paste the whole service account JSON — it needs client_email and private_key.', 'b-chart' ) );
+				}
+
 				$stored_credentials = (string) ( isset( $options['live_data_private_credentials'] ) ? $options['live_data_private_credentials'] : '' );
 
 				$result = $this->bpbcb_fetch_private(
@@ -643,6 +655,53 @@ if ( ! class_exists( 'BPBCB_Live_Data' ) ) {
 			}
 
 			return $tabs;
+		}
+
+		/**
+		 * Decodes pasted service account JSON and sanitizes every value.
+		 *
+		 * Keys go through sanitize_key(), client_email through sanitize_email(), the PEM
+		 * private_key through sanitize_textarea_field() (keeps its line breaks), URLs
+		 * through esc_url_raw() and everything else through sanitize_text_field().
+		 *
+		 * @param string $raw Service account JSON as pasted.
+		 * @return string Sanitized JSON, or '' when it is not JSON or lacks client_email / private_key.
+		 */
+		private function bpbcb_clean_credentials( $raw ) {
+			$decoded = json_decode( (string) $raw, true );
+
+			if ( ! is_array( $decoded ) ) {
+				return '';
+			}
+
+			$clean = [];
+
+			foreach ( $decoded as $key => $value ) {
+				if ( ! is_string( $key ) || ! is_scalar( $value ) ) {
+					continue;
+				}
+
+				$key   = sanitize_key( $key );
+				$value = (string) $value;
+
+				if ( 'client_email' === $key ) {
+					$clean[ $key ] = sanitize_email( $value );
+				} elseif ( 'private_key' === $key ) {
+					// A PEM key is base64 lines between BEGIN/END markers: keep the line breaks,
+					// including the final one that sanitize_textarea_field() trims.
+					$clean[ $key ] = sanitize_textarea_field( $value ) . ( "\n" === substr( $value, -1 ) ? "\n" : '' );
+				} elseif ( preg_match( '#^https?://#i', $value ) ) {
+					$clean[ $key ] = esc_url_raw( $value );
+				} else {
+					$clean[ $key ] = sanitize_text_field( $value );
+				}
+			}
+
+			if ( empty( $clean['client_email'] ) || empty( $clean['private_key'] ) ) {
+				return '';
+			}
+
+			return (string) wp_json_encode( $clean );
 		}
 
 		/**

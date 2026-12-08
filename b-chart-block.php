@@ -30,7 +30,7 @@ if (!class_exists('BPBCB_B_Chart')) {
         }
         public function enqueueBlockEditorAssets(){
           wp_add_inline_script( 'wp-data', sprintf(
-              'const bpcbpricingurl = %s;',
+              'const bpbcbPricingUrl = %s;',
               wp_json_encode( admin_url( 'edit.php?post_type=bpbcb_chart&page=block-dashboard#/pricing' ) )
           ), 'before' );
 

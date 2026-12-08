@@ -1,6 +1,6 @@
 import { __ } from '@wordpress/i18n';
 import { PanelBody, PanelRow, RangeControl, __experimentalSpacer as Spacer, TextControl, ToggleControl } from '@wordpress/components';
-import { Device, Label, Notice } from '../../../../../../../bpl-tools/Components';
+import { Device, Label } from '../../../../../../../bpl-tools/Components';
 import { updateData } from '../../../../../utils/functions';
 import CommonData from '../CommonData/CommonData';
 
@@ -88,10 +88,6 @@ const GroupChartGeneral = ({ attributes, setAttributes, device }) => {
           }
           __nextHasNoMarginBottom
         />
-        <Spacer marginTop={4} marginBottom={4} />
-        <Notice status="premium" isIcon={true}>
-          {__('Value Show/Hide, Value Format, Grid Show/Hide, Legend Show/Hide, Show Download Button are available in Premium Version.', 'b-chart')}
-        </Notice>
       </PanelBody>
     </>
   );

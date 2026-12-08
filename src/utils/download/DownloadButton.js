@@ -190,7 +190,7 @@ const DownloadButton = ({ columnBarData, categories, series, dataPoints, themeSt
   };
 
   return (
-    <div className="download-dropdown-container" ref={dropdownRef}>
+    <div className="bpbcb-download-dropdown download-dropdown-container" ref={dropdownRef}>
       <button className="download-button" onClick={() => setIsOpen(!isOpen)}>
         <div className="button-flex">
           <span>

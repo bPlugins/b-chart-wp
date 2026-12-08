@@ -9,6 +9,8 @@
 | `lint` | `eslint src` | `.eslintrc.js`: eslint:recommended + react |
 | `lint:css` / `lint:js` / `format` | wp-scripts | |
 | `i18n-pot` | `wp i18n make-pot . languages/b-chart.pot --exclude="src"` then copies the result to `b-chart-en_US.po` | needs WP-CLI |
+
+**Since 2026-12-08** only `languages/b-chart.pot` is kept (the `en_US` po/mo/json were translations of English into English and had `"domain":"messages"`). Regenerate it with `wp i18n make-pot . languages/b-chart.pot --slug=b-chart --domain=b-chart --exclude=src,node_modules,.claude,tools,vendor` and do not run the `en_US` copy step.
 | `i18n-json` / `i18n-mo` / `i18n` | WP-CLI make-json (`--no-purge`) / make-mo | |
 | `plugin-zip` | `wp-scripts plugin-zip` | |
 | `bundle` | lint → build → i18n → plugin-zip | release pipeline |
@@ -71,3 +73,14 @@ Changes in bpl-tools affect every bPlugins plugin that uses it.
 - Running `npm i` blocks the core-js postinstall scripts (npm allowScripts warning). This is harmless.
 - `npm audit` reports about 113 vulnerabilities, all in dev-only `@wordpress/scripts` v27 dependencies.
 - Prettier: printWidth 200, 2 spaces, single quotes. Most source files actually use tabs (wp-scripts style), so the formatting is mixed.
+
+## Build-time adjustments in `tools/` (2026-12-08)
+
+| File | What it does | Why |
+|---|---|---|
+| `tools/add-text-domain-loader.js` | `enforce: 'pre'` loader on `../bpl-tools/**/*.js`: adds `'b-chart'` to every `__()` / `_x()` / `_n()` / `_nx()` call without a domain (parses arguments, skips calls that have one) | WP.org STD-4: 0 gettext calls without a domain in `build/` (was 124 in `index.js`, 184 in the dashboard). English text unchanged |
+| `tools/static-product-data-loader.js` | `enforce: 'pre'` loader on bpl-tools `Admin/Pricing` and `Admin/FeatureCompare`: swaps the `api.bplugins.com` fetch for `src/admin/utils/product-28502.json` | WP.org PRV-1 (closure cause): no request to bPlugins servers |
+
+- `//!` comments in `src/utils/validation/validateCSVFile.js` and `ScatterCharts.js` are plain `//` now, so the build no longer emits `build/index.js.LICENSE.txt`.
+- **Rebuild check (2026-12-08):** a scratch build of the committed source reproduces `build/` except webpack module ids (`338` ↔ `777`, from the folder path). Every file in `build/` is now built with bpl-tools **v2.0.0** (`d50071e`).
+- **Watch out:** a running `npm start` watcher rebuilds `build/` in development mode (with `.map` files) whenever `src/` changes, and keeps the webpack config it started with. Stop it before a release build, run `npm run build`, and check that `build/` has no `.map` files.

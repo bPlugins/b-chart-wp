@@ -16,10 +16,10 @@ Create and display a Data Chart on your site within a few clicks. Easily visuali
 
 Create and display a Data Chart on your site within a few clicks. Easily visualize your data! bChart is a powerful and flexible chart plugin for WordPress that transforms your data into beautiful, interactive visualizations.
 
-**[bChart Block](https://bplugins.com/products/b-chart/) | [Live Demo](https://bblockswp.com/demo/bar-chat-all-demo/) | [Support](https://bplugins.com/support/)**
+**[Live Demo](https://bblockswp.com/demo/bar-chat-all-demo/) | [Support](https://bplugins.com/support/)**
 
-== Key Features – Free Version  ==
-* **9+ Premium Chart Types:** Access advanced visualizations including **Bar, Pie, Line, Scatter, Rader, Gauge, Heatmap, Candlestick, Funnel, Stacked,** and **Grouped Bar** charts.
+= Key Features – Free Version =
+* **9+ Chart Types:** Create **Bar, Pie, Line, Scatter, Radar, Gauge, Heatmap, Candlestick, Funnel, Stacked,** and **Grouped Bar** charts.
 * **Custom Dimensions:** Easily set the chart width and height for perfect layout integration.
 
 * **Visual Customization:**
@@ -30,10 +30,8 @@ Create and display a Data Chart on your site within a few clicks. Easily visuali
 * **Advanced Data Management:**
     - **CSV & JSON Import:** Effortlessly import large datasets directly from CSV or JSON files.
     - **Export Capability:** Export your charts as high-resolution **PNG images** or download data in **CSV/JSON** formats.
-   - **Manual data:**Manual data entry and editing directly from the Gutenberg editor.
-    - **Advanced Typography:** Full control over Google Fonts, font weights, and responsive font sizes for titles, labels, and legends.
-    - **Custom Currency Support:** Add any currency symbol ($, €, £, etc.) and format data for global financial reporting.
-    - **Specialized Scales:** Custom color scales and diverging palettes for Heatmaps and multi-series charts.
+    - **Manual Data:** Enter and edit data directly in the block editor.
+    - **Typography:** Fonts, font weights and responsive font sizes for titles, labels and legends.
 
 * **Live Data Hub (New in 2.0.0):**
     - **Google Sheets:** Feed charts from a public sheet link or a private sheet (service account) — each chart reads the tab named after its chart type.
@@ -42,34 +40,33 @@ Create and display a Data Chart on your site within a few clicks. Easily visuali
     - **Resources Page:** Connect and test a data source from the dashboard, with a step-by-step guide and a demo sheet.
     - **Safe by Design:** Off by default. A chart keeps its own data, and gets it back the moment the hub is turned off.
 
-* **Legend Options:** Control legend position (Top, Left, Bottom, Right) and customize label colors.
+* **Legend Styling:** Customize legend text colors and typography.
 * **Shortcode Support:** Use charts anywhere in your site using the easy-to-use shortcode generator.
 * **Responsive Design:** All charts are fully responsive and work perfectly on all devices.
-* **Priority Support:** Get direct access to our technical support team for fast troubleshooting and feature requests.
 
-== Pro Version – Unlock Premium  ==
+= Pro Version =
 * **Advanced Controls:**  Segments Separate, Donut & Semi-circle mode.
 * **Professional Styling:** Toggle Legend, Grid & Axis for all charts.
 * **Enhanced Visuals:** Customize Point Styles, Fill Area, and Curve Types.
 * **Download Button:** Toggle show/hide for charts in the frontend UI.
 * **Animation Controls:** Full control over chart animations and speed.
-* **Advanced Typography:** Custom Google Fonts and multi-device sizing.
-* **Customization:** Currency Symbols and Advanced Data Editor.
+* **Customization:** Currency Symbols, color scales for Heatmaps and an Advanced Data Editor.
+* **Priority Support:** Direct access to our technical support team.
 
 
 = How To Use? =
 
-* Install and activate the **bChart Block** plugin.
+* Install and activate the **bChart** plugin.
 * Open a post or page in the Gutenberg editor.
 * Click the **+** icon and search for **bChart**.
 * Add the **bChart Block** and configure your chart settings directly inside the editor.
 
 OR
 
-* Go to -> bChart from Dashboard menu -> Add New Chart.
-* Configure the Chart according to your preference
-* Copy the Generated shortcode from the chart edit screen and paste in shortcode block in the edit screen of a post or page.
-*  Enjoy creating beautiful interactive charts!!!!
+* Go to **Chart > Add New** in the WordPress admin menu.
+* Configure the chart according to your preference.
+* Copy the generated shortcode from the chart edit screen and paste it into a Shortcode block in a post or page.
+* Enjoy creating beautiful interactive charts!
 
 
 = ⭐ Checkout our other WordPress Plugins =
@@ -82,7 +79,7 @@ OR
 
 🔥 **[StreamCast](https://wordpress.org/plugins/streamcast)** – A fully-featured Radio Player Plugin for WordPress.
 
-🔥 **[3D Viewer](https://3d-viewer.bplugins.com/)** – Display interactive 3D models on the webs.
+🔥 **[3D Viewer](https://3d-viewer.bplugins.com/)** – Display interactive 3D models on the web.
 
 
 == External services ==
@@ -129,14 +126,6 @@ The default chart font (Manrope) and the admin dashboard fonts (Lato and Roboto)
 * Google Fonts Terms: [https://developers.google.com/fonts/terms](https://developers.google.com/fonts/terms)
 * Google Privacy Policy: [https://policies.google.com/privacy](https://policies.google.com/privacy)
 
-= bPlugins API =
-
-* **Service URL:** [https://api.bplugins.com](https://api.bplugins.com)
-* **Purpose:** The Pricing and Feature Comparison pages of the plugin's admin dashboard fetch product comparison data and pricing information to display upgrade options and feature details.
-* **Data Sent:** Only the product ID (28502) is sent, in the request URL; no personal or site data is collected.
-* **Terms of Service:** [https://bplugins.com/terms-of-service/](https://bplugins.com/terms-of-service/)
-* **Privacy Policy:** [https://bplugins.com/privacy-policy/](https://bplugins.com/privacy-policy/)
-
 = bPlugins demo site (bblockswp.com) =
 * **Service URL:** [https://bblockswp.com](https://bblockswp.com)
 * **Purpose:** On Chart > Help And Demo > Demos, each demo card is a link that opens the live demo page on `https://bblockswp.com/demo/...` in a new browser tab. The dashboard itself never loads the demo site (no frame), so nothing is loaded unless you click a demo card. The dashboard is visible to administrators only.
@@ -162,33 +151,34 @@ The default chart font (Manrope) and the admin dashboard fonts (Lato and Roboto)
 * **Service URL:** [https://api.wordpress.org/plugins/info/1.2/](https://api.wordpress.org/plugins/info/1.2/)
 * **Purpose:** The admin dashboard queries the official WordPress.org Plugins API to retrieve and display a curated list of other plugins by the same author ("Our Plugins" section).
 * **Data Sent:** Plugin slugs and author name; no personal or site data is collected.
-* **Terms of Service:** [https://wordpress.com/tos/](https://wordpress.com/tos/)
 * **Privacy Policy:** [https://wordpress.org/about/privacy/](https://wordpress.org/about/privacy/)
-
-= Third-Party Libraries / bpl tools =
-
-* **Source / GitHub:** https://github.com/bPlugins/bpl-tools
-* **License:** GPL-2.0-or-later – https://www.gnu.org/licenses/gpl-2.0.html
-* **Purpose:** Shared utility library providing admin dashboard components and common Gutenberg editor controls.
-* **External Services:** The library may connect to bPlugins, WordPress.org, and Freemius services for product data and checkout functionality. See full details: https://github.com/bPlugins/bpl-tools#external-requests--why-they-are-made
 
 == Source Code ==
 
 The JavaScript and CSS in the `build/` folder are compiled. Their complete, human-readable source code is public:
 
 * **bChart source:** [https://github.com/bPlugins/b-chart-wp](https://github.com/bPlugins/b-chart-wp) (clone with `git clone https://github.com/bPlugins/b-chart-wp.git`). The `src/` folder holds the block (`src/index.js`, `src/view.js` for the front end, and `src/Components/`), the admin dashboard (`src/admin/dashboard.js`) and the shortcode copy script (`src/admin/shortcode/post.js`, built to `build/admin-post.js`).
-* **Shared bPlugins library:** [https://github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools). The block and dashboard import it from a `bpl-tools` folder placed next to the plugin folder. The admin dashboard (`build/admin/dashboard.*`) is built with bpl-tools 2.0.0 ([https://github.com/bPlugins/bpl-tools/tree/v2.0.0](https://github.com/bPlugins/bpl-tools/tree/v2.0.0)); the block files (`build/index.*`, `build/view.*`) are built with bpl-tools commit 4f63ee3.
+* **Shared bPlugins library:** [https://github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools). The block and dashboard import it from a `bpl-tools` folder placed next to the plugin folder. Every file in `build/` is built with bpl-tools 2.0.1 ([https://github.com/bPlugins/bpl-tools/tree/v2.0.1](https://github.com/bPlugins/bpl-tools/tree/v2.0.1)).
 
 To build it yourself:
 
 1. Clone `b-chart-wp`, and clone `bpl-tools` into the same parent folder (so the two folders sit side by side).
 2. In the `b-chart-wp` folder, run `npm install`.
-3. Run `npm run build` (or `npm run start` while developing). The output is written to `build/`. `webpack.config.js` and the small helpers in `tools/` leave out two parts of `bpl-tools` that bChart does not use (its Google Fonts import and its code editor component).
+3. Run `npm run build` (or `npm run start` while developing). The output is written to `build/`. `webpack.config.js` and the small helpers in `tools/` adjust `bpl-tools` for bChart: they leave out its Google Fonts import and its code editor component, remove its rule that hides admin notices, add the `b-chart` text domain to its strings, and give the Pricing and Feature Comparison pages the bundled product data instead of a request to bPlugins servers.
+
+= Shared library: bpl-tools =
+
+* **Source / GitHub:** https://github.com/bPlugins/bpl-tools
+* **License:** GPL-2.0-or-later – https://www.gnu.org/licenses/gpl-2.0.html
+* **Purpose:** Shared utility library providing admin dashboard components and common Gutenberg editor controls.
+* **External Services:** In bChart the library contacts only the services listed under External services (WordPress.org and the Freemius hosted checkout links). The Pricing and Feature Comparison pages use plan and price data bundled with the plugin (`src/admin/utils/product-28502.json`), so they make no request to bPlugins servers. Library details: https://github.com/bPlugins/bpl-tools#external-requests--why-they-are-made
 
 = Bundled third-party libraries =
 
 * **Chart.js 4.6.2** (MIT): `b-chart/public/assets/js/chart.min.js`, used by legacy charts made with the `[bchart]` shortcode. Source: [https://github.com/chartjs/Chart.js](https://github.com/chartjs/Chart.js)
 * **Manrope** (SIL OFL 1.1): `src/fonts/manrope/`, built to `build/fonts/`, the default chart font. Source: [https://github.com/googlefonts/manrope](https://github.com/googlefonts/manrope)
+* **React Router 7.10.1** (MIT): bundled in `build/admin/dashboard.js` for the dashboard pages. Source: [https://github.com/remix-run/react-router](https://github.com/remix-run/react-router)
+* **Immer 10.1.1 and 11.2.14** (MIT): bundled in `build/index.js` and `build/view.js` (10.1.1 from bChart, 11.2.14 from bpl-tools). Source: [https://github.com/immerjs/immer](https://github.com/immerjs/immer)
 * **Lato** and **Roboto** (SIL OFL 1.1): `src/admin/fonts/`, built to `build/fonts/`, the admin dashboard fonts. Sources: [https://github.com/latofonts/lato-source](https://github.com/latofonts/lato-source), [https://github.com/googlefonts/roboto-classic](https://github.com/googlefonts/roboto-classic)
 
 = Codestar Framework 2.3.1 =
@@ -203,14 +193,10 @@ To build it yourself:
 
 == Installation ==
 
-This section describes how to install the plugin and get it working.
-
-e.g.
-
-1. Upload `plugin-directory` to the `/wp-content/plugins/` directory
-2. Activate the plugin through the 'Plugins' menu in WordPress
-3. Use shortcode in page, post or in widgets.
-4. If you want player in your theme php, Place `<?php echo do_shortcode('YOUR_SHORTCODE'); ?>` in your templates
+1. In WordPress, go to Plugins > Add New, search for "bChart", then install and activate it. Or upload the `b-chart` folder to `/wp-content/plugins/` and activate it on the Plugins screen.
+2. In the block editor, add the **bChart** block to any post or page, pick a chart type and enter your data.
+3. To reuse a chart, create it under **Chart > Add New** and paste its shortcode, for example `[bpbcb_chart id="123"]`, into any post, page or widget.
+4. In a theme template, use `<?php echo do_shortcode( '[bpbcb_chart id="123"]' ); ?>`.
 
 
 == Frequently Asked Questions ==
@@ -237,7 +223,7 @@ You can simply search for the "bChart" block in the Gutenberg editor or use the 
 6. Pie Chart Preview
 7. Pie Chart Settings One
 8. Pie Chart Settings Two
-9. Line Chart Types: MultLine/Single
+9. Line Chart Types: Multi Line/Single
 10. Line Chart Settings One
 11. Line Chart Settings Two
 12. Line Chart Settings Three
@@ -250,7 +236,7 @@ You can simply search for the "bChart" block in the Gutenberg editor or use the 
 19. Gauge Chart Types
 20. Gauge Chart Settings One
 21. Gauge Chart Settings Two
-22. Funnel Chart Types: Horizantal/ Vertical
+22. Funnel Chart Types: Horizontal/Vertical
 23. Funnel Chart Settings One
 24. Funnel Chart Settings Two
 25. Heatmap Chart Preview
@@ -258,7 +244,7 @@ You can simply search for the "bChart" block in the Gutenberg editor or use the 
 27. Heatmap Chart Settings Two
 28. Candlestick Chart Types: Candlestick/Hollow
 29. Candlestick Chart Types: HLC/OHLC
-30. Candlestick Chart Types: Heikin-Aswhi/Line
+30. Candlestick Chart Types: Heikin-Ashi/Line
 31. Candlestick Chart Types: Area
 32. Candlestick Chart Settings One
 33. Candlestick Chart Settings Two
@@ -272,6 +258,10 @@ You can simply search for the "bChart" block in the Gutenberg editor or use the 
 * Improved: Buy buttons open the Freemius hosted checkout in a new tab (no checkout script is bundled anymore).
 * Improved: WordPress.org guideline fixes.
 * Improved: The settings box of legacy charts uses an updated, trimmed Codestar Framework 2.3.1 (in `vendor/codestar-framework/`). Saved chart settings are unchanged.
+* Improved: The Pricing and Feature Comparison pages use plan data bundled with the plugin and no longer contact bPlugins servers.
+* Improved: Fewer upgrade notices in the block settings sidebar.
+* Improved: Service account credentials for private Google Sheets are sanitized before they are saved.
+* Improved: All plugin strings use the b-chart text domain, and admin styles and scripts are enqueued instead of printed inline.
 
 = 2.0.1 = December 02 2026
 * New: Added a Black Friday deal page with live sale prices.
@@ -281,7 +271,7 @@ You can simply search for the "bChart" block in the Gutenberg editor or use the 
 * New: Resources page in the dashboard to connect and test a data source, with a setup guide and a demo sheet.
 * New: Live Data Hub panel in the block sidebar — on/off switch, sync interval, Refresh now and a link to the setup page.
 * New: WooCommerce reports for every chart type — top products, sales by category, revenue over time, order funnel, revenue vs target and more.
-* Improved: A chart showing live data locks its data panel with a notice; its own data is kept and comes back when the hub is off.
+* Improved: A chart showing live data greys out its data fields with a notice; its own data is kept and comes back when the hub is off.
 * Improved: Live values are cached and refreshed on the interval you choose, so pages stay fast.
 
 = 1.0.4 = August 9 2026
@@ -294,7 +284,7 @@ You can simply search for the "bChart" block in the Gutenberg editor or use the 
 * Improved the admin dashboard experience and performance.
 
 = 1.0.2 = May 11 2026
-* Added New 9 Premium bChart Styles
+* Added 9 new bChart chart styles
 * Added ShortCode
 * Added Admin Dashboard
 
@@ -321,4 +311,4 @@ Adds the Live Data Hub: feed charts from Google Sheets or WooCommerce. It is off
 * Improved the admin dashboard experience and performance.
 
 = 1.0.2 = May 11 2026
-This version includes new premium styles, admin dashboard improvements, and shortcode support. Please update for the best experience.
+This version adds 9 new chart styles, an admin dashboard and shortcode support. Please update for the best experience.

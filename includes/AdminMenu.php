@@ -9,8 +9,8 @@ if (!class_exists('BPBCB_Admin_Menu')) {
     public function bpbcb_adminMenu() {
           add_submenu_page(
             'edit.php?post_type=bpbcb_chart',
-            'Help And Demo',
-            'Help And Demo',
+            __('Help And Demo', 'b-chart'),
+            __('Help And Demo', 'b-chart'),
             'manage_options',
             'block-dashboard',
             [$this, 'renderDashboardPage'],
@@ -38,7 +38,15 @@ if (!class_exists('BPBCB_Admin_Menu')) {
     public function bpbcb_admin_EnqueueScripts( $screen ){
       if (0 === strpos($screen, 'bpbcb_chart_page_block-dashboard')) {
         wp_enqueue_style('bpbcb-admin-dashboard-style', BPBCB_DIR_URL . 'build/admin/dashboard.css', [], BPBCB_VERSION);
-        wp_enqueue_script('bpbcb-admin-dashboard-script', BPBCB_DIR_URL . 'build/admin/dashboard.js', ['react', 'react-dom', "wp-components", "wp-util", "wp-i18n"], BPBCB_VERSION, true);
+        // Dependencies come from the build's asset file (wp-api-fetch, wp-data, …), plus the
+        // two the dashboard always had.
+        $asset = include BPBCB_DIR_PATH . 'build/admin/dashboard.asset.php';
+        $deps  = array_values(array_unique(array_merge(
+          is_array($asset) && isset($asset['dependencies']) ? $asset['dependencies'] : [],
+          ['react', 'react-dom', 'wp-components', 'wp-util', 'wp-i18n']
+        )));
+        wp_enqueue_script('bpbcb-admin-dashboard-script', BPBCB_DIR_URL . 'build/admin/dashboard.js', $deps, BPBCB_VERSION, true);
+        wp_set_script_translations('bpbcb-admin-dashboard-script', 'b-chart', BPBCB_DIR_PATH . 'languages');
       }
 
 	  }

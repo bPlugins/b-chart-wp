@@ -25,7 +25,7 @@ b-chart-free/
 │  ├─ utils/                   options, style (allStyles presets), functions (updateStyle), validation/*, download/*, device helpers
 │  └─ admin/                   dashboard app (App, Layout, Resources), utils/data.js, shortcode/post.js, ClipBoard/
 ├─ build/                      COMMITTED compiled output, which WordPress loads
-├─ languages/                  b-chart.pot, en_US po/mo/json
+├─ languages/                  b-chart.pot only (en_US po/mo/json removed 2026-12-08; regenerate the .pot with wp i18n make-pot)
 └─ .claude/                    this knowledge base
 ```
 External: **`../bpl-tools/`** (sibling plugin folder) is imported by relative path for editor controls and the admin pages.
@@ -34,7 +34,7 @@ External: **`../bpl-tools/`** (sibling plugin folder) is imported by relative pa
 
 ### Editor
 1. `init` registers the block from `build/block.json` (editorScript `index.js` + `wp-util`).
-2. `enqueue_block_editor_assets` adds `bpcbpricingurl` and `window.bpbcbLiveData`.
+2. `enqueue_block_editor_assets` adds `bpbcbPricingUrl` (renamed from `bpcbpricingurl` 2026-12-08) and `window.bpbcbLiveData`.
 3. `src/index.js` → `registerBlockType` with `edit: Edit`, `save: () => null` (dynamic block).
 4. `Edit.js`: `<Settings>` (InspectorControls + toolbar switcher) + `<Style attributes id="block-{clientId}">` + `<Theme attributes={viewAttributes}>`. `viewAttributes` = attributes + live values fetched with AJAX `bpbcb_get_live_theme_data` (display only, never saved). In a `bpbcb_chart` post it also shows the `ClipBoard` shortcode copy.
 5. Changing the chart type calls `updateStyle()`, which **resets** `options`, `styles` and that type's data to presets from `utils/style.js`.

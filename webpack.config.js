@@ -43,6 +43,24 @@ module.exports = {
 				use.splice( use.length - 1, 0, path.resolve( __dirname, 'tools/strip-google-fonts-loader.js' ) );
 				return { ...rule, use };
 			} ),
+			// bpl-tools strings have no text domain: add 'b-chart' to every __() / _x() / _n() / _nx()
+			// call that lacks one (English text unchanged). See tools/add-text-domain-loader.js.
+			{
+				test: /\.js$/,
+				include: path.resolve( __dirname, '../bpl-tools' ),
+				exclude: /node_modules/,
+				enforce: 'pre',
+				use: [ path.resolve( __dirname, 'tools/add-text-domain-loader.js' ) ],
+			},
+			// The Pricing and Feature Comparison pages use the product data bundled in
+			// src/admin/utils/product-28502.json instead of fetching it from api.bplugins.com.
+			// See tools/static-product-data-loader.js.
+			{
+				test: /bpl-tools[\\/]Admin[\\/](Pricing|FeatureCompare)[\\/]index\.js$/,
+				exclude: /node_modules/,
+				enforce: 'pre',
+				use: [ path.resolve( __dirname, 'tools/static-product-data-loader.js' ) ],
+			},
 			// The bundled Manrope files are imported by src/utils/localFonts.js, which builds their
 			// URLs from the build folder URL printed by PHP. An empty publicPath makes each import
 			// the plain "fonts/<file>" path, so view.js needs no webpack publicPath runtime.

@@ -28,7 +28,7 @@ Mounted on `DOMContentLoaded`.
 
 | Key | Source | Used by |
 |---|---|---|
-| `version` | `BPBCB_VERSION` (= `time()` on localhost) | Header, Settings status strip |
+| `version` | `BPBCB_VERSION` (`'2.1.0'`) | Header, Settings status strip |
 | `adminUrl` | `admin_url()` | `welcomeInfo()` links |
 | `deleteDataOnUninstall` | `BPBCB_Options::getOptions()['delete_data_on_uninstall']` | Settings |
 | `uninstallNonce` | `wp_create_nonce('bpbcb_uninstall_nonce')` | Settings AJAX |
@@ -70,7 +70,7 @@ All routes receive the full `dashboardInfo` props spread.
 | Export | Content |
 |---|---|
 | `dashboardInfo(info)` | slug `b-chart`, name/displayName/description, `media` (since 2026-12-06 bundled: `logo` = `${pluginUrl}assets/images/logo.png`, `thumbnail` = `…/b-chart.png`, `proThumbnail` = `…/b-chart-pro.png` (used by bpl-tools Welcome › ProAds), the same bytes browsers got from ps.w.org / bplugins.com; remote `banner` dropped), `pages.org`, `pages.pricing`, `freemius` {product_id `28502`, plan_id `46960`, public_key}, `changelogs` (2.0.1 → 1.0.0), `proFeatures` (7 bullets), `startButton` → `wp-admin/post-new.php?post_type=bpbcb_chart`, `displayOurPlugins: true`, plus the passed PHP keys |
-| `uninstallCleanupItems` | 3 strings shown on Settings: charts (`bpbcb_chart` posts), `bpbcb_chart_views_count` meta, `bpbcb_settings` option. Comment: keep in sync with `uninstall.php` |
+| `uninstallCleanupItems` | 3 strings shown on Settings (since 2026-12-08 they match `uninstall.php`): charts (`bpbcb_chart` and legacy `bchart` posts), the `bpbcb_settings` option, the Live Data Hub transients |
 | `welcomeInfo(adminUrl)` | keyword chips (8 chart types) + Getting Started tabs: Gutenberg, Shortcode, Elementor, PHP (4 steps each, HTML in `body`) |
 | `demoInfo` | "See All Demos" link + demo tree (since 2026-12-07 new-tab links to `bblockswp.com/demo/...`, no iframe; built with bpl-tools v2.0.0): Bar (4), Pie, Line (2), Scatter, Radar, Gauge (4), Funnel (2), Heatmap, Candlestick (7) |
 | `pricingInfo(pluginUrl)` | (a function since 2026-12-06; `logo` is the bundled `assets/images/logo.png`) Freemius plugin/plan IDs, licenses `[1, 3, null]` (null = unlimited), featured `3` |
@@ -97,7 +97,7 @@ Removed on 2026-12-06 (PHP class, submenu, mount, `dealPageInfo`, bpl-tools Deal
 
 ### CPT list table (`edit.php?post_type=bpbcb_chart`)
 - Column added by `BPBCB_CPT::bpbcb_b_chartBlockManageColumns()` (`manage_bpbcb_chart_posts_columns`, inserts `shortcode` before `date`).
-- Cell by `bpbcb_b_chartBlockManageCustomColumns()`: `<div class="bPbcAdminShortcode[ bPbcAdminShortcode--unpublished]" id="bPbcAdminShortcode-{ID}"><input readonly value="[bpbcb_chart id={ID}]" onclick="copyBPbcAdminShortcode('{ID}')"><span class="tooltip">Copy To Clipboard</span></div>`; non-published posts also get `<span class="bPbcAdminShortcodeHint">Publish to make this shortcode work.</span>`.
+- Cell by `bpbcb_b_chartBlockManageCustomColumns()`: `<div class="bPbcAdminShortcode[ bPbcAdminShortcode--unpublished]" id="bPbcAdminShortcode-{ID}"><input readonly value="[bpbcb_chart id={ID}]" (was) onclick="copyBPbcAdminShortcode('{ID}')"><span class="tooltip">Copy To Clipboard</span></div>`; non-published posts also get `<span class="bPbcAdminShortcodeHint">Publish to make this shortcode work.</span>`. Since 2026-12-08 the input has `data-bpbcb-copy="{ID}"` instead of an inline onclick.
 - `src/admin/shortcode/post.js` defines global `window.copyBPbcAdminShortcode(id)`: selects the input (`setSelectionRange(0, 30)`), `document.execCommand('copy')`, sets tooltip to `wp.i18n.__('Copied Successfully!')`, restores after 1.5 s.
 - `post.scss`: blue pill (`#146ef5`), hover tooltip above; `--unpublished` greys the pill (`#8c8f94`).
 
@@ -117,10 +117,16 @@ Removed on 2026-12-06 (PHP class, submenu, mount, `dealPageInfo`, bpl-tools Deal
 - *(Fixed 2026-12-06, WP.org review #35.)* `admin-post` bundle loaded on every post type's `edit.php`/`post.php`; now only on `bpbcb_chart` screens.
 - `setSelectionRange(0, 30)` (`post.js:7`) silently truncates if the shortcode ever exceeds 30 chars; `document.execCommand('copy')` is deprecated (both copy UIs).
 - Enqueue relies on a **prefix match** of the hook suffix (`AdminMenu.php:38`); a new submenu that needs the bundle must start with `block-dashboard`.
-- `uninstallCleanupItems` (`src/admin/utils/data.js:105`) is out of sync with `uninstall.php`: uninstall also deletes legacy `bchart` posts (`uninstall.php:26`) but does **not** delete Live Data Hub transients (`class-bpbcb-live-data.php` `set_transient`), so users are told less/more than happens. `bpbcb_chart_views_count` meta is not written anywhere in the current code.
+- *(FIXED 2026-12-08)* `uninstallCleanupItems` now lists exactly what `uninstall.php` deletes.
 - Live Data Hub credentials (service-account JSON) are stored in `bpbcb_settings` and removed only via `delete_option` on opt-in uninstall.
 - Most dashboard copy (`dashboardInfo`, `welcomeInfo`, `demoInfo`, ClipBoard tooltip strings) is not translatable.
 - `/our-plugins` route has no nav entry; index route `/` shows Welcome but no nav item gets the `active` class (`Layout.js:24` compares exact pathname).
 - `useWPAjax` returns `undefined` when `wp.ajax` is missing; Resources/Settings destructure it → hard crash if `wp-util` is ever dropped from the enqueue deps.
-- `BPBCB_VERSION` is `time()` on localhost, so the dashboard shows a timestamp as "version" in local dev.
+- *(FIXED 2026-12-08)* `BPBCB_VERSION` is the fixed `'2.1.0'` everywhere.
 - Changelog lives in two places (`utils/data.js` `changelogs` and `readme.txt`) — update both.
+
+## Pricing and Feature Comparison data (since 2026-12-08, WP.org review PRV-1)
+
+- bpl-tools `Admin/Pricing` and `Admin/FeatureCompare` fetch `https://api.bplugins.com/wp-json/bpl/v1/products/<id>` in the browser. bChart's build replaces that fetch with the bundled `src/admin/utils/product-28502.json` (id, slug, title, plans: the only fields the components read), through `tools/static-product-data-loader.js` (webpack `enforce: 'pre'` rule). No request leaves the dashboard; the pages render the same text and prices.
+- **When prices or plans change**, update `product-28502.json` (copy `id`, `slug`, `title`, `plans` from the API response) and rebuild. The build warns if bpl-tools changes and the fetch is no longer found.
+- The dashboard script is enqueued with the dependencies from `build/admin/dashboard.asset.php` plus `wp-components`, `wp-util`, and gets `wp_set_script_translations()`.

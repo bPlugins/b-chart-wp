@@ -1,6 +1,6 @@
 import { PanelBody, PanelRow, RangeControl, SelectControl, __experimentalSpacer as Spacer } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
-import { Device, ItemsPanel, Label, Notice } from '../../../../../../../bpl-tools/Components';
+import { Device, ItemsPanel, Label } from '../../../../../../../bpl-tools/Components';
 import Panelitems from '../../../../Panelitems/Panelitems';
 import { updateData } from '../../../../../utils/functions';
 import { lineChartStyle } from '../../../../../utils/options';
@@ -77,10 +77,6 @@ const SimpleGeneral = ({ attributes, setAttributes, activeIndex, device, isLiveD
           }
           __next40pxDefaultSize
         />
-        <Spacer marginTop={4} marginBottom={4} />
-        <Notice status="premium" isIcon={true}>
-          {__('Line Color, Curve Type, Point Style, Point Size, Fill Area are available in Premium Version.', 'b-chart')}
-        </Notice>
       </PanelBody>
 
       <LiveDataLock isLiveData={isLiveData}>

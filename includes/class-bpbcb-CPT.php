@@ -8,7 +8,7 @@ if (! class_exists('BPBCB_CPT')) {
             add_action('init', [$this, 'bpbcb_register_CPT']);
             add_filter('manage_bpbcb_chart_posts_columns', [$this, 'bpbcb_b_chartBlockManageColumns'], 10);
             add_action('manage_bpbcb_chart_posts_custom_column', [$this, 'bpbcb_b_chartBlockManageCustomColumns'], 10, 2);
-            add_action('admin_head', [$this, 'bpbcb_hide_view_links']);
+            add_action('admin_enqueue_scripts', [$this, 'bpbcb_hide_view_links']);
         }
         public function bpbcb_register_CPT()
         {
@@ -54,8 +54,7 @@ if (! class_exists('BPBCB_CPT')) {
               $is_published = 'publish' === get_post_status($post_ID);
 
               echo '<div class="bPbcAdminShortcode' . ($is_published ? '' : ' bPbcAdminShortcode--unpublished') . '" id="bPbcAdminShortcode-' . esc_attr($post_ID) . '">
-                      <input readonly value="[bpbcb_chart id=' . esc_attr($post_ID) . ']"
-                      onclick="copyBPbcAdminShortcode(\'' . esc_attr($post_ID) . '\')">
+                      <input readonly value="[bpbcb_chart id=' . esc_attr($post_ID) . ']" data-bpbcb-copy="' . esc_attr($post_ID) . '">
                       <span class="tooltip">' . esc_html__('Copy To Clipboard', 'b-chart') . '</span>
 				         </div>';
 
@@ -76,24 +75,24 @@ if (! class_exists('BPBCB_CPT')) {
 
             $screen = get_current_screen();
             
-            // Only apply on the bpbcb_chart post type screen to prevent CSS leakage
+            // Only apply on the bpbcb_chart post type screens to prevent CSS leakage. The rules are
+            // printed in the admin <head> through a style handle (no <style> tag echoed by the plugin).
             if ($screen && 'bpbcb_chart' === $screen->post_type) {
-                ?>
-                <style id="bpbcb-hide-view-links-css">
-                    /* Hide "View" link in List Table */
-                    .post-type-bpbcb_chart .row-actions .view,
-                    /* Hide Preview/View in Gutenberg Header */
-                    .post-type-bpbcb_chart .editor-post-preview,
-                    .post-type-bpbcb_chart .editor-post-view,
-                    .post-type-bpbcb_chart .edit-post-header__settings a[href*="post="],
-                    /* Hide View link in snackbar notices */
-                    .post-type-bpbcb_chart .components-snackbar__content a,
-                    /* Hide View submenu item */
-                    #adminmenu .wp-submenu li a[href*="post_type=bpbcb_chart"] + li {
-                        display: none !important;
-                    }
-                </style>
-                <?php
+                $css = '/* Hide "View" link in List Table */
+.post-type-bpbcb_chart .row-actions .view,
+/* Hide Preview/View in Gutenberg Header */
+.post-type-bpbcb_chart .editor-post-preview,
+.post-type-bpbcb_chart .editor-post-view,
+.post-type-bpbcb_chart .edit-post-header__settings a[href*="post="],
+/* Hide View link in snackbar notices */
+.post-type-bpbcb_chart .components-snackbar__content a,
+/* Hide View submenu item */
+#adminmenu .wp-submenu li a[href*="post_type=bpbcb_chart"] + li {
+    display: none !important;
+}';
+                wp_register_style('bpbcb-hide-view-links', false, [], BPBCB_VERSION);
+                wp_enqueue_style('bpbcb-hide-view-links');
+                wp_add_inline_style('bpbcb-hide-view-links', $css);
             }
         }
     }

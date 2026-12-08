@@ -169,10 +169,6 @@ const BarChartGeneral = ({ attributes, setAttributes, activeIndex, device, isLiv
               __next40pxDefaultSize
               __nextHasNoMarginBottom
             />
-            <Spacer marginTop={4} marginBottom={4} />
-            <Notice status="premium" isIcon={true}>
-              {__('Value Show/Hide, Value Format, Grid Show/Hide, Legend Show/Hide, Show Download Button are available in Premium Version.', 'b-chart')}
-            </Notice>
           </PanelBody>
 
           <LiveDataLock isLiveData={isLiveData}>

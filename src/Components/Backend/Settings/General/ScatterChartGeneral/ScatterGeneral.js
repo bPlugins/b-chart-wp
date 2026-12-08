@@ -204,10 +204,6 @@ const ScatterGeneral = ({ attributes, setAttributes, activeIndex, device, isLive
           }
           __nextHasNoMarginBottom
         />
-        <Spacer marginTop={4} marginBottom={4} />
-        <Notice status="premium" isIcon={true}>
-          {__('Y Axis Label, X Axis Label, Legend Show/Hide, Show Download Button are available in Premium Version.', 'b-chart')}
-        </Notice>
       </PanelBody>
 
       <PanelBody className="bPlPanelBody" title={__('Scatter Chart Settings', 'b-chart')} initialOpen={false}>
@@ -350,10 +346,6 @@ const ScatterGeneral = ({ attributes, setAttributes, activeIndex, device, isLive
           __nextHasNoMarginBottom
         />
       <Spacer marginTop={4} marginBottom={4} /> */}
-      <Spacer marginTop={4} marginBottom={4} />
-      <Notice status="premium" isIcon={true}>
-        {__('Show Line, Grid Line (Y), Grid Line(x) are available in Premium Version.', 'b-chart')}
-      </Notice>
       </PanelBody>
 
       <LiveDataLock isLiveData={isLiveData}>

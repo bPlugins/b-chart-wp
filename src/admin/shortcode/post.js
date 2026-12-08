@@ -11,3 +11,11 @@ window.copyBPbcAdminShortcode = (id) => {
     tooltip.innerHTML = wp.i18n.__('Copy To Clipboard', 'b-chart');
   }, 1500);
 };
+
+// The list-table shortcode field carries data-bpbcb-copy="<post id>" instead of an inline onclick.
+document.addEventListener('click', (event) => {
+  const input = event.target.closest && event.target.closest('input[data-bpbcb-copy]');
+  if (input) {
+    window.copyBPbcAdminShortcode(input.getAttribute('data-bpbcb-copy'));
+  }
+});

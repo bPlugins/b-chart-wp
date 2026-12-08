@@ -95,7 +95,7 @@ class BPBCB_Options {
 			wp_send_json_error( __( 'Permission denied.', 'b-chart' ) );
 		}
 
-		$enabled = isset( $_POST['enabled'] ) && 'true' === $_POST['enabled'];
+		$enabled = isset( $_POST['enabled'] ) && 'true' === sanitize_text_field( wp_unslash( $_POST['enabled'] ) );
 
 		self::updateOptions( [ 'delete_data_on_uninstall' => $enabled ] );
 

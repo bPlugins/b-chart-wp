@@ -336,10 +336,6 @@ const GaugeGeneral = ({ attributes, setAttributes, device, activeIndex, isLiveDa
           min={0}
           step={1}
         />
-        <Spacer marginTop={4} marginBottom={4} />
-        <Notice status="premium" isIcon={true}>
-          {__('Animate Needle/Value, Actual Value, Value Format, Show Value, Show Download Button are available in Premium Version.', 'b-chart')}
-        </Notice>
       </PanelBody>
 
       <LiveDataLock isLiveData={isLiveData}>

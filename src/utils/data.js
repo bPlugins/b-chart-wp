@@ -1,2 +1,2 @@
-/* global bpcbpricingurl */
-export const pricingUrl = typeof bpcbpricingurl !== 'undefined' ? bpcbpricingurl : '#';
+/* global bpbcbPricingUrl */
+export const pricingUrl = typeof bpbcbPricingUrl !== 'undefined' ? bpbcbPricingUrl : '#';

@@ -35,9 +35,10 @@ if ( ! empty( $bpbcb_post_ids ) ) {
 	}
 }
 
-// 2. Delete post view tracking meta from all posts.
-// The meta API with $delete_all = true removes the key from every post and clears the meta cache.
-delete_metadata( 'post', 0, 'bpbcb_chart_views_count', '', true );
-
-// 3. Delete plugin options.
+// 2. Delete plugin options.
 delete_option( 'bpbcb_settings' );
+
+// 3. Delete Live Data Hub transients: cached sheet data (bpbcb_live_<hash>) and OAuth access
+// tokens (bpbcb_live_token_<hash>). Their names end in a hash, so they are found by prefix.
+// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- one-time cleanup on uninstall; no API lists transients by prefix.
+$wpdb->query( $wpdb->prepare( "DELETE FROM $wpdb->options WHERE option_name LIKE %s OR option_name LIKE %s", $wpdb->esc_like( '_transient_bpbcb_live_' ) . '%', $wpdb->esc_like( '_transient_timeout_bpbcb_live_' ) . '%' ) );

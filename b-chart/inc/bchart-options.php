@@ -42,9 +42,6 @@ CSF::createSection( $bpbcb_prefix, array(
         'pie' => 'Pie',
         'line' => 'Line',
         'bar' => 'Bar',
-        // 'radar' => 'Radar',
-        // 'doughnut' => 'Doughnut',
-        // 'polarArea' => 'PolarArea'
       ),
       'default'     => 'line',
     ), 
@@ -83,7 +80,6 @@ CSF::createSection( $bpbcb_prefix, array(
             array(
               'id'    => 'data',
               'type'  => 'text',
-              // 'title' => 'Label',
               'default'=> 5,
             ),
           ),
@@ -118,13 +114,6 @@ CSF::createSection( $bpbcb_prefix, array(
       'button_title'=> 'Add New Chart Data',
       'fields'    => array(
 
-        // array(
-        //   'id'    => 'area_switcher',
-        //   'type'  => 'switcher',
-        //   'title' => 'Active Area Option',
-        //   'desc' => 'Enable or Disable Area Chart Style',
-        //   'default'=> false,
-        // ),
         array(
           'id'    => 'chart_label',
           'type'  => 'text',

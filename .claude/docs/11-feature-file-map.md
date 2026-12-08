@@ -28,7 +28,10 @@ Quick lookup. Paths are relative to the plugin root. `bpl-tools/` = the sibling 
 | Gauge / Funnel / Heatmap / Candlestick | `GaugeChartGeneral/GaugeGeneral.js`, `FunnelChartGeneral/`, `HeatmapGeneral/`, `CandlestickChartGeneral/` |
 | Repeater item fields | `src/Components/Panelitems/Panelitems.js`, `CandlestickPanelItems.js` |
 | Style tab | `Settings/Style/Style.js` + `Settings/Style/**/*Style.js` |
-| Pricing URL | `src/utils/data.js` ← `bpcbpricingurl` from `b-chart-block.php` |
+| Pricing URL | `src/utils/data.js` ← `bpbcbPricingUrl` from `b-chart-block.php` |
+| Dashboard pricing / comparison data | `src/admin/utils/product-28502.json` via `tools/static-product-data-loader.js` (no api.bplugins.com request) |
+| bpl-tools text domain | `tools/add-text-domain-loader.js` (adds `'b-chart'` at build time) |
+| Live Data credentials sanitizing | `includes/class-bpbcb-live-data.php` `bpbcb_clean_credentials()` |
 
 ## Renderers (`src/Components/Common/theme/`)
 | Chart | Files |

@@ -1,15 +1,15 @@
 # Copyright (C) 2026 bPlugins
-# This file is distributed under the GPL2.
+# This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: bChart 2.0.1\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/b-chart-block-free\n"
+"Project-Id-Version: bChart 2.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/b-chart\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-02T03:16:48+00:00\n"
+"POT-Creation-Date: 2026-12-08T03:04:55+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: b-chart\n"
@@ -34,90 +34,72 @@ msgstr ""
 msgid "https://bplugins.com"
 msgstr ""
 
-#: b-chart/bchart.php:58
+#: b-chart/bchart.php:84
 msgid "Chart not found or invalid post type."
 msgstr ""
 
-#: b-chart/bchart.php:97
-#: b-chart/bchart.php:98
+#: b-chart/bchart.php:121
+#: b-chart/bchart.php:122
 #: includes/class-bpbcb-CPT.php:17
 #: includes/class-bpbcb-CPT.php:18
 #: includes/class-bpbcb-CPT.php:25
 msgid "Chart"
 msgstr ""
 
-#: b-chart/bchart.php:99
+#: b-chart/bchart.php:123
 msgid "B-Chart"
 msgstr ""
 
-#: b-chart/bchart.php:100
+#: b-chart/bchart.php:124
 msgid "Add New"
 msgstr ""
 
-#: b-chart/bchart.php:101
+#: b-chart/bchart.php:125
 #: includes/class-bpbcb-CPT.php:19
 msgid "Add New "
 msgstr ""
 
-#: b-chart/bchart.php:102
+#: b-chart/bchart.php:126
 msgid "New Chart "
 msgstr ""
 
-#: b-chart/bchart.php:103
+#: b-chart/bchart.php:127
 msgid "Edit Chart "
 msgstr ""
 
-#: b-chart/bchart.php:104
+#: b-chart/bchart.php:128
 msgid "View Chart "
 msgstr ""
 
-#: b-chart/bchart.php:106
+#: b-chart/bchart.php:130
 msgid "Chart - Legacy"
 msgstr ""
 
-#: b-chart/bchart.php:111
+#: b-chart/bchart.php:131
+msgid "Sorry, we couldn't find the Chart you are looking for."
+msgstr ""
+
+#: b-chart/bchart.php:135
 msgid "B-Chart Options."
 msgstr ""
 
-#: b-chart/bchart.php:213
+#: b-chart/bchart.php:192
+msgid "Chart Item updated "
+msgstr ""
+
+#. translators: %s: URL of the plugin's reviews page on WordPress.org.
+#: b-chart/bchart.php:221
 #, php-format
 msgid "If you like <strong> B-Chart </strong> please leave us a <a href=\"%s\" target=\"_blank\">&#9733;&#9733;&#9733;&#9733;&#9733;</a> rating. Your Review is very important to us as it helps us to grow more. "
 msgstr ""
 
-#: b-chart/bchart.php:229
+#: b-chart/bchart.php:239
 msgid "Copy this shortcode and paste it into your post, page, text widget content  or custom-template.php"
 msgstr ""
 
-#. translators: %d: Lifetime discount percentage.
-#: includes/admin/Deal.php:93
-#, php-format
-msgid "up to %d%%"
-msgstr ""
-
-#. translators: %d: Discount percentage.
-#: includes/admin/Deal.php:95
-#, php-format
-msgid "%d%%"
-msgstr ""
-
-#. translators: %d: Lifetime discount percentage.
-#: includes/admin/Deal.php:122
-#, php-format
-msgid "UP TO %d%%"
-msgstr ""
-
-#. translators: %d: Discount percentage.
-#: includes/admin/Deal.php:124
-#, php-format
-msgid "%d%% OFF"
-msgstr ""
-
-#: includes/admin/Deal.php:128
-msgid "Black Friday Deal"
-msgstr ""
-
-#: includes/admin/Deal.php:129
-msgid "Black Friday"
+#: includes/AdminMenu.php:12
+#: includes/AdminMenu.php:13
+msgid "Help And Demo"
 msgstr ""
 
 #: includes/class-bpbcb-CPT.php:20
@@ -152,82 +134,84 @@ msgstr ""
 msgid "Chart updated"
 msgstr ""
 
-#: includes/class-bpbcb-CPT.php:60
+#: includes/class-bpbcb-CPT.php:58
 #: build/admin-post.js:1
 msgid "Copy To Clipboard"
 msgstr ""
 
-#: includes/class-bpbcb-CPT.php:64
+#: includes/class-bpbcb-CPT.php:62
 msgid "Publish to make this shortcode work."
 msgstr ""
 
-#: includes/class-bpbcb-live-data.php:92
-#: includes/class-bpbcb-live-data.php:1275
-#: includes/Options.php:92
-#: includes/Options.php:116
+#: includes/class-bpbcb-live-data.php:91
+#: includes/class-bpbcb-live-data.php:1339
+#: includes/Options.php:95
+#: includes/Options.php:119
 msgid "Permission denied."
 msgstr ""
 
-#: includes/class-bpbcb-live-data.php:197
-#: includes/class-bpbcb-live-data.php:297
+#: includes/class-bpbcb-live-data.php:198
+#: includes/class-bpbcb-live-data.php:308
 msgid "Saved."
 msgstr ""
 
-#: includes/class-bpbcb-live-data.php:213
+#: includes/class-bpbcb-live-data.php:215
 msgid "Unsupported sync interval."
 msgstr ""
 
-#: includes/class-bpbcb-live-data.php:284
+#: includes/class-bpbcb-live-data.php:289
 msgid "Credentials must be valid JSON."
 msgstr ""
 
-#: includes/class-bpbcb-live-data.php:292
-#: includes/class-bpbcb-live-data.php:368
-msgid "Unknown source type."
-msgstr ""
-
-#: includes/class-bpbcb-live-data.php:334
-msgid "WooCommerce is not active on this site."
-msgstr ""
-
-#: includes/class-bpbcb-live-data.php:357
-msgid "Connected to WooCommerce. No report is selected for Bar Chart, so there is nothing to read."
-msgstr ""
-
-#: includes/class-bpbcb-live-data.php:358
-msgid "Connected to WooCommerce, but there are no orders in this period."
-msgstr ""
-
-#: includes/class-bpbcb-live-data.php:399
-#: includes/class-bpbcb-live-data.php:531
-msgid "Add a Google Sheets link or ID first."
-msgstr ""
-
-#: includes/class-bpbcb-live-data.php:423
-msgid "Could not read that sheet. Set its sharing to \"Anyone with the link\", or use the Private tab."
-msgstr ""
-
-#: includes/class-bpbcb-live-data.php:535
-msgid "Add service account credentials first."
-msgstr ""
-
-#: includes/class-bpbcb-live-data.php:564
-msgid "The Google Sheets request failed. Check that the sheet is shared with the service account email."
-msgstr ""
-
-#: includes/class-bpbcb-live-data.php:653
-msgid "The OpenSSL PHP extension is required for private credentials."
-msgstr ""
-
-#: includes/class-bpbcb-live-data.php:661
+#: includes/class-bpbcb-live-data.php:295
+#: includes/class-bpbcb-live-data.php:341
+#: includes/class-bpbcb-live-data.php:725
 msgid "Paste the whole service account JSON — it needs client_email and private_key."
 msgstr ""
 
-#: includes/class-bpbcb-live-data.php:692
+#: includes/class-bpbcb-live-data.php:303
+#: includes/class-bpbcb-live-data.php:386
+msgid "Unknown source type."
+msgstr ""
+
+#: includes/class-bpbcb-live-data.php:352
+msgid "WooCommerce is not active on this site."
+msgstr ""
+
+#: includes/class-bpbcb-live-data.php:375
+msgid "Connected to WooCommerce. No report is selected for Bar Chart, so there is nothing to read."
+msgstr ""
+
+#: includes/class-bpbcb-live-data.php:376
+msgid "Connected to WooCommerce, but there are no orders in this period."
+msgstr ""
+
+#: includes/class-bpbcb-live-data.php:417
+#: includes/class-bpbcb-live-data.php:549
+msgid "Add a Google Sheets link or ID first."
+msgstr ""
+
+#: includes/class-bpbcb-live-data.php:441
+msgid "Could not read that sheet. Set its sharing to \"Anyone with the link\", or use the Private tab."
+msgstr ""
+
+#: includes/class-bpbcb-live-data.php:553
+msgid "Add service account credentials first."
+msgstr ""
+
+#: includes/class-bpbcb-live-data.php:582
+msgid "The Google Sheets request failed. Check that the sheet is shared with the service account email."
+msgstr ""
+
+#: includes/class-bpbcb-live-data.php:717
+msgid "The OpenSSL PHP extension is required for private credentials."
+msgstr ""
+
+#: includes/class-bpbcb-live-data.php:756
 msgid "Could not sign the request with that private key."
 msgstr ""
 
-#: includes/class-bpbcb-live-data.php:712
+#: includes/class-bpbcb-live-data.php:776
 msgid "Google rejected those credentials."
 msgstr ""
 
@@ -245,7 +229,11 @@ msgstr ""
 msgid "This chart is not published yet."
 msgstr ""
 
-#: includes/class-bpbcb-ShortCode.php:35
+#: includes/class-bpbcb-ShortCode.php:32
+msgid "This chart is password protected."
+msgstr ""
+
+#: includes/class-bpbcb-ShortCode.php:41
 msgid "This chart has no chart block to display."
 msgstr ""
 
@@ -333,19 +321,19 @@ msgstr ""
 msgid "Target met"
 msgstr ""
 
-#: includes/Options.php:102
+#: includes/Options.php:105
 msgid "All plugin data will be deleted when uninstalled."
 msgstr ""
 
-#: includes/Options.php:103
+#: includes/Options.php:106
 msgid "Plugin data will be preserved when uninstalled."
 msgstr ""
 
-#: includes/Options.php:126
+#: includes/Options.php:129
 msgid "Live Data Hub enabled."
 msgstr ""
 
-#: includes/Options.php:127
+#: includes/Options.php:130
 msgid "Live Data Hub disabled."
 msgstr ""
 
@@ -353,459 +341,2901 @@ msgstr ""
 msgid "Copied Successfully!"
 msgstr ""
 
-#: build/admin/dashboard.js:2
-msgid "Black Friday · Cyber Monday"
-msgstr ""
-
-#: build/admin/dashboard.js:2
-msgid "You are on the free version. Upgrade at our lowest price of the year and unlock donut and semi-circle charts, chart animation controls and the advanced data editor."
-msgstr ""
-
-#: build/admin/dashboard.js:2
-msgid "Donut & Semi-circle Modes"
-msgstr ""
-
-#: build/admin/dashboard.js:2
-msgid "Turn pie charts into donut or gauge shapes"
-msgstr ""
-
-#: build/admin/dashboard.js:2
-msgid "Separate Segment Control"
-msgstr ""
-
-#: build/admin/dashboard.js:2
-msgid "Pull pie slices apart to highlight a value"
-msgstr ""
-
-#: build/admin/dashboard.js:2
-msgid "Toggle Legend, Grid & Axis"
-msgstr ""
-
-#: build/admin/dashboard.js:2
-msgid "Show or hide each part on every chart"
-msgstr ""
-
-#: build/admin/dashboard.js:2
-msgid "Point Styles, Fill & Curves"
-msgstr ""
-
-#: build/admin/dashboard.js:2
-msgid "Custom points, filled areas and smooth lines"
-msgstr ""
-
-#: build/admin/dashboard.js:2
-msgid "Chart Animation Control"
-msgstr ""
-
-#: build/admin/dashboard.js:2
-msgid "Set animation effects and their speed"
-msgstr ""
-
-#: build/admin/dashboard.js:2
-msgid "Advanced Data Editor"
-msgstr ""
-
-#: build/admin/dashboard.js:2
-msgid "Edit data and currency formats with ease"
-msgstr ""
-
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 #, js-format
-msgid "Sale ends %s. Prices are in USD."
+msgid "<strong>%1$d</strong> demo in %2$s matching \"<search />\""
+msgid_plural "<strong>%1$d</strong> demos in %2$s matching \"<search />\""
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/admin/dashboard.js:1
+#, js-format
+msgid "<strong>%1$d</strong> demo in %2$s"
+msgid_plural "<strong>%1$d</strong> demos in %2$s"
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/admin/dashboard.js:1
+#, js-format
+msgid "<strong>%d</strong> demo matching \"<search />\""
+msgid_plural "<strong>%d</strong> demos matching \"<search />\""
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/admin/dashboard.js:1
+#, js-format
+msgid "<strong>%d</strong> demo"
+msgid_plural "<strong>%d</strong> demos"
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/admin/dashboard.js:1
+msgid "Live Demos"
 msgstr ""
 
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
+#, js-format
+msgid "See the %s in action"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Browse ready-made demos - click any card to open the live demo in a new tab."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Search demos…"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Clear search"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "All"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "No demos found"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Try a different search or category."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Open demo"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Monthly"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Yearly"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Lifetime"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Loading the latest pricing…"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+#, js-format
+msgid "Save %d%%"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Pricing"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Pick the plan that fits your project"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Same powerful features on every plan — just choose how many sites you need. Upgrade or downgrade any time."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Same on every plan"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Everything you get, on every license"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Every feature is available on every license tier. The only difference is how many sites you can activate the plugin on."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "14 days money back"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Risk-free purchase"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Lifetime updates"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Plugins updates"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "On every plan"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Priority support"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Get help when you need it"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Secure checkout"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Powered by Freemius"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Can I upgrade my plan later?"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Yes - you can upgrade any time from your account. We prorate the difference automatically."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Will I receive updates if I purchase a lifetime license?"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Yes, a lifetime license holds lifetime updates and never expires, ensuring you always have access to the latest features and bug fixes without recurring fees."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "What happens after my license expires?"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "The plugin keeps working forever. You only lose access to premium features, updates and premium support unless you renew."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Do you offer refunds?"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Absolutely. Every plan is backed by a 14 days no-questions-asked money-back guarantee."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "/mo"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "/yr"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Single Site"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+#, js-format
+msgid "%d Site"
+msgid_plural "%d Sites"
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/admin/dashboard.js:1
+msgid "Unlimited Sites"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "For solo creators"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "For freelancers"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "For agencies & enterprise"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Most Popular"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+#, js-format
+msgid "≈ $%s per site"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Use on every site you build."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+#, js-format
+msgid "Billed yearly · $%s/mo"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "One-time payment, pay once forever."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Billed monthly, cancel anytime."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "No plans available right now."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Frequently asked questions"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "/mo · billed monthly"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "/yr · billed yearly"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "one-time"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Loading feature comparison…"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Compare"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Free vs Pro at a glance"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Ready to unlock everything?"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Upgrade to Pro and get every feature, future updates, and priority support — backed by a 14 days money-back guarantee."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Get Pro now →"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "See exactly what unlocks when you upgrade."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+#, js-format
+msgid "<strong>%d</strong> feature is exclusive to Pro."
+msgid_plural "<strong>%d</strong> features are exclusive to Pro."
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/admin/dashboard.js:1
+msgid "Free forever — all the essentials to get started."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Everything in Free, plus advanced features and priority support."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "forever"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "You Already Have It"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Get Pro →"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Feature breakdown"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Filter features…"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Clear filter"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Feature"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Free"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Pro"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "No features match your search."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Pro only"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Included"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Not included"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+#, js-format
+msgid "%s out of 5"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Activated"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Activate"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Activating…"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Installing…"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Failed"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Install & Activate"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Active"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Fetching plugins from the WordPress directory…"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Made by bPlugins"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Discover more plugins from our team"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Hand-crafted WordPress plugins built with the same care and quality. Install any of them with a single click."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Search plugins…"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Sort by"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Popular"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Top Rated"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "A–Z"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+#, js-format
+msgid "<strong>%d</strong> plugin matching \"<search />\""
+msgid_plural "<strong>%d</strong> plugins matching \"<search />\""
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/admin/dashboard.js:1
+#, js-format
+msgid "<strong>%d</strong> plugin"
+msgid_plural "<strong>%d</strong> plugins"
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/admin/dashboard.js:1
+msgid "No plugins match"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Try a different keyword."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Plugin from bPlugins"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Toggle navigation"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Our Plugins"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Upgrade Pro"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Video"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Your browser does not support the video tag."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Plugin active"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Pro Plan"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Free Plan"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+#, js-format
+msgid "Welcome to %s"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+#, js-format
+msgid "Hi <strong>%s</strong>,"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Play product walkthrough"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Watch quick start · 2 min"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Read Documentation"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "View Demos"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Upgrade to Pro"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Close video"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+#, js-format
+msgid "%s walkthrough"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Getting Started"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Pick how you'd like to start with the plugin - the steps below adapt to your workflow."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+#, js-format
+msgid "Read the %s Documentation"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Read the Full Documentation"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Browse guides, settings reference, and examples for every feature."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Read Documentation →"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Watch Tutorial"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+#, js-format
+msgid "Go %s Pro & Unlock More!"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "View Pricing Plan"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+#, js-format
+msgid "%s Pro features"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Release Notes(Changelog)..."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Need any Assistance?"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Our Expert Support Team is always ready to help you out promptly."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Contact Support"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Join Our Community"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Get tutorials, plugin updates, feature announcements, and support from other WordPress users."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Join Now →"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Request a Feature"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Have an idea that would make this plugin even better? Let us know, we love hearing from you."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Submit Request →"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Loving This Plugin? ⭐"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "We're a small team pouring our heart into this plugin, your honest review keeps us going and helps others discover it. It only takes 30 seconds."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Leave a Review"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Failed to save setting."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "All plugin posts and custom post types"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Plugin settings and options"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Layout configuration and meta data"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Taxonomy terms and associations"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "All tracking and analytics data"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Settings"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Manage plugin preferences"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+#, js-format
+msgid "Control how %s behaves on your site. Destructive options live in their own clearly-marked zone."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Data deletion is enabled"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Your data is protected"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "All plugin data will be permanently removed if the plugin is uninstalled."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Even if you deactivate or uninstall the plugin, your settings and data stay intact."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Danger Zone"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Delete plugin data on uninstall"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+#, js-format
+msgid "When enabled, every piece of %s data is wiped from your database the moment the plugin is uninstalled."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "What will be permanently deleted:"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "This action cannot be undone. Deactivating the plugin alone is non-destructive — your data is only deleted when you also click \"Delete\" on the plugins screen."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Toggle data deletion on uninstall"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Deletion is ON"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Deletion is OFF"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Data will be removed on uninstall"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Data will be preserved on uninstall"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Saving…"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Dismiss"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Enable data deletion on uninstall?"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Close"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Switching this on means that the next time this plugin is uninstalled, all data, configurations, and settings will be permanently removed from your database."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "There is no recovery once data is deleted. Make sure you have a recent backup."
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Type <code>DELETE</code> to confirm"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Cancel"
+msgstr ""
+
+#: build/admin/dashboard.js:1
+msgid "Enable deletion"
+msgstr ""
+
+#: build/admin/dashboard.js:1
 msgid "Google Sheets"
 msgstr ""
 
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 msgid "WooCommerce"
 msgstr ""
 
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 msgid "Last 7 days"
 msgstr ""
 
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 msgid "Last 30 days"
 msgstr ""
 
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 msgid "Last 90 days"
 msgstr ""
 
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 msgid "Last 12 months"
 msgstr ""
 
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 msgid "Private"
 msgstr ""
 
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 msgid "Public"
 msgstr ""
 
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 msgid "Bar Chart"
 msgstr ""
 
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 msgid "Pie Chart"
 msgstr ""
 
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 msgid "Line Chart"
 msgstr ""
 
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 msgid "Funnel Chart"
 msgstr ""
 
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 msgid "Heatmap Chart"
 msgstr ""
 
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 msgid "Gauge Chart"
 msgstr ""
 
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 msgid "Scatter Chart"
 msgstr ""
 
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 msgid "Radar Chart"
 msgstr ""
 
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 msgid "Candlestick Chart"
 msgstr ""
 
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 msgid "A sheet tab whose title matches a chart type feeds every chart of that type on your site."
 msgstr ""
 
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 msgid "Open the demo sheet"
 msgstr ""
 
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 msgid "Lay your own sheet out exactly like this one: one tab per chart type, named after it, with that chart’s header in the first row. The quickest start is File → Make a copy, then replace the values with your own."
 msgstr ""
 
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 msgid "Setup — a shared sheet (simplest)"
 msgstr ""
 
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 msgid "In Google Sheets, open your sheet and press Share. Under General access choose “Anyone with the link”, with the Viewer role."
 msgstr ""
 
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 msgid "Open the tab you want to read, then copy the address bar. Copying it while that tab is open keeps its #gid, which is how the tab is identified."
 msgstr ""
 
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 msgid "On this page pick Google Sheets, open the Public tab, paste the link (or just the sheet ID) and press Save."
 msgstr ""
 
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 msgid "Setup — a private sheet"
 msgstr ""
 
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 msgid "In Google Cloud Console create or pick a project, then enable the Google Sheets API for it."
 msgstr ""
 
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 msgid "Create a service account. Open its Keys tab, add a new key of type JSON, and the key file downloads."
 msgstr ""
 
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 msgid "Open that file and copy the client_email value. Share your sheet with that address, as Viewer — without this the sheet stays invisible to the plugin."
 msgstr ""
 
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 msgid "On this page open the Private tab, paste the sheet link and the whole JSON file, then press Save."
 msgstr ""
 
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 msgid "How it works"
 msgstr ""
 
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 msgid "Name a tab exactly after a chart type — “Bar Chart”, “Pie Chart”, “Line Chart”, “Scatter Chart”, “Radar Chart”, “Gauge Chart”, “Funnel Chart”, “Heatmap Chart” or “Candlestick Chart”. Any other tab name is ignored."
 msgstr ""
 
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 msgid "The first row of that tab must be the header the chart expects, in that exact order. The list is below."
 msgstr ""
 
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 msgid "Every chart of that type then shows the tab’s values — in the editor and on the published page alike."
 msgstr ""
 
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 msgid "If there is no matching tab, or its header does not match, that chart simply keeps its own data. Nothing breaks."
 msgstr ""
 
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 msgid "Values are read on the server and cached, so a visitor’s page load never calls Google. Change how often with “Sync every” in the block sidebar, or press “Refresh now” to re-read at once."
 msgstr ""
 
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 msgid "While a chart is fed from a sheet, its data fields in the block sidebar are greyed out — editing them there would have no effect. Titles, colours and sizing stay editable."
 msgstr ""
 
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 msgid "Switching the Live Data Hub off restores each block’s own data immediately. The sheet never overwrites what the block has saved."
 msgstr ""
 
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 msgid "Reports read your store’s orders directly. There are no keys or connections to set up."
 msgstr ""
 
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 msgid "Setup"
 msgstr ""
 
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 msgid "Install and activate WooCommerce. Until you do, the WooCommerce card here explains what is missing instead of offering settings."
 msgstr ""
 
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 msgid "Pick a date range. Every report reads that same window."
 msgstr ""
 
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 msgid "For each chart type choose the report that should feed it, or “Do not use” to leave that chart on its own data."
 msgstr ""
 
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 msgid "The Gauge chart also needs a revenue target. Left at 0 the gauge keeps its own data, because a dial scaled to its own reading would never move."
 msgstr ""
 
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 msgid "Press Save. The badge at the top then reads Connected, or “No orders found” if the window holds none."
 msgstr ""
 
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 msgid "Charts of a type show their report everywhere they appear — in the editor and on the published page."
 msgstr ""
 
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 msgid "Revenue reports count only Processing and Completed orders. Cancelled, on-hold and failed orders are left out, since that money has not arrived. “Orders by status” and the order funnel read every status instead."
 msgstr ""
 
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 msgid "Bucket size follows your date range: up to 31 days is read a day at a time, up to 120 days a week at a time, and anything longer a month at a time."
 msgstr ""
 
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 msgid "A quiet day, week or month appears as zero rather than disappearing, so a line cannot jump over it and imply sales that never happened."
 msgstr ""
 
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 msgid "Reports that rank things are capped for readability: the top 10 products, the top 10 categories with the rest summed into “Others”, the top 20 products for Scatter, and the top 5 categories for Radar."
 msgstr ""
 
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 msgid "Orders are read in batches, so a store with a hundred orders and one with a hundred thousand cost the same memory."
 msgstr ""
 
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 msgid "Results are cached. Use “Sync every” in the block sidebar to change how often the store is re-read, or “Refresh now” to re-read at once."
 msgstr ""
 
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 msgid "While a chart is fed from the store, its data fields in the block sidebar are greyed out. Switching the Live Data Hub off restores each block’s own data immediately."
 msgstr ""
 
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 msgid "In Google Sheets: Share → General access → \"Anyone with the link\" (Viewer)."
 msgstr ""
 
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 msgid "Copy the link. Open the tab you want first — the link then carries its #gid and that tab is read."
 msgstr ""
 
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 msgid "Paste the link (or just the sheet ID) below and press Save."
 msgstr ""
 
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 msgid "In Google Cloud Console: create or pick a project, then enable the Google Sheets API."
 msgstr ""
 
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 msgid "Create a service account, open its Keys tab, and add a new JSON key — the file downloads."
 msgstr ""
 
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 msgid "Share the sheet with the client_email from that file, as Viewer."
 msgstr ""
 
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 msgid "Paste the sheet link and the whole JSON below, then press Save."
 msgstr ""
 
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 msgid "Pick how far back to look. Every report uses that same window."
 msgstr ""
 
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 msgid "Choose which report feeds each chart type, or “Do not use” to leave a chart on its own data."
 msgstr ""
 
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 msgid "Press Save. Charts of that type then show store data wherever they appear."
 msgstr ""
 
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 msgid "Connected"
 msgstr ""
 
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 msgid "No data found"
 msgstr ""
 
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 msgid "Disconnected"
 msgstr ""
 
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 msgid "Checking…"
 msgstr ""
 
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 #, js-format
 msgid "Fetched the first %d rows from %s tab(s)"
 msgstr ""
 
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 #, js-format
 msgid "Fetched %d rows from %s tab(s)"
 msgstr ""
 
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 msgid "Request failed."
 msgstr ""
 
-#: build/admin/dashboard.js:2
-msgid "Saving…"
-msgstr ""
-
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 msgid "Save"
 msgstr ""
 
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 msgid "Fetching…"
 msgstr ""
 
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
+#: build/index.js:1
 msgid "Live Data Hub"
 msgstr ""
 
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 msgid "Setup Guidelines"
 msgstr ""
 
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 msgid "No orders found"
 msgstr ""
 
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 msgid "Documentation"
 msgstr ""
 
-#: build/admin/dashboard.js:2
-msgid "Close"
-msgstr ""
-
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 msgid "First row of each tab"
 msgstr ""
 
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 msgid "Names and order must match exactly. Colours may be hex, rgb() or a CSS colour name."
 msgstr ""
 
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 msgid "Pull chart data directly from Google Sheets or WooCommerce orders instead of entering it manually."
 msgstr ""
 
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 msgid "Data source"
 msgstr ""
 
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 msgid "Google Sheets connection type"
 msgstr ""
 
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 msgid "Sheet link or ID"
 msgstr ""
 
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 msgid "Service account credentials (JSON)"
 msgstr ""
 
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 msgid "Credentials saved. Paste a new key here to replace them."
 msgstr ""
 
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 msgid "Credentials are stored. They are never sent back to this page — leave the box empty to keep them."
 msgstr ""
 
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 msgid "Share the sheet with the service account email, then paste its JSON key here."
 msgstr ""
 
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 msgid "The sheet must be shared as \"Anyone with the link\". A link to a specific tab reads that tab."
 msgstr ""
 
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 msgid "WooCommerce is not active"
 msgstr ""
 
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 msgid "This source reads your store’s orders, so WooCommerce has to be installed and activated first. Once it is, come back here and the report settings will appear."
 msgstr ""
 
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 msgid "Install WooCommerce"
 msgstr ""
 
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 msgid "Already installed? Activate it"
 msgstr ""
 
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 msgid "Date range"
 msgstr ""
 
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 msgid "Which report feeds each chart type"
 msgstr ""
 
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 msgid "Do not use — keep this chart’s own data"
 msgstr ""
 
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 msgid "Revenue target for the Gauge chart"
 msgstr ""
 
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 msgid "The gauge needs a target to measure against. Leave it at 0 and the Gauge chart keeps its own data — a dial scaled to its own reading would sit in the same place forever."
 msgstr ""
 
-#: build/admin/dashboard.js:2
+#: build/admin/dashboard.js:1
 msgid "Charts read the store directly, so no keys are needed. Results are cached — use “Sync every” in the block sidebar to change how often the store is re-read."
+msgstr ""
+
+#: build/index.js:1
+msgid "General"
+msgstr ""
+
+#: build/index.js:1
+msgid "Style"
+msgstr ""
+
+#: build/index.js:1
+msgid "Palette"
+msgstr ""
+
+#: build/index.js:1
+msgid "Custom"
+msgstr ""
+
+#: build/index.js:1
+msgid "Global Colors"
+msgstr ""
+
+#: build/index.js:1
+msgid "Customize"
+msgstr ""
+
+#: build/index.js:1
+msgid "Theme Colors"
+msgstr ""
+
+#: build/index.js:1
+msgid "Reset"
+msgstr ""
+
+#: build/index.js:1
+msgid "Color:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Duplicate"
+msgstr ""
+
+#: build/index.js:1
+msgid "Remove"
+msgstr ""
+
+#: build/index.js:1
+msgid "Item"
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid "%1$s %2$d:"
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid "Add New %s"
+msgstr ""
+
+#: build/index.js:1
+msgid "Button Group"
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid "Button %d"
+msgstr ""
+
+#: build/index.js:1
+msgid "Color"
+msgstr ""
+
+#: build/index.js:1
+msgid "Type:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Solid"
+msgstr ""
+
+#: build/index.js:1
+msgid "Gradient"
+msgstr ""
+
+#: build/index.js:1
+msgid "Normal"
+msgstr ""
+
+#: build/index.js:1
+msgid "Hover"
+msgstr ""
+
+#: build/index.js:1
+msgid "Dashed"
+msgstr ""
+
+#: build/index.js:1
+msgid "Dotted"
+msgstr ""
+
+#: build/index.js:1
+msgid "Double"
+msgstr ""
+
+#: build/index.js:1
+msgid "Groove"
+msgstr ""
+
+#: build/index.js:1
+msgid "Inset"
+msgstr ""
+
+#: build/index.js:1
+msgid "Outset"
+msgstr ""
+
+#: build/index.js:1
+msgid "Ridge"
+msgstr ""
+
+#: build/index.js:1
+msgid "All Sides"
+msgstr ""
+
+#: build/index.js:1
+msgid "Top"
+msgstr ""
+
+#: build/index.js:1
+msgid "Right"
+msgstr ""
+
+#: build/index.js:1
+msgid "Bottom"
+msgstr ""
+
+#: build/index.js:1
+msgid "Left"
+msgstr ""
+
+#: build/index.js:1
+msgid "Top Right"
+msgstr ""
+
+#: build/index.js:1
+msgid "Top Bottom"
+msgstr ""
+
+#: build/index.js:1
+msgid "Top Left"
+msgstr ""
+
+#: build/index.js:1
+msgid "Top Right Bottom"
+msgstr ""
+
+#: build/index.js:1
+msgid "Top Right Left"
+msgstr ""
+
+#: build/index.js:1
+msgid "Top Bottom Left"
+msgstr ""
+
+#: build/index.js:1
+msgid "Right Bottom"
+msgstr ""
+
+#: build/index.js:1
+msgid "Right Left"
+msgstr ""
+
+#: build/index.js:1
+msgid "Right Bottom Left"
+msgstr ""
+
+#: build/index.js:1
+msgid "Bottom Left"
+msgstr ""
+
+#: build/index.js:1
+msgid "Rose Pink"
+msgstr ""
+
+#: build/index.js:1
+msgid "Sky Blue"
+msgstr ""
+
+#: build/index.js:1
+msgid "Sunset Orange"
+msgstr ""
+
+#: build/index.js:1
+msgid "Emerald Green"
+msgstr ""
+
+#: build/index.js:1
+msgid "Lavender Red"
+msgstr ""
+
+#: build/index.js:1
+msgid "Violet Purple"
+msgstr ""
+
+#: build/index.js:1
+msgid "Default"
+msgstr ""
+
+#: build/index.js:1
+msgid "Auto"
+msgstr ""
+
+#: build/index.js:1
+msgid "Hidden"
+msgstr ""
+
+#: build/index.js:1
+msgid "Visible"
+msgstr ""
+
+#: build/index.js:1
+msgid "Scroll"
+msgstr ""
+
+#: build/index.js:1
+msgid "None"
+msgstr ""
+
+#: build/index.js:1
+msgid "Fade Up"
+msgstr ""
+
+#: build/index.js:1
+msgid "Fade Down"
+msgstr ""
+
+#: build/index.js:1
+msgid "Fade Left"
+msgstr ""
+
+#: build/index.js:1
+msgid "Fade Right"
+msgstr ""
+
+#: build/index.js:1
+msgid "Fade Up Left"
+msgstr ""
+
+#: build/index.js:1
+msgid "Fade Up Right"
+msgstr ""
+
+#: build/index.js:1
+msgid "Fade Down Left"
+msgstr ""
+
+#: build/index.js:1
+msgid "Fade Down Right"
+msgstr ""
+
+#: build/index.js:1
+msgid "Flip Left"
+msgstr ""
+
+#: build/index.js:1
+msgid "Flip Right"
+msgstr ""
+
+#: build/index.js:1
+msgid "Flip Up"
+msgstr ""
+
+#: build/index.js:1
+msgid "Flip Down"
+msgstr ""
+
+#: build/index.js:1
+msgid "Zoom In"
+msgstr ""
+
+#: build/index.js:1
+msgid "Zoom In Up"
+msgstr ""
+
+#: build/index.js:1
+msgid "Zoom In Down"
+msgstr ""
+
+#: build/index.js:1
+msgid "Zoom In Left"
+msgstr ""
+
+#: build/index.js:1
+msgid "Zoom In Right"
+msgstr ""
+
+#: build/index.js:1
+msgid "Zoom Out"
+msgstr ""
+
+#: build/index.js:1
+msgid "Zoom Out Up"
+msgstr ""
+
+#: build/index.js:1
+msgid "Zoom Out Down"
+msgstr ""
+
+#: build/index.js:1
+msgid "Zoom Out Right"
+msgstr ""
+
+#: build/index.js:1
+msgid "Zoom Out Left"
+msgstr ""
+
+#: build/index.js:1
+msgid "Italic"
+msgstr ""
+
+#: build/index.js:1
+msgid "Oblique"
+msgstr ""
+
+#: build/index.js:1
+msgid "Capitalize"
+msgstr ""
+
+#: build/index.js:1
+msgid "Uppercase"
+msgstr ""
+
+#: build/index.js:1
+msgid "Lowercase"
+msgstr ""
+
+#: build/index.js:1
+msgid "Underline"
+msgstr ""
+
+#: build/index.js:1
+msgid "Overline"
+msgstr ""
+
+#: build/index.js:1
+msgid "Line Through"
+msgstr ""
+
+#: build/index.js:1
+msgid "Google Fonts are off."
+msgstr ""
+
+#: build/index.js:1
+msgid "This font shows only if your theme or the visitor's device has it."
+msgstr ""
+
+#: build/index.js:1
+msgid "Turn on Google Fonts"
+msgstr ""
+
+#: build/index.js:1
+msgid "Ask an administrator to turn on Google Fonts."
+msgstr ""
+
+#: build/index.js:1
+msgid "Typography:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Font Family:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Weight:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Search Font"
+msgstr ""
+
+#: build/index.js:1
+msgid "Load Google Font"
+msgstr ""
+
+#: build/index.js:1
+msgid "Font Size:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Font Style:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Text Transform:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Text Decoration:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Line Height:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Letter Spacing:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Name :"
+msgstr ""
+
+#: build/index.js:1
+msgid "Group :"
+msgstr ""
+
+#: build/index.js:1
+msgid "Value :"
+msgstr ""
+
+#: build/index.js:1
+msgid "Color :"
+msgstr ""
+
+#: build/index.js:1
+msgid "Bubble Mode"
+msgstr ""
+
+#: build/index.js:1
+msgid "Bubble Size :"
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid "%1$s Value %2$d :"
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid "%1$s Value %2$d : "
+msgstr ""
+
+#: build/index.js:1
+msgid "Label :"
+msgstr ""
+
+#: build/index.js:1
+msgid "Duplicate this Point "
+msgstr ""
+
+#: build/index.js:1
+msgid "Remove this Point"
+msgstr ""
+
+#: build/index.js:1
+msgid "Add New Point"
+msgstr ""
+
+#: build/index.js:1
+msgid "Axis Name :"
+msgstr ""
+
+#: build/index.js:1
+msgid "Add New Axios"
+msgstr ""
+
+#: build/index.js:1
+msgid "Label"
+msgstr ""
+
+#: build/index.js:1
+msgid "Min Value"
+msgstr ""
+
+#: build/index.js:1
+msgid "Max Value"
+msgstr ""
+
+#: build/index.js:1
+msgid "❌ Missing data in file"
+msgstr ""
+
+#: build/index.js:1
+msgid "📁 Upload Data (CSV OR JSON):"
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid ""
+"\n"
+"...and %d more error(s)"
+msgstr ""
+
+#: build/index.js:1
+msgid "✅ JSON file successfully uploaded"
+msgstr ""
+
+#: build/index.js:1
+msgid "❌ No valid data found. All rows were skipped."
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid ""
+"✅ CSV file loaded successfully\n"
+" %d valid rows have been imported\n"
+""
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid ""
+"⚠️ %d rows were skipped.\n"
+"%s"
+msgstr ""
+
+#: build/index.js:1
+msgid "❌ Upload CSV or JSON files only"
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid "Row %1$s: \"%2$s\" must contain text (e.g. \"New Product\")"
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid "Row %1$s: missing required \"%2$s\" property"
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid "Row %1$s: \"%2$s\" must be a number"
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid "Row %1$s: \"%2$s\" must be a valid string"
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid "Row %1$s: \"%2$s\" (\"%3$s\") is not a valid color"
+msgstr ""
+
+#: build/index.js:1
+msgid "JSON root must be an array"
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid "Missing required columns: %s"
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid "Row %d: label must contain text (e.g. 'New Product')"
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid "Row %d: value must be a valid number"
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid "Row %d: Invalid CSS color"
+msgstr ""
+
+#: build/index.js:1
+msgid "Live Data Hub is filling this chart from your WooCommerce orders. Turn the hub off, or choose “Do not use” for this chart type on the Resources page, to edit the values here."
+msgstr ""
+
+#: build/index.js:1
+msgid "Live Data Hub is filling this chart from a sheet tab with the same name. Turn the hub off, or rename that tab, to edit the values here."
+msgstr ""
+
+#: build/index.js:1
+msgid "Bar Chart Type"
+msgstr ""
+
+#: build/index.js:1
+msgid "Width :"
+msgstr ""
+
+#: build/index.js:1
+msgid "Height(Px) :"
+msgstr ""
+
+#: build/index.js:1
+msgid "Bar Chart Settings"
+msgstr ""
+
+#: build/index.js:1
+msgid "Choose Orientation"
+msgstr ""
+
+#: build/index.js:1
+msgid "Chart Title Show/Hide"
+msgstr ""
+
+#: build/index.js:1
+msgid "Chart Title :"
+msgstr ""
+
+#: build/index.js:1
+msgid "Sub Title Name :"
+msgstr ""
+
+#: build/index.js:1
+msgid "Axios Show/Hide"
+msgstr ""
+
+#: build/index.js:1
+msgid "X Axis Label :"
+msgstr ""
+
+#: build/index.js:1
+msgid "Y Axis Label :"
+msgstr ""
+
+#: build/index.js:1
+msgid "Bar Chart Data"
+msgstr ""
+
+#: build/index.js:1
+msgid ""
+"❌ Missing data in file:\n"
+"Example fields: label, value, color \n"
+"New Product, 50, #f63b95ff "
+msgstr ""
+
+#: build/index.js:1
+msgid "Add or Remove Datasets"
+msgstr ""
+
+#: build/index.js:1
+msgid "Invalid JSON object format."
+msgstr ""
+
+#: build/index.js:1
+msgid "Use object format: { categories: [], series: [], dataPoints: [] }"
+msgstr ""
+
+#: build/index.js:1
+msgid "Or use row-array format: [{ \"category\":\"January\", \"series\":\"Electronics\", \"value\":30, \"color\":\"#3b82f6\" }]"
+msgstr ""
+
+#: build/index.js:1
+msgid "Invalid JSON root. Use an object or an array."
+msgstr ""
+
+#: build/index.js:1
+msgid "categories array should not be empty."
+msgstr ""
+
+#: build/index.js:1
+msgid "series array should not be empty."
+msgstr ""
+
+#: build/index.js:1
+msgid "JSON row array is empty."
+msgstr ""
+
+#: build/index.js:1
+msgid "CSV is empty"
+msgstr ""
+
+#: build/index.js:1
+msgid "Missing required columns. Use: category, series, value, color"
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid "Row %d: value must be a number"
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid "Row %d: color must be a valid CSS color"
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid "Row %d: series is required"
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid "Row %d: category is required"
+msgstr ""
+
+#: build/index.js:1
+msgid "Missing data in file. Example columns: category, series, value, color. Example row: January, Electronics, 30, #3b82f6"
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid "Label %d :"
+msgstr ""
+
+#: build/index.js:1
+msgid "Remove this Dataset"
+msgstr ""
+
+#: build/index.js:1
+msgid "Duplicate this Dataset"
+msgstr ""
+
+#: build/index.js:1
+msgid "Duplicate Category"
+msgstr ""
+
+#: build/index.js:1
+msgid "Add New Dataset"
+msgstr ""
+
+#: build/index.js:1
+msgid "Series Name :"
+msgstr ""
+
+#: build/index.js:1
+msgid "Add New Series"
+msgstr ""
+
+#: build/index.js:1
+msgid "Group Chart Settings"
+msgstr ""
+
+#: build/index.js:1
+msgid "Width(%) :"
+msgstr ""
+
+#: build/index.js:1
+msgid "Title Name :"
+msgstr ""
+
+#: build/index.js:1
+msgid "Stack Chart Settings"
+msgstr ""
+
+#: build/index.js:1
+msgid "Pie Chart Header"
+msgstr ""
+
+#: build/index.js:1
+msgid "Pie Chart Settings"
+msgstr ""
+
+#: build/index.js:1
+msgid "Size"
+msgstr ""
+
+#: build/index.js:1
+msgid "Start Angle :"
+msgstr ""
+
+#: build/index.js:1
+msgid "Border Spacing :"
+msgstr ""
+
+#: build/index.js:1
+msgid "Label Position :"
+msgstr ""
+
+#: build/index.js:1
+msgid "Segments Separate :"
+msgstr ""
+
+#: build/index.js:1
+msgid "Distance :"
+msgstr ""
+
+#: build/index.js:1
+msgid "Pie Chart Data"
+msgstr ""
+
+#: build/index.js:1
+msgid "Line Chart Type"
+msgstr ""
+
+#: build/index.js:1
+msgid "Mult Chart Settings"
+msgstr ""
+
+#: build/index.js:1
+msgid "Line Style :"
+msgstr ""
+
+#: build/index.js:1
+msgid "Line Width :"
+msgstr ""
+
+#: build/index.js:1
+msgid "Curve Type :"
+msgstr ""
+
+#: build/index.js:1
+msgid "Tension :"
+msgstr ""
+
+#: build/index.js:1
+msgid "Simple Chart Settings"
+msgstr ""
+
+#: build/index.js:1
+msgid "Single Chart Data"
+msgstr ""
+
+#: build/index.js:1
+msgid "Scatter Chart Header"
+msgstr ""
+
+#: build/index.js:1
+msgid "Title Show/Hide"
+msgstr ""
+
+#: build/index.js:1
+msgid "Sub Title Show/Hide"
+msgstr ""
+
+#: build/index.js:1
+msgid "Scatter Chart Settings"
+msgstr ""
+
+#: build/index.js:1
+msgid "Point Style :"
+msgstr ""
+
+#: build/index.js:1
+msgid "Point Size :"
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid "%s: Properties must be exactly [%s]"
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid "Column %d: \"name\" must be text (e.g. \"Product A\")"
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid "%s: \"data\" must be an array"
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid "%s: 'x' must be a valid number"
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid "%s: 'y' must be a valid number"
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid "%s: size must be a valid number"
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid "%s: \"label\" must contain text"
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid ""
+"%s:\n"
+"\n"
+"\"singleColor\" must be a valid hex (#fff/#ffffff), rgb/rgba, or named color"
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid "%s: \"singleColor\" field is required"
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid ""
+"Column \"%s\":\n"
+"\n"
+"color must be a valid hex, rgb, rgba or named color"
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid "Column \"%s\": \"color\" field is required"
+msgstr ""
+
+#: build/index.js:1
+msgid "✅JSON file successfully upload"
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid "Missing required column(s): %s"
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid ""
+"CSV header column(s) must be exactly:\n"
+"%s"
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid ""
+"\n"
+"Row %d: Column count mismatch. Expected %d values but got %d"
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid ""
+"\n"
+"Row %d: \"name\"text is missing in row"
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid ""
+"\n"
+"Row %d: \"name\" must contain letters (e.g: Product A), not just numbers"
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid ""
+"\n"
+"Row %d: \"color\" field is required"
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid ""
+"\n"
+"Row %d: \"color\" must be a valid hex (#fff/#ffffff), rgb/rgba, or named color"
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid ""
+"\n"
+"Row %d: \"x\" and \"y\" fields must be valid numbers (e.g.: 70, 80)"
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid ""
+"\n"
+"Row %d: \"size\" field is required and must be a number"
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid ""
+"\n"
+"Row %d: \"size\" must be a valid number (e.g., 1.5/5)"
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid ""
+"\n"
+"Row %d: \"label\" text is missing in row"
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid ""
+"\n"
+"Row %d: \"label\"  must be text like (iPhone), not a number"
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid ""
+"\n"
+"Row %d: \"label\" must contain letters (e.g., \"iPhone60\" is OK, but \"60\" is not)"
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid ""
+"\n"
+"Row %d: \"singleColor\" field is required"
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid ""
+"\n"
+"Row %d: \"singleColor\" must be a valid hex (#fff/#ffffff), rgb/rgba, or named color"
+msgstr ""
+
+#: build/index.js:1
+msgid ""
+"❌ Missing data in file:\n"
+"Example column: name, color, x, y, size, label, singleColor \n"
+"Product A, #3b82f6,23, 45, 1.5, iPhone, red "
+msgstr ""
+
+#: build/index.js:1
+msgid "Radar Chart Header"
+msgstr ""
+
+#: build/index.js:1
+msgid "Title:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Sub Title  :"
+msgstr ""
+
+#: build/index.js:1
+msgid "Radar Chart Settings"
+msgstr ""
+
+#: build/index.js:1
+msgid "Size :"
+msgstr ""
+
+#: build/index.js:1
+msgid "Rotation (Deg) :"
+msgstr ""
+
+#: build/index.js:1
+msgid "Polygon Fill"
+msgstr ""
+
+#: build/index.js:1
+msgid "RadarChart Data"
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid "Row %1$s: \"%2$s\" must be a string"
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid "Row %1$s: \"%2$s\" cannot be empty"
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid "Row %1$s: missing required \"%2$s\" property in the JSON file"
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid "Row %1$s: \"%2$s\" (\"%3$s\") is not a valid color (use hex, rgb, rgba or color name)"
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid "Row %1$s: \"%2$s\" must be an array"
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid "Row %1$s: \"%2$s[%3$s]\" axis must be a string"
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid "Row %1$s: \"%2$s[%3$s]\" axis cannot be empty"
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid "Row %1$s: \"%2$s[%3$s]\" missing \"axis\""
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid "Row %1$s: \"%2$s[%3$s]\" value cannot be empty"
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid "Row %1$s: \"%2$s[%3$s]\" value must be a number"
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid "Row %1$s: \"%2$s[%3$s]\" missing \"value\""
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid "Row %1$s: \"%2$s\" and \"%3$s\" length must be equal"
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid "Row %d: Invalid name (name is required)"
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid "Row %d: Invalid color"
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid "Row %d: Invalid axiosData (axis name is required)"
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid "N.B: Group \"%s\" skipped because it has less than 2 data points."
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid "...and %d more error(s)"
+msgstr ""
+
+#: build/index.js:1
+msgid "✅ CSV file loaded successfully"
+msgstr ""
+
+#: build/index.js:1
+msgid ""
+"❌ Missing data in file:\n"
+"Example column: name, color, axiosData, value \n"
+"New Team A, #3b82f6,Battery,80 "
+msgstr ""
+
+#: build/index.js:1
+msgid "Gauge Chart Settings"
+msgstr ""
+
+#: build/index.js:1
+msgid "Gauge Type:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Needle Style:"
+msgstr ""
+
+#: build/index.js:1
+msgid "MinValue:"
+msgstr ""
+
+#: build/index.js:1
+msgid "MaxValue:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Gauge Chart Data"
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid "Row %d"
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid "%s: \"min\" must be a valid number"
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid "%s: \"max\" must be a valid number"
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid "%s: \"color\" must be a valid hex, rgb/rgba, or named color"
+msgstr ""
+
+#: build/index.js:1
+msgid "JSON data must be an array"
+msgstr ""
+
+#: build/index.js:1
+msgid "JSON file successfully upload"
+msgstr ""
+
+#: build/index.js:1
+msgid "CSV file is empty"
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid "Row %d: Column count mismatch. Expected %d values but got %d"
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid "Row %d: \"color\" must be a valid hex (#fff/#ffffff), rgb/rgba, or named color"
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid "Row %d: \"max\" must be a valid number"
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid "Row %d: \"min\" must be a valid number"
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid "Row %d: \"label\" must contain text"
+msgstr ""
+
+#: build/index.js:1
+msgid "No valid data found. All rows were skipped."
+msgstr ""
+
+#: build/index.js:1
+msgid "CSV file loaded successfully"
+msgstr ""
+
+#: build/index.js:1
+msgid "Upload CSV or JSON files only"
+msgstr ""
+
+#: build/index.js:1
+msgid ""
+"Missing data in file:\n"
+"Example column: min, max, color, label\n"
+"0, 30, #ef4444, Low"
+msgstr ""
+
+#: build/index.js:1
+msgid "Funnel Chart Settings"
+msgstr ""
+
+#: build/index.js:1
+msgid "Funnel Down Text"
+msgstr ""
+
+#: build/index.js:1
+msgid "Orientation"
+msgstr ""
+
+#: build/index.js:1
+msgid "Funnel Chart Stages"
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid "Row %1$s: \"%2$s\" must contain text (e.g. \"Mon\")"
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid "Row %1$s: \"%2$s\" must contain text (e.g. \"Jan\")"
+msgstr ""
+
+#: build/index.js:1
+msgid "JSON data must be an array or an object containing a columnBarData array"
+msgstr ""
+
+#: build/index.js:1
+msgid "Heatmap Chart Settings"
+msgstr ""
+
+#: build/index.js:1
+msgid "Cell Shape"
+msgstr ""
+
+#: build/index.js:1
+msgid "Cell Spacing"
+msgstr ""
+
+#: build/index.js:1
+msgid "Show X Axis"
+msgstr ""
+
+#: build/index.js:1
+msgid "Show Y Axis"
+msgstr ""
+
+#: build/index.js:1
+msgid "Animate Cells"
+msgstr ""
+
+#: build/index.js:1
+msgid "Heatmap Data"
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid "Row %d: label must contain text (e.g. 'Mon')"
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid "Row %d: group must contain text (e.g. 'Jan')"
+msgstr ""
+
+#: build/index.js:1
+msgid ""
+"❌ Missing data in file:\n"
+"Example fields: label, group, value\n"
+"Mon, Jan, 12"
+msgstr ""
+
+#: build/index.js:1
+msgid "Date :"
+msgstr ""
+
+#: build/index.js:1
+msgid "Open :"
+msgstr ""
+
+#: build/index.js:1
+msgid "High :"
+msgstr ""
+
+#: build/index.js:1
+msgid "Low :"
+msgstr ""
+
+#: build/index.js:1
+msgid "Close :"
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid "Row %1$s: \"%2$s\" (\"%3$s\") is not a valid date (e.g. \"2026-03-01\")"
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid "Row %1$s: missing required \"%2$s\" (date) property"
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid "Row %1$s: missing required \"%2$s\" (open) property"
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid "Row %1$s: missing required \"%2$s\" (high) property"
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid "Row %1$s: missing required \"%2$s\" (low) property"
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid "Row %1$s: missing required \"%2$s\" (close) property"
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid "Row %1$s: high (%2$s) must be >= low (%3$s)"
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid "Row %1$s: high (%2$s) must be >= open (%3$s) and close (%4$s)"
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid "Row %1$s: low (%2$s) must be <= open (%3$s) and close (%4$s)"
+msgstr ""
+
+#: build/index.js:1
+msgid "Candlestick Chart Settings"
+msgstr ""
+
+#: build/index.js:1
+msgid "Chart Type"
+msgstr ""
+
+#: build/index.js:1
+msgid "Up Candle Color :"
+msgstr ""
+
+#: build/index.js:1
+msgid "Down Candle Color :"
+msgstr ""
+
+#: build/index.js:1
+msgid "Width (%):"
+msgstr ""
+
+#: build/index.js:1
+msgid "Height (Px):"
+msgstr ""
+
+#: build/index.js:1
+msgid "Candlestick Chart Data"
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid "Row %d: \"d\" must be a valid date (e.g. \"2026-03-01\")"
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid "Row %d: \"o\" (open) must be a valid number"
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid "Row %d: \"h\" (high) must be a valid number"
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid "Row %d: \"l\" (low) must be a valid number"
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid "Row %d: \"c\" (close) must be a valid number"
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid "Row %d: high (%s) must be >= low (%s)"
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid "Row %d: high (%s) must be >= open (%s) and close (%s)"
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid "Row %d: low (%s) must be <= open (%s) and close (%s)"
+msgstr ""
+
+#: build/index.js:1
+msgid ""
+"❌ Missing data in file:\n"
+"Example fields: d, o, h, l, c\n"
+"2026-03-01, 150, 155, 148, 152"
+msgstr ""
+
+#: build/index.js:1
+msgid "1 minute"
+msgstr ""
+
+#: build/index.js:1
+msgid "5 minutes"
+msgstr ""
+
+#: build/index.js:1
+msgid "15 minutes"
+msgstr ""
+
+#: build/index.js:1
+msgid "1 hour"
+msgstr ""
+
+#: build/index.js:1
+msgid "6 hours"
+msgstr ""
+
+#: build/index.js:1
+msgid "24 hours"
+msgstr ""
+
+#: build/index.js:1
+msgid "This layout keeps its own data. Live values fill the single-series layout of this chart only — switch to it to show them."
+msgstr ""
+
+#: build/index.js:1
+msgid "Reading live data from your WooCommerce orders."
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid "Using this chart’s own data. Pick a WooCommerce report for “%s” on the setup page to feed it."
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid "Reading live data from the “%s” tab."
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid "Using this chart’s own data. For live data the sheet needs a “%s” tab with the header this chart expects."
+msgstr ""
+
+#: build/index.js:1
+msgid "Using this chart’s own data. Choose a data source on the setup page to feed it live."
+msgstr ""
+
+#: build/index.js:1
+msgid "Sync every"
+msgstr ""
+
+#: build/index.js:1
+msgid "How long report values are reused before the store is read again. The editor always reads the latest."
+msgstr ""
+
+#: build/index.js:1
+msgid "How long sheet values are reused before the sheet is read again. The editor always reads the latest."
+msgstr ""
+
+#: build/index.js:1
+msgid "Refreshing…"
+msgstr ""
+
+#: build/index.js:1
+msgid "Refresh now"
+msgstr ""
+
+#: build/index.js:1
+msgid "Setup page"
+msgstr ""
+
+#: build/index.js:1
+msgid "If you change a style/text and save it, then switch to another style, and then switch back to that style, you may temporarily revert to the default style/text state. However, these saved changes are not lost and will be restored when the page is reloaded."
+msgstr ""
+
+#: build/index.js:1
+msgid "Bar Chart Styles"
+msgstr ""
+
+#: build/index.js:1
+msgid "Bg Color :"
+msgstr ""
+
+#: build/index.js:1
+msgid "Heading Title Color :"
+msgstr ""
+
+#: build/index.js:1
+msgid "Heading Title Typography :"
+msgstr ""
+
+#: build/index.js:1
+msgid "Sub Title Color :"
+msgstr ""
+
+#: build/index.js:1
+msgid "Sub Title Typography :"
+msgstr ""
+
+#: build/index.js:1
+msgid "Grid Line Color :"
+msgstr ""
+
+#: build/index.js:1
+msgid "Axis line Color :"
+msgstr ""
+
+#: build/index.js:1
+msgid "Axis Color :"
+msgstr ""
+
+#: build/index.js:1
+msgid "Axis Typography :"
+msgstr ""
+
+#: build/index.js:1
+msgid "Text Color :"
+msgstr ""
+
+#: build/index.js:1
+msgid "Text Typography :"
+msgstr ""
+
+#: build/index.js:1
+msgid "Radius :"
+msgstr ""
+
+#: build/index.js:1
+msgid "Group Chart Styles"
+msgstr ""
+
+#: build/index.js:1
+msgid "Title Color :"
+msgstr ""
+
+#: build/index.js:1
+msgid "Title Typography :"
+msgstr ""
+
+#: build/index.js:1
+msgid "Label Color :"
+msgstr ""
+
+#: build/index.js:1
+msgid "Label Typography :"
+msgstr ""
+
+#: build/index.js:1
+msgid "Axis Line Color :"
+msgstr ""
+
+#: build/index.js:1
+msgid "Stack Chart Styles"
+msgstr ""
+
+#: build/index.js:1
+msgid "Candlestick Style"
+msgstr ""
+
+#: build/index.js:1
+msgid "Axis Text Color :"
+msgstr ""
+
+#: build/index.js:1
+msgid "Stat Bg Color :"
+msgstr ""
+
+#: build/index.js:1
+msgid "Stat Text Color :"
+msgstr ""
+
+#: build/index.js:1
+msgid "Stat Typography :"
+msgstr ""
+
+#: build/index.js:1
+msgid "Stat Value Typography :"
+msgstr ""
+
+#: build/index.js:1
+msgid "Funnel Chart Styles"
+msgstr ""
+
+#: build/index.js:1
+msgid "Legend Text Color :"
+msgstr ""
+
+#: build/index.js:1
+msgid "Legend Text Typography :"
+msgstr ""
+
+#: build/index.js:1
+msgid "Legend Value Color :"
+msgstr ""
+
+#: build/index.js:1
+msgid "Legend Value Typography :"
+msgstr ""
+
+#: build/index.js:1
+msgid "Drop Rate Typography :"
+msgstr ""
+
+#: build/index.js:1
+msgid "Drop Rate Color :"
+msgstr ""
+
+#: build/index.js:1
+msgid "Gauge Chart Styles"
+msgstr ""
+
+#: build/index.js:1
+msgid "Actual Value Typography :"
+msgstr ""
+
+#: build/index.js:1
+msgid "Actual Value Color :"
+msgstr ""
+
+#: build/index.js:1
+msgid "Heatmap Chart Styles"
+msgstr ""
+
+#: build/index.js:1
+msgid "Axis Label Color :"
+msgstr ""
+
+#: build/index.js:1
+msgid "Axis Label Typography :"
+msgstr ""
+
+#: build/index.js:1
+msgid "Cell Value Color :"
+msgstr ""
+
+#: build/index.js:1
+msgid "Cell Value Typography :"
+msgstr ""
+
+#: build/index.js:1
+msgid "Mult Chart Styles"
+msgstr ""
+
+#: build/index.js:1
+msgid "ToolsTip Line Color :"
+msgstr ""
+
+#: build/index.js:1
+msgid "Please check the frontend to view the output."
+msgstr ""
+
+#: build/index.js:1
+msgid "Simple Chart Styles"
+msgstr ""
+
+#: build/index.js:1
+msgid "Pie Chart Styles"
+msgstr ""
+
+#: build/index.js:1
+msgid "Legend Color :"
+msgstr ""
+
+#: build/index.js:1
+msgid "Legend Typography :"
+msgstr ""
+
+#: build/index.js:1
+msgid "Legend Bg Color :"
+msgstr ""
+
+#: build/index.js:1
+msgid "Radar Chart Styles"
+msgstr ""
+
+#: build/index.js:1
+msgid "Axis Grid Color :"
+msgstr ""
+
+#: build/index.js:1
+msgid "Scatter Chart Styles"
+msgstr ""
+
+#: build/index.js:1
+msgid "Stuck!! Get Support"
+msgstr ""
+
+#: build/index.js:1
+msgid "If you are facing any issues, please contact us."
+msgstr ""
+
+#: build/index.js:1
+msgid "Get Support"
+msgstr ""
+
+#: build/index.js:1
+msgid "Recommended"
+msgstr ""
+
+#: build/index.js:1
+msgid "Go for Pro Plan"
+msgstr ""
+
+#: build/index.js:1
+msgid "Remove barriers and unlock premium features."
+msgstr ""
+
+#: build/index.js:1
+msgid "Get Pro Access"
 msgstr ""
 
 #: build/block.json

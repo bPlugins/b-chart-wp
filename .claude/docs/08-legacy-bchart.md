@@ -64,7 +64,7 @@ Stored as one serialized array in post meta **`_bpbcbchart_`** (metabox "B Chart
 1. `absint(id)`; 0 → `''`.
 2. `get_post`; must be type `bchart` and `publish`, else prints "Chart not found or invalid post type." (to everyone). Since 2026-12-06 a password-protected chart returns `''` until the visitor has entered the password (`post_password_required`).
 3. Reads `_bpbcbchart_` meta; width = numeric `bchart_width.width` or 100.
-4. Outputs `.bChart_parent_contener > .bChart_container#bchart_id_{N} > canvas.bChart[width=400][height=400][data-bchart=json(meta)]` plus inline `<style>#bchart_id_{N}{width:{W}% !important}</style>`.
+4. Outputs `.bChart_parent_contener > .bChart_container#bchart_id_{N} > canvas.bChart[width=400][height=400][data-bchart=json(meta)]` plus inline `<style>#bchart_id_{N}{width:{W}% !important}</style>`. *(Since 2026-12-08 the width is a `style="width: N% !important;"` attribute on `.bChart_container`, no `<style>` block. The output ends with `<span class="bChart_end" hidden></span>`: the old `<style>` was the last child, so block themes' `:last-child { margin-block-end: 0 }` never removed the wrapper's 15px bottom margin; the marker keeps that spacing. Before/after capture of pages 213–223: same layout and page height.)*
 
 Unrelated to the new `[bpbcb_chart id=N]` shortcode (`includes/class-bpbcb-ShortCode.php`).
 
@@ -85,7 +85,7 @@ Unrelated to the new `[bpbcb_chart id=N]` shortcode (`includes/class-bpbcb-Short
 |---|---|---|
 | `bpbc_admin_style()` | `admin_enqueue_scripts` | `admin-style.css` only on `bchart` screens (scoped and `readonly.css` removed 2026-12-06, WP.org review #35/#50) |
 | `bpbc_remove_row_actions()` | `post_row_actions` (admin) | removes View + Quick Edit for `bchart` |
-| `bpbc_hide_publishing_actions()` | `admin_head-post(-new).php` | hides misc/minor publishing actions |
+| *(removed 2026-12-08)* `bpbc_hide_publishing_actions()` | — | the rule `#misc-publishing-actions, #minor-publishing-actions { display: none; }` is now added by `bpbc_admin_style()` with `wp_add_inline_style( 'bpbc-admin-style', … )` on `bchart` edit/new screens; select-on-focus for the shortcode inputs is a delegated `focusin` listener (`bpbc-admin-script`, inline) instead of `onfocus` attributes. `chart-config.js` is wrapped in an IIFE (no globals). |
 | `bpbc_updated_messages()` | `post_updated_messages` | "Chart Item updated" (domain fixed to `b-chart` 2026-12-05) |
 | `bpbc_change_publish_button()` | `gettext` | "Publish" → "Save" on `bchart` screens |
 | `bpbc_admin_footer()` | `admin_footer_text` | 5-star review request → wp.org `b-chart` |

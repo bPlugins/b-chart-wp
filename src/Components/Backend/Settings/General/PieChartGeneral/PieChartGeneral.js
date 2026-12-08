@@ -183,10 +183,6 @@ const PieChartGeneral = ({ attributes, setAttributes, activeIndex, device, isLiv
             max={50}
           />
         )}
-        <Spacer marginTop={4} marginBottom={4} />
-        <Notice status="premium" isIcon={true}>
-          {__('Legend Show/Hide, Value Format, Semi Circle Mode, Legend Show/Hide, Donut Mode Show/Hide Show Download Button are available in Premium Version.', 'b-chart')}
-        </Notice>
       </PanelBody>
 
       <LiveDataLock isLiveData={isLiveData}>

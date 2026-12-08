@@ -50,20 +50,24 @@ When an issue is fixed, move it to **Resolved** with the date and the change.
 - Codestar is not namespaced (another plugin's CSF may load first). Its CDN use is resolved. Since 2026-12-07 it is the shared bpl-codestar build in `vendor/codestar-framework/` (Plugin Check skips `vendor/`); its strings use the `csf` text domain again (a wp.org reviewer flagged `csf` strings in the 4 Dec 2026 email, BC-E9).
 
 ## Low / tech debt
-- *(Plugin src fixed 2026-12-06.)* bpl-tools strings bundled into `build/` still have no text domain (blocked: bpl-tools). [04]
+- *(FIXED 2026-12-08.)* bpl-tools strings bundled into `build/` get `'b-chart'` at build time (`tools/add-text-domain-loader.js`); 0 calls without a domain. [04]
 - React key warnings (`CommonData.js:537`, `Panelitems.js:384`, `GroupChart.js:270`).
 - Dead code:
-  - the `BPBCB_HAS_PRO` constant
   - the `alignment` attribute, never read
   - `activeIndex` in `Edit.js`, never updated
   - `convertRadarData`, `themePreview` images
-  - `bpbcb_chart_views_count` meta: deleted on uninstall but never written
 - `block.json` says version 1.0.2, the title has a trailing space, and the sample data contains "Shoess".
 - Generic CSS class names (`.tooltip`, `.legend`) in `style.scss` can clash with themes.
 - Uninstall leaves Live Data transients (`bpbcb_live_*`, `bpbcb_live_token_*`) behind.
 - The Layout nav has no active item on `/`, and `/our-plugins` has no nav link.
 
 ## Resolved
+- **2026-12-08 — WP.org checklist review ("bChart WP.org Review" artifact) fixes:**
+  - PRV-1/PRV-2 (closure cause): Pricing and Feature Comparison use bundled `src/admin/utils/product-28502.json`; no api.bplugins.com request (page text and prices identical). PRV-3: readme service entry removed, Settings uninstall list now matches `uninstall.php`.
+  - TRL-4: the 15 per-panel "available in Premium Version" notices removed (the single "Get Pro" AdvertiseCard stays, user decision); unused `.upgrade-button-section` / `.button-blured` CSS removed from `view.css`. TRL-6/TRL-7/RDM-1: readme free list no longer claims Premium chart types, currency, color scales, priority support or legend position; Pro heading renamed; Installation rewritten.
+  - STD-4: bpl-tools strings get `'b-chart'`; `wp_set_script_translations()` for the dashboard; `languages/` en_US files removed, `.pot` regenerated. STD-7: `chart-config.js` wrapped in an IIFE, `bpcbpricingurl` → `bpbcbPricingUrl`, download dropdown CSS scoped under `.bpbcb-download-dropdown`. STD-12: no echoed `<style>` or inline `onclick`/`onfocus` (inline styles via `wp_add_inline_style`, `[bchart]` width as a `style` attribute, delegated listeners).
+  - SEC-2: credentials sanitized per value (`bpbcb_clean_credentials()`); `Options.php` `enabled` sanitized. SEC-3: legacy footer text through `wp_kses`. ADM-2: `BPBCB_VERSION` fixed `'2.1.0'`. TRL-7: dashboard enqueued with its asset-file dependencies. LIB-1: readme lists React Router and Immer. LIB-4: `index.js.LICENSE.txt`, `BPBCB_HAS_PRO`, commented-out legacy options removed (icon chunks were already gone in 8608b3e). LIC-2/LIC-3: all of `build/` from bpl-tools v2.0.0, readme says so. STD-2 comment fixed. Uninstall deletes Live Data transients.
+  - Not fixed here: LIC-5 (Codestar minified CSS headers, framework file: for the bpl-codestar maintainer), the "needs a person" items, Google service-account key autoload, render-time remote fetches.
 - **2026-12-07 — Plugin Check 0 errors / 0 warnings on the release package.** The 152 warnings inside the old in-plugin Codestar (`b-chart/inc/codestar/`, CSF prefixes, nonce recommendations) are gone: Codestar is now the shared bpl-codestar build `v2.3.1-bpl.2` in `vendor/codestar-framework/` (only the 10 fields bChart uses). Also gone with the old copy: the unused map/typography fields with OpenStreetMap/Google Fonts URLs, CodeMirror 5.58.2, Leaflet 1.7.1, webfontloader and Font Awesome 5.15.1 (now FA 7.3.1), and the unused `extract()` in the admin-options class. Legacy box: same fields, same saved bytes; only Font Awesome glyphs (spinner arrows, width arrows, repeater icons) look slightly different.
 - **2026-12-06 — Plugin Check fixes** (see `../PLUGIN-CHECK-REPORT.md`): space removed from `validateThemeFiveCSV.js`; `ClipBoard.js` → `ClipBoardCopy.js`; `.distignore` added; readme name = header name `bChart`; Live Data nonce check moved into each handler; prefixed globals in `render.php`, `uninstall.php`, `bchart-options.php`; all 204 Codestar `OutputNotEscaped` fixed in place.
 - **2026-12-06 — WordPress.org review sheet fixes** (see `../WPORG-SHEET-ISSUES-PLAN.md` and CHANGELOG 2026-12-06):

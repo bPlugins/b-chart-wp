@@ -171,10 +171,6 @@ const CandlestickChartGeneral = ({ attributes, setAttributes, device, activeInde
           __next40pxDefaultSize
           __nextHasNoMarginBottom
         />
-        <Spacer marginTop={4} marginBottom={4} />
-        <Notice status="premium" isIcon={true}>
-          {__('Show Stats, Show Grids, Currency Symbol, Show Download Button are available in Premium Version.', 'b-chart')}
-        </Notice>
       </PanelBody>
 
       <LiveDataLock isLiveData={isLiveData}>
