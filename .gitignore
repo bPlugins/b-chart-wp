@@ -3,3 +3,9 @@ node_modules
 *build.zip
 .claudeignore
 *node_modules
+
+# Internal notes and dev-only files: kept locally, never published
+.claude/
+todo.txt
+# Source maps from development builds (npm start); release builds have none
+*.map

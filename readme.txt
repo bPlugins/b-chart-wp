@@ -175,7 +175,7 @@ To build it yourself:
 
 = Bundled third-party libraries =
 
-* **Chart.js 4.6.2** (MIT): `b-chart/public/assets/js/chart.min.js`, used by legacy charts made with the `[bchart]` shortcode. Source: [https://github.com/chartjs/Chart.js](https://github.com/chartjs/Chart.js)
+* **Chart.js 4.6.3** (MIT): `b-chart/public/assets/js/chart.min.js`, used by legacy charts made with the `[bchart]` shortcode. Source: [https://github.com/chartjs/Chart.js](https://github.com/chartjs/Chart.js)
 * **Manrope** (SIL OFL 1.1): `src/fonts/manrope/`, built to `build/fonts/`, the default chart font. Source: [https://github.com/googlefonts/manrope](https://github.com/googlefonts/manrope)
 * **React Router 7.10.1** (MIT): bundled in `build/admin/dashboard.js` for the dashboard pages. Source: [https://github.com/remix-run/react-router](https://github.com/remix-run/react-router)
 * **Immer 10.1.1 and 11.2.14** (MIT): bundled in `build/index.js` and `build/view.js` (10.1.1 from bChart, 11.2.14 from bpl-tools). Source: [https://github.com/immerjs/immer](https://github.com/immerjs/immer)
@@ -262,6 +262,7 @@ You can simply search for the "bChart" block in the Gutenberg editor or use the 
 * Improved: Fewer upgrade notices in the block settings sidebar.
 * Improved: Service account credentials for private Google Sheets are sanitized before they are saved.
 * Improved: All plugin strings use the b-chart text domain, and admin styles and scripts are enqueued instead of printed inline.
+* Updated: Chart.js 4.6.3 for legacy charts.
 
 = 2.0.1 = December 02 2026
 * New: Added a Black Friday deal page with live sale prices.

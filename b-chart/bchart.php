@@ -13,7 +13,7 @@ if (!defined('ABSPATH')) { exit; }
         // Chart.js is versioned by its own release and the config by the plugin
         // version, so browsers drop cached copies when either one changes.
         $config_ver = defined('BPBCB_VERSION') ? BPBCB_VERSION : BPBC_VER;
-        wp_register_script('bpbc-chart', BPBC_PLUGIN_DIR . 'public/assets/js/chart.min.js', [], '4.6.2', true);
+        wp_register_script('bpbc-chart', BPBC_PLUGIN_DIR . 'public/assets/js/chart.min.js', [], '4.6.3', true);
         wp_register_script('bpbc-chart-config', BPBC_PLUGIN_DIR . 'public/assets/js/chart-config.js', ['bpbc-chart'], $config_ver, true);
 
         // Style
