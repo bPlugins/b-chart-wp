@@ -5,8 +5,9 @@
  * It hid every other plugin's (and WordPress's) admin notices on this plugin's dashboard page,
  * which the WordPress.org guidelines do not allow. The plugin's own UI does not use these classes.
  * bpl-tools itself is not changed (other products use it). Only a rule whose selector list contains
- * the plain `.notice` selector and whose declarations set `display:none` is removed; if bpl-tools
- * changes and no such rule is found in a CSS file that mentions `.notice`, the build prints a warning.
+ * the plain `.notice` selector and whose declarations set `display:none` is removed.
+ * bpl-tools 2.0.1 dropped that rule itself, so today nothing is found and the CSS is left as it is.
+ * The plugin stays as a safety net in case the rule comes back; finding nothing is not a warning.
  *
  * Runs after minification (same stage as StripUnusedCssRulesPlugin).
  */
@@ -30,8 +31,6 @@ class StripNoticeHidingRulePlugin {
 							const stripped = css.replace(RULE, (rule, selectors, declarations) => (isNoticeHidingRule(selectors, declarations) ? '' : rule));
 							if (stripped !== css) {
 								compilation.updateAsset(name, new sources.RawSource(stripped));
-							} else {
-								compilation.warnings.push(new Error(`StripNoticeHidingRulePlugin: no notice-hiding rule found in ${name}`));
 							}
 						});
 				}
