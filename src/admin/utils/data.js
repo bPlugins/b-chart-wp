@@ -39,6 +39,20 @@ export const dashboardInfo = (info) => {
     changelogs: [
       {
         type: 'update',
+        version: '2.1.1 - 10 December, 2026',
+        list: [
+          'New: "Load Google Fonts" setting (Settings tab). Off by default; sites that already show a Google font in a chart start with it on. The default font, Manrope, is bundled and always works.',
+          'Removed: The "Our Plugins" page, which could install and activate other plugins.',
+          'Removed: The "Delete data on uninstall" setting. Deleting the plugin keeps your charts and settings.',
+          'Improved: The Free and Pro feature lists name only what each edition includes.',
+          'Improved: Two block settings labels can now be translated.',
+          'Updated: React Router 7.18.7 and Immer 11.2.14.',
+          'Fixed: The legacy chart module loads its files by absolute path.',
+          'Tested with WordPress 7.2.',
+        ],
+      },
+      {
+        type: 'update',
         version: '2.1.0 - 07 December, 2026',
         list: [
           'Removed: The Black Friday deal page, the promotional banner and the bundled Freemius SDK.',

@@ -274,7 +274,7 @@ const ScatterGeneral = ({ attributes, setAttributes, activeIndex, device, isLive
 
         {options?.showLines && (
           <ToggleControl
-            label={__(options?.lineShow ? 'Multi Line' : 'Single Line', 'b-chart')}
+            label={options?.lineShow ? __('Multi Line', 'b-chart') : __('Single Line', 'b-chart')}
             checked={options?.lineShow}
             onChange={(val) =>
               setAttributes({

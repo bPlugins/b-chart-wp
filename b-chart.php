@@ -2,7 +2,7 @@
 /**
  * Plugin Name: bChart
  * Description: Create beautiful, interactive, and responsive data charts with bChart. A powerful WordPress chart plugin and Gutenberg block for data visualization.
- * Version: 2.1.0
+ * Version: 2.1.1
  * Requires at least: 6.5
  * Requires PHP: 7.4
  * Author: bPlugins
@@ -22,7 +22,7 @@ $bpbcb_pro_basenames = array_diff(['b-chart-pro/b-chart.php', 'b-chart/b-chart.p
 $bpbcb_active_plugins = array_merge((array) get_option('active_plugins', []), is_multisite() ? array_keys((array) get_site_option('active_sitewide_plugins', [])) : []);
 if (! array_intersect($bpbcb_pro_basenames, $bpbcb_active_plugins)) {
     // Constant
-    define('BPBCB_VERSION', '2.1.0');
+    define('BPBCB_VERSION', '2.1.1');
     define('BPBCB_DIR_URL', plugin_dir_url(__FILE__));
     define('BPBCB_DIR_PATH', plugin_dir_path(__FILE__));
 

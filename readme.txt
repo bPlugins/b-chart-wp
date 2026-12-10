@@ -4,7 +4,7 @@ Tags: chart, graph, chart js, data visualization, block
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.1.0
+Stable tag: 2.1.1
 Donate link: https://www.buymeacoffee.com/abuhayat
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -243,6 +243,17 @@ You can simply search for the "bChart" block in the Gutenberg editor or use the 
 
 
 == Changelog ==
+
+= 2.1.1 = December 10 2026
+* New: "Load Google Fonts" setting (Chart > Help And Demo > Settings). It is off by default, so a Google font chosen in a chart's Typography loads from Google only after an administrator turns it on. Sites that already show a Google font in a chart start with it on, so their charts look the same. The default chart font, Manrope, is bundled and always works.
+* Removed: The "Our Plugins" page of the admin dashboard, which could install and activate other plugins.
+* Removed: The "Delete data on uninstall" setting. Deleting the plugin now keeps your charts and settings.
+* Improved: The Free and Pro feature lists in the readme and the dashboard (Welcome, Pricing, Feature Comparison) name only what each edition includes.
+* Improved: Two block settings labels can now be translated.
+* Improved: The readme lists every bundled library with its version, including @dnd-kit.
+* Updated: React Router 7.18.7 and Immer 11.2.14.
+* Fixed: The legacy chart module loads its files by absolute path.
+* Tested with WordPress 7.2.
 
 = 2.1.0 = December 07 2026
 * Removed: The Black Friday deal page, the promotional banner and the bundled Freemius SDK.

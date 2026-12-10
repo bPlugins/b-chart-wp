@@ -588,7 +588,7 @@ const CommonData = ({ attributes, setAttributes }) => {
         ))}
       </PanelBody>
 
-      <PanelBody className="bPlPanelBody editItem" title={__(themeStyle === 'themeThree' ? 'Series (Lines)' : 'Series (Bars)', 'b-chart')} initialOpen={false}>
+      <PanelBody className="bPlPanelBody editItem" title={themeStyle === 'themeThree' ? __('Series (Lines)', 'b-chart') : __('Series (Bars)', 'b-chart')} initialOpen={false}>
         {series?.map((ser, index) => (
           <div key={ser?.id} className="series-control-item">
             <TextControl label={__('Series Name :', 'b-chart')} value={ser.name} onChange={(value) => updateSeries(index, 'name', value)} __next40pxDefaultSize __nextHasNoMarginBottom />
