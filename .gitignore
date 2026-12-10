@@ -9,3 +9,5 @@ node_modules
 todo.txt
 # Source maps from development builds (npm start); release builds have none
 *.map
+# Built zips (release packages, old builds) are never committed
+*.zip

@@ -13,7 +13,6 @@ class BPBCB_Options {
 	 * Registers options-related hooks.
 	 */
 	public function __construct() {
-		add_action( 'wp_ajax_bpbcbSaveUninstallOption', [ $this, 'saveUninstallOption' ] );
 		add_action( 'wp_ajax_bpbcb_save_live_data_hub', [ $this, 'saveLiveDataHub' ] );
 	}
 
@@ -24,7 +23,6 @@ class BPBCB_Options {
 	 */
 	public static function getOptions() {
 		$defaults = [
-			'delete_data_on_uninstall'      => false,
 			// Live Data Hub. Off by default, so existing sites render exactly as before.
 			'live_data_hub'                 => false,
 			'live_data_source'              => '',
@@ -81,30 +79,6 @@ class BPBCB_Options {
 		}
 
 		return $result;
-	}
-
-	/**
-	 * Saves the "delete data on uninstall" option via AJAX.
-	 *
-	 * @return void
-	 */
-	public function saveUninstallOption() {
-		check_ajax_referer( 'bpbcb_uninstall_nonce', 'nonce' );
-
-		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_send_json_error( __( 'Permission denied.', 'b-chart' ) );
-		}
-
-		$enabled = isset( $_POST['enabled'] ) && 'true' === sanitize_text_field( wp_unslash( $_POST['enabled'] ) );
-
-		self::updateOptions( [ 'delete_data_on_uninstall' => $enabled ] );
-
-		wp_send_json_success( [
-			'enabled' => $enabled,
-			'message' => $enabled
-				? __( 'All plugin data will be deleted when uninstalled.', 'b-chart' )
-				: __( 'Plugin data will be preserved when uninstalled.', 'b-chart' )
-		] );
 	}
 
 	/**

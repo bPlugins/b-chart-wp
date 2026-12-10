@@ -160,9 +160,9 @@ if (!defined('ABSPATH')) { exit; }
 /*-------------------------------------------------------------------------------*/
 
     // Option panel
-    require_once dirname( __DIR__ ) . '/vendor/codestar-framework/codestar-framework.php';
+    require_once BPBCB_DIR_PATH . 'vendor/codestar-framework/codestar-framework.php';
     if (class_exists('CSF')) {
-        require_once 'inc/bchart-options.php';
+        require_once __DIR__ . '/inc/bchart-options.php';
     }
 
     //

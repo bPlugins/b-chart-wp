@@ -2,7 +2,7 @@
 Contributors: bplugins, shihabshamim, abuhayat
 Tags: chart, graph, chart js, data visualization, block
 Requires at least: 6.5
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
 Stable tag: 2.1.0
 Donate link: https://www.buymeacoffee.com/abuhayat
@@ -26,6 +26,7 @@ Create and display a Data Chart on your site within a few clicks. Easily visuali
     - **Pointer Styles:** Choose from 10+ pointer styles (Circle, Cross, Star, Triangle, and more).
     - **Pointer Size:** Customize pointer size and hover radius for better interactivity.
     - **Grid Controls:** Set custom grid line colors and label colors to match your site's theme.
+    - **Chart Controls:** Separate pie segments, show or hide axes, line curve type and tension, Radar polygon fill and Heatmap cell animation.
 
 * **Advanced Data Management:**
     - **CSV & JSON Import:** Effortlessly import large datasets directly from CSV or JSON files.
@@ -45,12 +46,12 @@ Create and display a Data Chart on your site within a few clicks. Easily visuali
 * **Responsive Design:** All charts are fully responsive and work perfectly on all devices.
 
 = Pro Version =
-* **Advanced Controls:**  Segments Separate, Donut & Semi-circle mode.
-* **Professional Styling:** Toggle Legend, Grid & Axis for all charts.
-* **Enhanced Visuals:** Customize Point Styles, Fill Area, and Curve Types.
-* **Download Button:** Toggle show/hide for charts in the frontend UI.
-* **Animation Controls:** Full control over chart animations and speed.
-* **Customization:** Currency Symbols, color scales for Heatmaps and an Advanced Data Editor.
+* **Pie Modes:** Donut and Semi-circle pie charts.
+* **Legend & Grid Toggles:** Show or hide the legend and grid lines on every chart.
+* **Fill Area:** Filled area under line charts.
+* **Download Button:** A show/hide download button on charts in the front end.
+* **Animation Controls:** Chart animation speed and easing.
+* **Customization:** Currency symbols and formatting, color scales for Heatmaps and an Advanced Data Editor.
 * **Priority Support:** Direct access to our technical support team.
 
 
@@ -133,25 +134,12 @@ The default chart font (Manrope) and the admin dashboard fonts (Lato and Roboto)
 * **Terms of Service:** [https://bplugins.com/terms-of-service/](https://bplugins.com/terms-of-service/)
 * **Privacy Policy:** [https://bplugins.com/privacy-policy/](https://bplugins.com/privacy-policy/)
 
-= WordPress.org plugin icons (ps.w.org) =
-* **Service URL:** [https://ps.w.org](https://ps.w.org)
-* **Purpose:** The "Our Plugins" page of the admin dashboard shows the icons of other bPlugins plugins, hosted on WordPress.org. bChart's own logo and product image on the dashboard are bundled with the plugin.
-* **Data Sent:** The standard request data of the administrator's browser (IP address, user agent, referring page).
-* **Privacy Policy:** [https://wordpress.org/about/privacy/](https://wordpress.org/about/privacy/)
-
 = Freemius Checkout (checkout.freemius.com) =
 * **Endpoint:** https://checkout.freemius.com/
 * **Used for:** When you choose to buy a plan from the Pricing or Feature Comparison page, the buy button is a link that opens the Freemius hosted checkout page in a new browser tab. No Freemius script is included in the plugin, and nothing is sent before you click a buy button.
 * **Data sent:** The checkout receives what you type into it.
 * **Terms of Service:** [https://freemius.com/terms/](https://freemius.com/terms/)
 * **Privacy Policy:** [https://freemius.com/privacy/](https://freemius.com/privacy/)
-
-= WordPress.org Plugins API =
-
-* **Service URL:** [https://api.wordpress.org/plugins/info/1.2/](https://api.wordpress.org/plugins/info/1.2/)
-* **Purpose:** The admin dashboard queries the official WordPress.org Plugins API to retrieve and display a curated list of other plugins by the same author ("Our Plugins" section).
-* **Data Sent:** Plugin slugs and author name; no personal or site data is collected.
-* **Privacy Policy:** [https://wordpress.org/about/privacy/](https://wordpress.org/about/privacy/)
 
 == Source Code ==
 
@@ -171,14 +159,15 @@ To build it yourself:
 * **Source / GitHub:** https://github.com/bPlugins/bpl-tools
 * **License:** GPL-2.0-or-later – https://www.gnu.org/licenses/gpl-2.0.html
 * **Purpose:** Shared utility library providing admin dashboard components and common Gutenberg editor controls.
-* **External Services:** In bChart the library contacts only the services listed under External services (WordPress.org and the Freemius hosted checkout links). The Pricing and Feature Comparison pages use plan and price data bundled with the plugin (`src/admin/utils/product-28502.json`), so they make no request to bPlugins servers. Library details: https://github.com/bPlugins/bpl-tools#external-requests--why-they-are-made
+* **External Services:** In bChart the library contacts no service by itself: the Freemius checkout buttons and the bblockswp.com demo cards are plain links that open in a new tab. The Pricing and Feature Comparison pages use plan and price data bundled with the plugin (`src/admin/utils/product-28502.json`), so they make no request to bPlugins servers. Library details: https://github.com/bPlugins/bpl-tools#external-requests--why-they-are-made
 
 = Bundled third-party libraries =
 
 * **Chart.js 4.6.3** (MIT): `b-chart/public/assets/js/chart.min.js`, used by legacy charts made with the `[bchart]` shortcode. Source: [https://github.com/chartjs/Chart.js](https://github.com/chartjs/Chart.js)
 * **Manrope** (SIL OFL 1.1): `src/fonts/manrope/`, built to `build/fonts/`, the default chart font. Source: [https://github.com/googlefonts/manrope](https://github.com/googlefonts/manrope)
-* **React Router 7.10.1** (MIT): bundled in `build/admin/dashboard.js` for the dashboard pages. Source: [https://github.com/remix-run/react-router](https://github.com/remix-run/react-router)
-* **Immer 10.1.1 and 11.2.14** (MIT): bundled in `build/index.js` and `build/view.js` (10.1.1 from bChart, 11.2.14 from bpl-tools). Source: [https://github.com/immerjs/immer](https://github.com/immerjs/immer)
+* **React Router 7.18.7** (MIT): bundled in `build/admin/dashboard.js` for the dashboard pages. Source: [https://github.com/remix-run/react-router](https://github.com/remix-run/react-router)
+* **Immer 11.2.14** (MIT): bundled in `build/index.js` and `build/view.js` for immutable chart-data updates. Source: [https://github.com/immerjs/immer](https://github.com/immerjs/immer)
+* **@dnd-kit** (core 6.3.1, sortable 10.0.0, utilities 3.2.2, modifiers 9.0.0; MIT): bundled in `build/index.js` from bpl-tools, for drag-and-drop ordering of chart items in the block settings. Source: [https://github.com/clauderic/dnd-kit](https://github.com/clauderic/dnd-kit)
 * **Lato** and **Roboto** (SIL OFL 1.1): `src/admin/fonts/`, built to `build/fonts/`, the admin dashboard fonts. Sources: [https://github.com/latofonts/lato-source](https://github.com/latofonts/lato-source), [https://github.com/googlefonts/roboto-classic](https://github.com/googlefonts/roboto-classic)
 
 = Codestar Framework 2.3.1 =

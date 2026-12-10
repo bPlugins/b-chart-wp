@@ -1,14 +1,11 @@
 const slug = 'b-chart';
 
 export const dashboardInfo = (info) => {
-  const { version, adminUrl = '', deleteDataOnUninstall = false, uninstallNonce = '', liveDataHub = false, liveDataHubNonce = '', pluginUrl = '' } = info;
+  const { version, adminUrl = '', liveDataHub = false, liveDataHubNonce = '', pluginUrl = '' } = info;
   return {
     slug,
     version,
-    displayOurPlugins: true,
     adminUrl,
-    deleteDataOnUninstall,
-    uninstallNonce,
     liveDataHub,
     liveDataHubNonce,
     pluginUrl,
@@ -96,13 +93,12 @@ export const dashboardInfo = (info) => {
       },
     ],
     proFeatures: [
-      'Advanced Controls: Segments Separate, Donut & Semi-circle mode.',
-      'Professional Styling: Toggle Legend, Grid & Axis for all charts.',
-      'Enhanced Visuals: Customize Point Styles, Fill Area and Curve Types.',
-      'Download Button: Toggle show/hide for charts in the frontend UI.',
-      'Animation Controls: Full control over chart animations and speed.',
-      'Advanced Typography: Custom Google Fonts and multi-device sizing.',
-      'Customization: Currency Symbols and Advanced Data Editor.',
+      'Pie Modes: Donut and Semi-circle pie charts.',
+      'Legend & Grid Toggles: Show or hide the legend and grid lines on every chart.',
+      'Fill Area: Filled area under line charts.',
+      'Download Button: A show/hide download button on charts in the front end.',
+      'Animation Controls: Chart animation speed and easing.',
+      'Customization: Currency symbols and formatting, Heatmap color scales and an Advanced Data Editor.',
     ],
 
     //Dashboard aer Stat now button ta
@@ -112,14 +108,6 @@ export const dashboardInfo = (info) => {
     },
   };
 };
-
-// Shown on the Settings page as "what will be permanently deleted".
-// Keep in sync with uninstall.php — it is the thing that actually runs.
-export const uninstallCleanupItems = [
-  'All charts (bpbcb_chart posts and legacy bchart posts) with their meta and revisions',
-  'Plugin settings and options (bpbcb_settings)',
-  'Live Data Hub cached sheet data and access tokens (bpbcb_live_* transients)',
-];
 
 // Props consumed by the shared bpl-tools Welcome page. Spread alongside
 // dashboardInfo: <Welcome {...props} {...welcomeInfo(adminUrl)} />

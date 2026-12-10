@@ -25,8 +25,6 @@ if (!class_exists('BPBCB_Admin_Menu')) {
             'version' => BPBCB_VERSION,
             'adminUrl' => admin_url(),
             'pluginUrl' => BPBCB_DIR_URL,
-            'deleteDataOnUninstall' => BPBCB_Options::getOptions()['delete_data_on_uninstall'],
-            'uninstallNonce' => wp_create_nonce('bpbcb_uninstall_nonce'),
             'liveDataHub' => (bool) BPBCB_Options::getOptions()['live_data_hub'],
             'liveDataHubNonce' => wp_create_nonce('bpbcb_live_data_hub_nonce')
           ] ) ); ?>'

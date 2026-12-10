@@ -42,23 +42,31 @@
 					"description": null
 				},
 				{
+					"title": "Pie Segment Separation",
+					"description": null
+				},
+				{
+					"title": "Axis Show/Hide Controls",
+					"description": null
+				},
+				{
+					"title": "Line Curve Type &amp; Tension",
+					"description": null
+				},
+				{
+					"title": "Radar Polygon Fill",
+					"description": null
+				},
+				{
+					"title": "Heatmap Cell Animation",
+					"description": null
+				},
+				{
 					"title": "Advanced Google Font Typography",
 					"description": null
 				},
 				{
 					"title": "Responsive Font Size Controls",
-					"description": null
-				},
-				{
-					"title": "Custom Currency Symbol Support",
-					"description": null
-				},
-				{
-					"title": "Heatmap Color Scale Customization",
-					"description": null
-				},
-				{
-					"title": "Flexible Legend Position Settings",
 					"description": null
 				},
 				{
@@ -124,11 +132,43 @@
 					"description": null
 				},
 				{
+					"title": "Pie Segment Separation",
+					"description": null
+				},
+				{
+					"title": "Axis Show/Hide Controls",
+					"description": null
+				},
+				{
+					"title": "Line Curve Type &amp; Tension",
+					"description": null
+				},
+				{
+					"title": "Radar Polygon Fill",
+					"description": null
+				},
+				{
+					"title": "Heatmap Cell Animation",
+					"description": null
+				},
+				{
 					"title": "Advanced Google Font Typography",
 					"description": null
 				},
 				{
 					"title": "Responsive Font Size Controls",
+					"description": null
+				},
+				{
+					"title": "Easy Shortcode Generator Support",
+					"description": null
+				},
+				{
+					"title": "Fully Responsive on All Devices",
+					"description": null
+				},
+				{
+					"title": "Donut &amp; Semi-circle Pie Modes",
 					"description": null
 				},
 				{
@@ -144,27 +184,11 @@
 					"description": null
 				},
 				{
-					"title": "Easy Shortcode Generator Support",
+					"title": "Toggle Legend &amp; Grid",
 					"description": null
 				},
 				{
-					"title": "Fully Responsive on All Devices",
-					"description": null
-				},
-				{
-					"title": "Separate Segment Control Options",
-					"description": null
-				},
-				{
-					"title": "Toggle Legend, Grid &amp; Axis",
-					"description": null
-				},
-				{
-					"title": "Advanced Point Style Customization",
-					"description": null
-				},
-				{
-					"title": "Fill Area &amp; Curve Type Controls",
+					"title": "Fill Area for Line Charts",
 					"description": null
 				},
 				{
@@ -177,14 +201,6 @@
 				},
 				{
 					"title": "Animation Speed Control Options",
-					"description": null
-				},
-				{
-					"title": "Advanced Google Font Support",
-					"description": null
-				},
-				{
-					"title": "Multi-device Typography Controls",
 					"description": null
 				},
 				{

@@ -61,6 +61,22 @@ module.exports = {
 				enforce: 'pre',
 				use: [ path.resolve( __dirname, 'tools/static-product-data-loader.js' ) ],
 			},
+			// Neutral upgrade texts instead of bpl-tools' "unlock" wording (WP.org RDM-1).
+			// See tools/reword-bpl-tools-loader.js.
+			{
+				test: /bpl-tools[\\/](ProControls[\\/]AdvertiseCard|Admin[\\/]Welcome[\\/]ProAds|Admin[\\/]FeatureCompare)[\\/]index\.js$/,
+				exclude: /node_modules/,
+				enforce: 'pre',
+				use: [ path.resolve( __dirname, 'tools/reword-bpl-tools-loader.js' ) ],
+			},
+			// bChart has no "Our Plugins" page; drop the bpl-tools Header button that linked to it.
+			// See tools/strip-our-plugins-button-loader.js.
+			{
+				test: /bpl-tools[\\/]Admin[\\/]Header[\\/]index\.js$/,
+				exclude: /node_modules/,
+				enforce: 'pre',
+				use: [ path.resolve( __dirname, 'tools/strip-our-plugins-button-loader.js' ) ],
+			},
 			// The bundled Manrope files are imported by src/utils/localFonts.js, which builds their
 			// URLs from the build folder URL printed by PHP. An empty publicPath makes each import
 			// the plain "fonts/<file>" path, so view.js needs no webpack publicPath runtime.
@@ -78,6 +94,12 @@ module.exports = {
 		// editor (and its remote CDN snippet strings) out of build/index.js.
 		new webpack.NormalModuleReplacementPlugin(
 			/bpl-tools[\\/]Components[\\/]CustomCodeEditor[\\/]CustomCodeEditor(\.js)?$/,
+			path.resolve( __dirname, 'tools/empty-component.js' )
+		),
+		// bChart never renders bpl-tools' IconLibrary; replacing it keeps its three icon sets
+		// (build/bpl-icons-*.js, about 3 MB, never loaded) out of every build, npm start included.
+		new webpack.NormalModuleReplacementPlugin(
+			/bpl-tools[\\/]Components[\\/]IconLibrary[\\/]IconLibrary(\.js)?$/,
 			path.resolve( __dirname, 'tools/empty-component.js' )
 		),
 		// Other plugins' admin notices stay visible on the dashboard page (bpl-tools hides them).

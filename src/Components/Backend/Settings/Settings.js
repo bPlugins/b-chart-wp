@@ -7,7 +7,8 @@ import Style from './Style/Style';
 import { updateStyle } from '../../../utils/functions';
 import { allStyles } from '../../../utils/style';
 import BplBlockPreview from '../../Backend/Settings/BlockPreview/BplBlockPreview';
-import { AdvertiseCard } from '../../../../../bpl-tools/ProControls';
+// Imported from its own file, not the ProControls index, so no other Pro control is bundled.
+import AdvertiseCard from '../../../../../bpl-tools/ProControls/AdvertiseCard';
 import { pricingUrl } from '../../../utils/data';
 
 const Settings = ({ attributes, setAttributes, activeIndex, device, isLiveData = false, hasLiveData = false }) => {

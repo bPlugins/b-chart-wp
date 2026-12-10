@@ -13,6 +13,8 @@
 		"format": "wp-scripts format",
 		"start": "wp-scripts start --webpack-copy-php",
 		"build": "wp-scripts build --webpack-copy-php",
+		"postbuild": "node tools/check-build.js",
+		"check:build": "node tools/check-build.js",
 		"i18n-pot": "wp i18n make-pot . languages/b-chart.pot --exclude=\"src\" && cp ./languages/b-chart.pot ./languages/b-chart-en_US.po",
 		"i18n-json": "wp i18n make-json languages/ --no-purge",
 		"i18n-mo": "wp i18n make-mo languages/",
@@ -21,8 +23,8 @@
 		"bundle": "npm run lint && npm run build && npm run i18n && npm run plugin-zip"
 	},
 	"dependencies": {
-		"immer": "^10.1.1",
-		"react-router-dom": "^7.10.1"
+		"immer": "^11.2.14",
+		"react-router-dom": "^7.18.7"
 	},
 	"devDependencies": {
 		"@wordpress/scripts": "^27.9.0",

@@ -2,12 +2,10 @@ import { HashRouter as Router, Routes, Route, Navigate } from 'react-router-dom'
 import Demos from '../../../../bpl-tools/Admin/Demos';
 import Pricing from '../../../../bpl-tools/Admin/Pricing';
 import FeatureCompare from '../../../../bpl-tools/Admin/FeatureCompare';
-import OurPlugins from '../../../../bpl-tools/Admin/OurPlugins';
 
 import Layout from './Layout';
 import Welcome from '../../../../bpl-tools/Admin/Welcome';
-import Settings from '../../../../bpl-tools/Admin/Settings';
-import { demoInfo, pricingInfo, welcomeInfo, uninstallCleanupItems } from '../utils/data';
+import { demoInfo, pricingInfo, welcomeInfo } from '../utils/data';
 import Resources from './Resources';
 
 const App = (props) => {
@@ -28,19 +26,6 @@ const App = (props) => {
           <Route path="feature-comparison" element={<FeatureCompare plans={['free', 'pro']} {...props} />} />
 
           <Route path="resources" element={<Resources {...props} />} />
-
-          <Route
-            path="settings"
-            element={
-              <Settings
-                {...props}
-                ajaxAction="bpbcbSaveUninstallOption"
-                cleanupItems={uninstallCleanupItems}
-              />
-            }
-          />
-          
-          <Route path="our-plugins" element={<OurPlugins {...props} />} />
 
           <Route path="*" element={<Navigate to="/welcome" replace />} />
         </Route>
