@@ -4,6 +4,7 @@ const defaultConfig = require( '@wordpress/scripts/config/webpack.config' );
 const ESLintPlugin = require( 'eslint-webpack-plugin' );
 const StripNoticeHidingRulePlugin = require( './tools/strip-notice-hiding-rule-plugin' );
 const AssetPhpGuardPlugin = require( './tools/asset-php-guard-plugin' );
+const StripUnusedCssRulesPlugin = require( './tools/strip-unused-css-rules-plugin' );
 
 const MANROPE = /src[\\/]fonts[\\/]manrope[\\/].*\.woff2$/;
 
@@ -104,6 +105,8 @@ module.exports = {
 		),
 		// Other plugins' admin notices stay visible on the dashboard page (bpl-tools hides them).
 		new StripNoticeHidingRulePlugin(),
+		// The Settings page uses the bpl-tools Settings look without its uninstall Danger Zone: drop those rules.
+		new StripUnusedCssRulesPlugin(),
 		// ABSPATH guard in every generated *.asset.php.
 		new AssetPhpGuardPlugin(),
 	],

@@ -1,13 +1,15 @@
 const slug = 'b-chart';
 
 export const dashboardInfo = (info) => {
-  const { version, adminUrl = '', liveDataHub = false, liveDataHubNonce = '', pluginUrl = '' } = info;
+  const { version, adminUrl = '', liveDataHub = false, liveDataHubNonce = '', googleFonts = false, googleFontsNonce = '', pluginUrl = '' } = info;
   return {
     slug,
     version,
     adminUrl,
     liveDataHub,
     liveDataHubNonce,
+    googleFonts,
+    googleFontsNonce,
     pluginUrl,
     name: 'bChart',
     displayName: 'bChart - Interactive Data Visualization',

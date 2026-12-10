@@ -7,6 +7,7 @@ import Layout from './Layout';
 import Welcome from '../../../../bpl-tools/Admin/Welcome';
 import { demoInfo, pricingInfo, welcomeInfo } from '../utils/data';
 import Resources from './Resources';
+import SettingsPage from './SettingsPage';
 
 const App = (props) => {
 	const { adminUrl, pluginUrl } = props;
@@ -26,6 +27,8 @@ const App = (props) => {
           <Route path="feature-comparison" element={<FeatureCompare plans={['free', 'pro']} {...props} />} />
 
           <Route path="resources" element={<Resources {...props} />} />
+
+          <Route path="settings" element={<SettingsPage {...props} />} />
 
           <Route path="*" element={<Navigate to="/welcome" replace />} />
         </Route>

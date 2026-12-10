@@ -18,7 +18,12 @@
  * The build folder URL comes from PHP (window.bpbcbBuildUrl, b-chart-block.php), so the
  * files are found even when an optimisation plugin combines or moves the scripts. The
  * folder of this script is the fallback.
+ *
+ * The faces are worked out from the typography itself (typoFontLink below), not from the
+ * googleFontLink of getTypoCSS(), which is empty while the "Load Google Fonts" setting is
+ * off (src/utils/googleFonts.js). So Manrope works whether that setting is on or off.
  */
+import { sanitizeCSSValue } from '../../../bpl-tools/utils/common';
 import m200CyrillicExt from '../fonts/manrope/manrope-200-cyrillic-ext.woff2';
 import m200Cyrillic from '../fonts/manrope/manrope-200-cyrillic.woff2';
 import m200Greek from '../fonts/manrope/manrope-200-greek.woff2';
@@ -121,14 +126,34 @@ const manropeWeight = ( link ) => {
 export const googleFontImport = ( link ) => ( false === manropeWeight( link ) ? link : '' );
 
 /**
- * Local @font-face rules replacing the Manrope links among the given googleFontLinks.
- * Print them after every @import (an @import is ignored once another rule precedes it).
+ * The googleFontLink getTypoCSS() builds for a typography while Google Fonts are on, built here
+ * whether they are on or off. Same code as bpl-tools/utils/getCSS.js getTypoCSS().
  *
- * @param {...string} links googleFontLink values from getTypoCSS().
+ * @param {Object} typo A typography value (styles.titleTypo, …).
  * @return {string} CSS
  */
-export const localFontFaces = ( ...links ) => {
-	const weights = [ ...new Set( links.map( manropeWeight ).filter( Boolean ) ) ];
+const typoFontLink = ( typo ) => {
+	const { fontFamily = 'Default', fontVariant = 400, isUploadFont = true } = typo || {};
+
+	if ( ! isUploadFont || ! fontFamily || 'Default' === fontFamily ) {
+		return '';
+	}
+
+	const linkQuery = ! fontVariant || 400 === fontVariant ? '' : '400i' === fontVariant ? ':ital@1' : fontVariant?.includes?.( '00i' ) ? `: ital, wght@1, ${ fontVariant?.replace( '00i', '00' ) } ` : `: wght@${ fontVariant } `;
+	const link = `https://fonts.googleapis.com/css2?family=${ fontFamily?.split( ' ' ).join( '+' ) }${ linkQuery.replace( / /g, '' ) }&display=swap`;
+
+	return `@import url(${ sanitizeCSSValue( link ).replace( /[()'"\\\s]/g, '' ) });`;
+};
+
+/**
+ * Local @font-face rules for the Manrope faces the given typographies use.
+ * Print them after every @import (an @import is ignored once another rule precedes it).
+ *
+ * @param {...Object} typos Typography values (styles.titleTypo, …).
+ * @return {string} CSS
+ */
+export const localFontFaces = ( ...typos ) => {
+	const weights = [ ...new Set( typos.map( typoFontLink ).map( manropeWeight ).filter( Boolean ) ) ];
 
 	return weights
 		.map( ( weight ) =>

@@ -119,11 +119,14 @@ All Google requests are made by your web server, not by your visitors' browsers.
 
 The WooCommerce source of the Live Data Hub reads orders from your own database and sends nothing to any outside service.
 
-= Google Fonts =
+= Google Fonts (off by default; only after an administrator turns it on) =
 
-The default chart font (Manrope) and the admin dashboard fonts (Lato and Roboto) are bundled with the plugin, so by default nothing is loaded from Google. Only when you choose a different Google font for a chart title or subtitle in the block's Typography settings (with "Load Google Font" on) does the visitor's browser load that font's stylesheet from `https://fonts.googleapis.com` and its font files from `https://fonts.gstatic.com`, on pages that show that chart.
+The default chart font (Manrope) and the admin dashboard fonts (Lato and Roboto) are bundled with the plugin and never load from Google. The block's Typography controls also let you pick a Google font. Fonts are loaded from Google only after an administrator turns on "Load Google Fonts" in Chart > Help And Demo > Settings. Then, when a different Google font is chosen for a chart title or subtitle (with the block's "Load Google Font" on), the browser loads that font's stylesheet from `https://fonts.googleapis.com` and its font files from `https://fonts.gstatic.com`, in the editor and on pages that show that chart. While the setting is off (the default on a new site), nothing is loaded from Google: the chosen font family is still applied and shows if the theme or the visitor's device has it.
 
-* Data sent: the font family and the standard request data of the visitor's browser (IP address, user agent, referring page).
+Sites updated from an earlier version that already showed a Google font in a chart title or subtitle start with the setting on, so their pages look the same after the update. It can be turned off at any time in the same place.
+
+* Data sent: while the setting is on, the font family and the standard request data of the visitor's browser (IP address, user agent, referring page).
+* How to avoid it: leave "Load Google Fonts" off (the default), or keep the default font (Manrope).
 * Google Fonts Terms: [https://developers.google.com/fonts/terms](https://developers.google.com/fonts/terms)
 * Google Privacy Policy: [https://policies.google.com/privacy](https://policies.google.com/privacy)
 

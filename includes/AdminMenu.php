@@ -26,7 +26,9 @@ if (!class_exists('BPBCB_Admin_Menu')) {
             'adminUrl' => admin_url(),
             'pluginUrl' => BPBCB_DIR_URL,
             'liveDataHub' => (bool) BPBCB_Options::getOptions()['live_data_hub'],
-            'liveDataHubNonce' => wp_create_nonce('bpbcb_live_data_hub_nonce')
+            'liveDataHubNonce' => wp_create_nonce('bpbcb_live_data_hub_nonce'),
+            'googleFonts' => BPBCB_Options::googleFonts(),
+            'googleFontsNonce' => wp_create_nonce('bpbcb_google_fonts_nonce')
           ] ) ); ?>'
       > 
       </div>

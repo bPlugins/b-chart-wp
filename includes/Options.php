@@ -14,6 +14,10 @@ class BPBCB_Options {
 	 */
 	public function __construct() {
 		add_action( 'wp_ajax_bpbcb_save_live_data_hub', [ $this, 'saveLiveDataHub' ] );
+
+		// "Load Google Fonts" setting (off by default): first value, and the dashboard toggle.
+		add_action( 'init', [ $this, 'maybeAddGoogleFontsOption' ], 5 );
+		add_action( 'wp_ajax_bpbcb_save_google_fonts', [ $this, 'saveGoogleFonts' ] );
 	}
 
 	/**
@@ -39,6 +43,9 @@ class BPBCB_Options {
 			'live_data_cache_ttl'           => 300,
 			// Bumped by "Refresh now" to retire every cached value at once.
 			'live_data_cache_version'       => 1,
+			// Whether a Google font chosen in a chart's Typography loads from Google. Off on a new site;
+			// see maybeAddGoogleFontsOption() for sites updated from an earlier version.
+			'google_fonts'                  => false,
 		];
 
 		$options = get_option( 'bpbcb_settings', [] );
@@ -102,6 +109,129 @@ class BPBCB_Options {
 			'message' => $enabled
 				? __( 'Live Data Hub enabled.', 'b-chart' )
 				: __( 'Live Data Hub disabled.', 'b-chart' )
+		] );
+	}
+
+	/**
+	 * Whether a Google font chosen in a chart's Typography loads from Google (fonts.googleapis.com).
+	 * Off unless an administrator turned it on (Chart > Help And Demo > Settings). The bundled Manrope
+	 * never comes from Google, whatever this says.
+	 *
+	 * @return bool
+	 */
+	public static function googleFonts() {
+		return (bool) self::getOptions()['google_fonts'];
+	}
+
+	/**
+	 * Gives the "Load Google Fonts" setting its first value, once per site (runs until the key exists).
+	 *
+	 * A new site starts with Google Fonts off. A site that used bChart before the setting existed and
+	 * already shows a Google font in a chart starts with it on, so its pages look the same after the update.
+	 *
+	 * @return void
+	 */
+	public function maybeAddGoogleFontsOption() {
+		$stored = get_option( 'bpbcb_settings', [] );
+
+		if ( is_array( $stored ) && array_key_exists( 'google_fonts', $stored ) ) {
+			return;
+		}
+
+		self::updateOptions( [ 'google_fonts' => $this->siteShowsGoogleFont() ] );
+	}
+
+	/**
+	 * True when a saved bChart block (post, page, chart, pattern, template or block widget) loads a Google font.
+	 *
+	 * @return bool
+	 */
+	private function siteShowsGoogleFont() {
+		global $wpdb;
+
+		// One-time scan when the setting is first added, so no cache.
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		$ids = $wpdb->get_col( $wpdb->prepare(
+			"SELECT ID FROM {$wpdb->posts} WHERE post_content LIKE %s AND post_type <> 'revision' AND post_status NOT IN ( 'trash', 'auto-draft' )",
+			'%' . $wpdb->esc_like( '<!-- wp:bpbcb/b-chart' ) . '%'
+		) );
+
+		foreach ( $ids as $id ) {
+			$post = get_post( $id );
+			if ( $post && $this->blocksShowGoogleFont( parse_blocks( $post->post_content ) ) ) {
+				return true;
+			}
+		}
+
+		foreach ( (array) get_option( 'widget_block', [] ) as $widget ) {
+			if ( is_array( $widget ) && ! empty( $widget['content'] ) && is_string( $widget['content'] ) && $this->blocksShowGoogleFont( parse_blocks( $widget['content'] ) ) ) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	/**
+	 * Same test as the chart styles (src/Components/Common/Style.js): only the title and subtitle
+	 * typographies print a Google Fonts import, when a family other than Default and Manrope (bundled)
+	 * is chosen and "Load Google Font" was not turned off. A block without saved styles uses the
+	 * block.json defaults, which are Manrope.
+	 *
+	 * @param array $blocks Parsed blocks.
+	 * @return bool
+	 */
+	private function blocksShowGoogleFont( $blocks ) {
+		foreach ( (array) $blocks as $block ) {
+			if ( ! is_array( $block ) ) {
+				continue;
+			}
+
+			if ( 'bpbcb/b-chart' === ( $block['blockName'] ?? '' ) && isset( $block['attrs']['styles'] ) && is_array( $block['attrs']['styles'] ) ) {
+				foreach ( [ 'titleTypo', 'groupSubTitleTypo' ] as $key ) {
+					$typo = $block['attrs']['styles'][ $key ] ?? null;
+					if ( ! is_array( $typo ) ) {
+						continue;
+					}
+
+					$family = array_key_exists( 'fontFamily', $typo ) ? $typo['fontFamily'] : 'Default';
+					$upload = array_key_exists( 'isUploadFont', $typo ) ? $typo['isUploadFont'] : true;
+
+					if ( $upload && is_string( $family ) && '' !== $family && ! in_array( $family, [ 'Default', 'Manrope' ], true ) ) {
+						return true;
+					}
+				}
+			}
+
+			if ( ! empty( $block['innerBlocks'] ) && $this->blocksShowGoogleFont( $block['innerBlocks'] ) ) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	/**
+	 * Saves the dashboard "Load Google Fonts" toggle via AJAX: reads $_POST['nonce'] and $_POST['enabled'].
+	 *
+	 * @return void
+	 */
+	public function saveGoogleFonts() {
+		check_ajax_referer( 'bpbcb_google_fonts_nonce', 'nonce' );
+
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error( __( 'Permission denied.', 'b-chart' ), 403 );
+		}
+
+		$enabled = isset( $_POST['enabled'] ) && 'true' === sanitize_text_field( wp_unslash( $_POST['enabled'] ) );
+
+		self::updateOptions( [ 'google_fonts' => $enabled ] );
+
+		wp_send_json_success( [
+			'enabled' => $enabled,
+			'message' => $enabled
+				? __( 'Google Fonts are on. Fonts chosen in a chart now load from Google.', 'b-chart' )
+				: __( 'Google Fonts are off. Nothing is loaded from Google.', 'b-chart' ),
 		] );
 	}
 }

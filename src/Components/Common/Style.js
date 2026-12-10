@@ -187,7 +187,7 @@ const Style = ({ attributes, id }) => {
 
 		${googleFontImport(getTypoCSS('', styles?.titleTypo)?.googleFontLink)}
 		${googleFontImport(getTypoCSS('', styles?.groupSubTitleTypo)?.googleFontLink)}
-		${localFontFaces(getTypoCSS('', styles?.titleTypo)?.googleFontLink, getTypoCSS('', styles?.groupSubTitleTypo)?.googleFontLink)}
+		${localFontFaces(styles?.titleTypo, styles?.groupSubTitleTypo)}
     ${getTypoCSS('', styles?.valueTypo)?.styles}
     ${getTypoCSS('', styles?.valueTypo)?.styles}
     ${getTypoCSS('', styles?.textTypo)?.styles}

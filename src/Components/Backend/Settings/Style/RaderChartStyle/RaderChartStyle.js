@@ -1,6 +1,7 @@
 import { __ } from '@wordpress/i18n';
 import { PanelBody, __experimentalSpacer as Spacer } from '@wordpress/components';
-import { ColorControl, SolidBackground, Typography } from '../../../../../../../bpl-tools/Components';
+import { ColorControl, SolidBackground } from '../../../../../../../bpl-tools/Components';
+import Typography from '../../../../Common/Typography';
 import { updateData } from '../../../../../utils/functions';
 
 const RaderChartStyle = ({ attributes, setAttributes }) => {

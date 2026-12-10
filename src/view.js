@@ -1,4 +1,4 @@
-import './utils/googleFontsOn'; // must run before any chart styles are built
+import './utils/googleFonts'; // must run before any chart styles are built
 import { createRoot } from 'react-dom/client';
 import './style.scss';
 import Style from './Components/Common/Style';
